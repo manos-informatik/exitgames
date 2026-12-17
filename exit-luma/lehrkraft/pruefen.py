@@ -1,0 +1,92 @@
+"""Liest die Ausgabedateien direkt aus der Fallakte, ohne den Generator zu importieren."""
+import base64, csv, hashlib, io, re, wave, zipfile
+from pathlib import Path
+from datetime import datetime, timedelta
+from PIL import Image
+import numpy as np
+
+root=Path(__file__).resolve().parent.parent
+doc=(root/'KONZEPT.md').read_text(encoding='utf-8')
+minutes=list(map(int,re.findall(r'· (\d+) min',doc)))
+assert sum(minutes[:7])==50 and sum(minutes[7:])==20
+with zipfile.ZipFile(root/'LUMA-Fallakte.zip') as archive:
+    assert archive.testzip() is None
+    data={name:archive.read(name) for name in archive.namelist()}
+    for name,value in data.items():
+        assert value==(root/'fall'/name).read_bytes(),name
+assert len(data)==34 and data['Hilfen.html'].count(b'<details>')==30
+def get(n,file):
+    value,=[v for k,v in data.items() if k.startswith(f'{n:02}_') and k.endswith('/'+file)]
+    return value
+for n in range(1,11):
+    assert get(n,'auftrag.txt').startswith(b'LEITSTELLE')
+def time(s):
+    return datetime.strptime(s,'%H:%M:%S')
+lines=get(1,'einsatz.log').decode().splitlines()[2:]
+assert len(lines)==24
+warnings=[l[:8] for l in lines if ' WARN ' in l]
+assert warnings==['08:16:54','08:17:04']
+off=next(l[:8] for l in lines if 'LICHT AUS' in l)
+assert time(off)-time(warnings[0])==timedelta(seconds=9)
+photo=Image.open(io.BytesIO(get(2,'zufahrt.jpg')))
+exif=photo.getexif()
+original=exif.get_ifd(34665)[36867]
+assert exif[272]=='WEST-04' and original=='2026:11:12 08:16:40' and exif[306]!=original
+assert original[-8:]+' INFO WARTUNG ENDE' in lines
+assert get(3,'funk.wav').startswith(bytes.fromhex('89504e470d0a1a0a'))
+Image.open(io.BytesIO(get(3,'funk.wav'))).verify()
+cipher=base64.b64decode(get(4,'telegramm.txt').strip(),validate=True)
+word=''.join(chr(65+(b-65-3)%26) for b in cipher)
+assert word=='NOTSTROM'
+img=np.array(Image.open(io.BytesIO(get(5,'monitor.png'))))
+assert img.shape==(540,960) and set(np.unique(img))=={4,5,6,7,8,255}
+assert sorted(map(len,re.findall(b'\x08+',img[180].tobytes())))==[30]+[51]*6
+records=[s.decode() for s in re.findall(rb'[ -~]{6,}',get(6,'speicher.bin'))]
+assert len(records)==10
+plan,=[s for s in records if 'PLAN='+word+' ZIEL=KLINIK' in s]
+key=plan.split()[1]
+last=max(s for s in records if key in s and 'STATUS=' in s)
+assert last=='08:17:07 ID=K8 STATUS=RUHEMODUS'
+ref=get(7,'leitstelle.txt').decode()
+digest=re.search('[0-9a-f]{64}',ref)[0]
+assert digest in doc
+match,=[name for name in ['nord.cfg','sued.cfg','reserve.cfg'] if hashlib.sha256(get(7,name)).hexdigest()==digest]
+assert match=='sued.cfg'
+for name,expected in [(match,'08:17:06'),('reserve.cfg','08:17:22')]:
+    conf=get(7,name).decode()
+    delay=int(re.search('START_NACH_SEKUNDEN=(\\d+)',conf)[1])
+    offset=int(re.search(r'\+00:(\d+) +Textkanal',ref)[1])
+    assert 'TEST=1' in conf and time(original[-8:])+timedelta(seconds=delay+offset)==time(expected)
+assert '08:17:06 INFO TEXTFENSTER AKTIV' in lines
+with wave.open(io.BytesIO(get(8,'rueckkanal.wav'))) as f:
+    assert (f.getnchannels(),f.getsampwidth(),f.getframerate())==(1,2,44100)
+    samples=np.frombuffer(f.readframes(f.getnframes()),dtype='<i2').reshape(13,-1)
+    assert np.abs(samples).max()<32767
+    amp=np.abs(np.fft.rfft(samples,axis=1))
+    pattern=[''.join('1' if x>100000 else '0' for x in amp[1:-1,hz//4]) for hz in range(3000,599,-400)]
+    assert pattern==['10001011111','11011000001','10101000010','10001000100']+['10001001000']*3,pattern
+payload=get(9,'beleg.png')
+Image.open(io.BytesIO(payload)).verify()
+tail=payload.split(bytes.fromhex('49454e44ae426082'))[1]
+assert tail.startswith(b'PK\x03\x04')
+ticket=get(9,'vorgang.txt').split()[0]
+assert ticket==get(8,'vorgang.txt').split()[0]
+with zipfile.ZipFile(io.BytesIO(tail)) as z:
+    assert len(z.namelist())==2 and z.testzip() is None
+    entry,=[z.read(n) for n in z.namelist() if ticket in z.read(n)]
+    assert b'PROFIL VERWECHSELT' in entry
+    band=int(re.search(rb'Band (\d+)',entry)[1])
+channel=re.search(r'M7 +(\w+)',get(10,'register.txt').decode())[1]
+cover=np.array(Image.open(io.BytesIO(get(10,'huelle.png'))))
+rows=list(csv.reader(io.StringIO(get(10,'pixel.csv').decode()),delimiter=';'))[1:]
+assert cover.shape==(24,16,3) and len(rows)==72
+found=[]
+for number,color,*values in rows:
+    raw=list(map(int,values))
+    assert raw==cover[int(number)-1,:,['Rot','Grün','Blau'].index(color)].tolist()
+    bits=''.join(str(v%2) for v in raw)
+    if int(bits,2).to_bytes(2,'big')==b'RH':
+        found.append((int(number),color))
+        assert all(b in get(10,'ascii.txt').decode() for b in [bits[:8],bits[8:]])
+assert found==[(band,channel)]==[(17,'Rot')]
+print(f'OK: {len(data)} Dateien, 10 Spuren, {minutes}, Archiv und Arbeitskopien identisch.')

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Die letzte Nachricht von LUMA - Falkenbrück</title>
+  <link rel="icon" href="bruecke.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="home lights">
+  <header class="mast tag">
+    <img alt="" src="bruecke.svg" width="44" height="31">
+    <strong>Stadtwerke Falkenbrück</strong><span class="division">Leitstelle West</span>
+    <div class="date">12. Nov 2026</div>
+    <div id="connection"><i></i><span>LUMA Offline</span></div>
+  </header>
+  <div id="panorama" role="img" aria-label="Falkenbrück im Morgennebel">
+    <!-- Panorama -->
+  </div>
+  <div role="alert" id="notice" hidden></div>
+  <main>
+    <section id="terminal" aria-label="Archivterminal">
+      <div id="consoleHead" class="tag">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8"/></svg>
+        <span id="heading">Digitale Spurensicherung</span>
+        <span id="below" hidden>Bild ↓ - Mehr lesen</span>
+        <span id="position"></span>
+      </div>
+      <div id="scroll" tabindex="0" aria-label="Terminalverlauf">
+        <div id="welcome">
+          <h1>Die letzte Nachricht von <em>LUMA</em></h1>
+          <p>In Falkenbrück gehen die Straßenlaternen aus. Auf Neles Bildschirm in der Leitstelle erscheint eine rätselhafte Nachricht.</p>
+        </div>
+        <div id="history" role="log" aria-label="Ausgabe" aria-live="polite" aria-relevant="additions"></div>
+      </div>
+      <form id="commandLine" autocomplete="off">
+        <div class="entry">
+          <label for="command" id="prompt">archiv@falkenbrueck:~$</label>
+          <div class="caret"><input id="command" aria-label="Befehl" aria-describedby="instruction" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=" "></div>
+        </div>
+        <p id="instruction">Befehl tippen und mit <kbd>Enter</kbd> bestätigen</p>
+      </form>
+      <div id="readMore" hidden><kbd>Enter</kbd> Weiterlesen</div>
+      <section id="editor" aria-label="Notizen" hidden></section>
+    </section>
+    <aside id="side" tabindex="0" aria-label="Lesehilfe"></aside>
+    <section id="reading" hidden aria-label="Prolog">
+      <div id="page" tabindex="0" role="region" aria-live="polite" aria-label="Vorlesetext"></div>
+      <div class="guide"><span id="pageCount"></span><span id="morePage" hidden><kbd>↓</kbd> Scrollen</span><span><kbd>←</kbd> Zurück</span><span><kbd>Esc</kbd> Schließen</span><span><kbd>Enter</kbd> <span id="nextPage"></span></span></div>
+    </section>
+  </main>
+  <noscript>Bitte JavaScript aktivieren, um das Archivterminal zu öffnen.</noscript>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="console" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m7 0h4"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1m3.3 0h.1m3.4 0h.1m3.5 0h.1m3.3 0h.1M5 12h.1m3.3 0h.1m3.4 0h.1m3.5 0h.1m3.3 0h.1M8 15.5h8"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M5 19V5q0-2 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7h6m-6 4h4"/></symbol>
+    <symbol id="lightbulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4"/></symbol>
+  </svg>
+</body>
+</html>

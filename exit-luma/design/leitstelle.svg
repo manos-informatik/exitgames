@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-labelledby="titel beschreibung">
+<title id="titel">Falkenbrück – Entwurf der Archivkonsole</title>
+<desc id="beschreibung">Über dem Terminal verschwindet eine Bogenbrücke im Nebel. Ein Mann mit rotem Schirm und ein Hund stehen an einer Laterne. Nele fragt nach der ersten Warnung. Rechts steht der Auftrag.</desc>
+<defs>
+ <linearGradient id="sky" x2="0.76" y2="0.45"><stop stop-color="#475f69"/><stop offset="1" stop-color="#bbc7c5"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="#152a36"/><stop offset=".31" stop-color="#263d48"/><stop offset=".87" stop-color="#91a6aa"/><stop offset="1" stop-color="#acbdbf"/></linearGradient>
+ <linearGradient id="river" x2="0.12" y2="1"><stop stop-color="#9dadaf"/><stop offset="1" stop-color="#556d7a"/></linearGradient>
+ <linearGradient id="fog" x2="0" y2="1"><stop stop-color="#bbc7c5" stop-opacity="0"/><stop offset="1" stop-color="#bbc7c5"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#11232e" stop-opacity="0"/><stop offset="1" stop-color="#233c49" stop-opacity=".85"/></linearGradient>
+ <g id="lamp" fill="currentColor">
+  <path d="M-5 0h10L3-34H2v-84h-4v84h-1Z M-4-115h8l6-24H-10Z M-13-139h26L2-150l-2-8-2 8Z"/>
+  <path fill="#8da0a6" d="M-6-136H6l-3 15h-6Z"/>
+ </g>
+ <path id="house" d="M0 0v-45l22-20 21 20V0Z"/>
+ <path id="tree" d="M0 0l2-51-20-35 19 26-9-53 8 26 6-37-4 49 15-17L2-70l2 18 21-26-19 33L8 0Z"/>
+ <style>
+ text{font-family:system-ui,'DejaVu Sans',sans-serif;fill:#e1eee9;font-size:19px}
+ .code{font-family:Consolas,'DejaVu Sans Mono',monospace;font-size:19px}
+ .tag{font-weight:bold;font-size:14px;letter-spacing:2px}
+ .muted{fill:#b0c5cc}.mint{fill:#7ee5c9}.amber{fill:#ffc477}
+ </style>
+</defs>
+<rect width="1280" height="760" fill="#101b22"/>
+<svg y="58" width="1280" height="202" viewBox="0 0 1280 202">
+ <rect width="1280" height="202" fill="url(#sky)"/>
+ <path fill="#677f87" opacity=".36" d="M0 87L130 63l70 12 135-11 138 18 122-19 94 13 61-19 154-8 93 13 77-20 206-22v150H0Z"/>
+ <g fill="#647b83" opacity=".55">
+  <path d="M336 144V79h50V53h7v26h50v65M561 155V91h62V68h6v23h42v64M824 141V74h23v-6h10v6h32v67M1030 150V80h65V58h7v22h91v70"/>
+  <path d="M921 124V58h-4l11-12 9-40 9 40 11 12h-4v66M885 125V77l31-18 25 14v52"/>
+  <use xlink:href="#house" x="976" y="126"/><use xlink:href="#house" x="1010" y="133"/>
+  <use xlink:href="#tree" transform="translate(1139 129) scale(.8)"/>
+ </g>
+ <rect width="1280" height="142" fill="url(#fog)"/>
+ <rect y="141" width="1280" height="61" fill="url(#river)"/>
+ <path fill="none" stroke="#bccbc9" opacity=".65" d="M400 167h89m12 6h161m-10 11h81m-110 9h106m-28-27h49m86-8h122m-44 17h87m-120 12h44m125-37h95m-215 13h176m-330 34h145"/>
+ <path fill="url(#fade)" fill-rule="evenodd" d="M0 119Q407 68 1110 123v25H993q-42-29-93 2h-18q-73-44-146 10h-32q-112-71-218 23h-44q-144-128-297 26H0Z"/>
+ <path d="M0 102Q407 55 1110 119M0 111Q407 62 1110 121" stroke="url(#fade)" fill="none" stroke-width="2"/>
+ <path d="M12 109Q409 63 1110 121" stroke="url(#fade)" stroke-width="15" stroke-dasharray="2 12" fill="none"/>
+ <use xlink:href="#lamp" color="#213844" transform="translate(99 108) scale(.65)"/>
+ <use xlink:href="#lamp" color="#344b55" transform="translate(364 95) scale(.49)"/>
+ <use xlink:href="#lamp" color="#5e757e" transform="translate(576 97) scale(.38)"/>
+ <use xlink:href="#lamp" color="#788d93" transform="translate(740 100) scale(.28)"/>
+ <use xlink:href="#lamp" color="#94a7ab" transform="translate(870 109) scale(.2)"/>
+ <path fill="url(#edge)" d="M938 0h342v203H938Z"/>
+ <path fill="#203843" d="M1050 202l101-72 129-5v77Z"/>
+ <g fill="#152b37">
+  <use xlink:href="#tree" transform="translate(1228 175) scale(1.7)"/>
+  <use xlink:href="#tree" transform="translate(1172 183) scale(1.2)"/>
+  <path d="M0 128l173 47 114 10 92 17H0Z"/>
+  <use xlink:href="#lamp" transform="translate(173 172) scale(1.05)"/>
+  <path d="M213 180l-1-26-5-1 4-28 4-7h8l6 9-2 28h-4l3 27h-4l-4-26-2 24Z"/>
+  <circle cx="219" cy="114" r="6"/>
+  <path d="M258 181l1-8-3-7 6 6h16l4-7 5 1 4 5-6 2-1 10h-3l-1-5h-16l-2 5Z"/>
+  <path d="M226 136q19 45 55 36M216 136v-32" stroke="#152b37" fill="none" stroke-width="1.6"/>
+ </g>
+ <path d="M177 113Q183 94 215 91Q247 92 254 110Q244 105 232 111Q216 106 202 112Q188 108 177 113" fill="#b13e36"/>
+ <path d="M202 112Q202 97 215 91Q229 94 232 111Q215 106 202 112" fill="#dd5845"/>
+</svg>
+<g transform="translate(34 18)" stroke="#7ee5c9" stroke-width="2" fill="none"><path d="M0 19v-8h33v8M0 19q8-14 16 0q9-14 17 0M6 11V3m21 8V3M0 6h33"/></g>
+<text x="84" y="36" class="tag">STADTWERKE FALKENBRÜCK</text>
+<text x="387" y="36" class="tag muted">/  LEITSTELLE WEST</text>
+<circle cx="1028" cy="29" r="4" fill="#ffc477"/>
+<text x="1045" y="35" class="tag amber">LUMA  ·  OFFLINE</text>
+<rect x="866" y="260" width="414" height="500" fill="#192b34"/>
+<path stroke="#40565e" d="M866 260v500M32 325h799M901 491h341M901 632h341"/>
+<text x="35" y="300" class="tag muted">ARCHIV   /   FRÜHSCHICHT</text>
+<text x="655" y="300" class="tag muted">12. NOV 2026</text>
+<text x="35" y="372" class="code"><tspan class="mint">archiv@falkenbrueck:~$</tspan> ls</text>
+<text x="35" y="406" class="code">einsatz.log    auftrag.txt</text>
+<text x="35" y="466" class="code"><tspan class="mint">archiv@falkenbrueck:~$</tspan> cat auftrag.txt</text>
+<path stroke="#7ee5c9" stroke-width="3" d="M36 507v132"/>
+<text x="56" y="522" class="tag mint">NELE VOGT</text>
+<text x="56" y="560">Ben hat vorhin noch mal gefragt, wann der Alarm losging.</text>
+<text x="56" y="592">Im Protokoll stehen zwei Warnungen. Ich brauche die Uhrzeit</text>
+<text x="56" y="624">der ersten, auf die Sekunde genau.</text>
+<text x="35" y="702" class="code mint">archiv@falkenbrueck:~$</text>
+<rect x="299" y="684" width="11" height="23" fill="#7ee5c9"/>
+<text x="901" y="300" class="tag muted">SPUR 01   /   OFFEN</text>
+<text x="900" y="358" style="font-size:30px;font-weight:bold">Der Anruf</text>
+<text x="901" y="403">Wann kam die erste Warnung?</text>
+<text x="901" y="439" class="code muted">solve HH:MM:SS</text>
+<text x="901" y="533" class="tag muted">HINWEISE</text>
+<text x="901" y="571"><tspan class="code mint">hint 1</tspan><tspan x="997">Denkanstoß</tspan></text>
+<text x="901" y="605"><tspan class="code mint">hint 2</tspan><tspan x="997">Methode</tspan></text>
+<text x="901" y="683"><tspan class="code mint">log</tspan><tspan x="997">Logbuch öffnen</tspan></text>
+<text x="901" y="717"><tspan class="code mint">help</tspan><tspan x="997">Alle Befehle</tspan></text>
+</svg>

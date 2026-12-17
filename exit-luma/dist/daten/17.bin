@@ -1,0 +1,23 @@
+STADTWERKE FALKENBRÜCK  •  Empfangsbuch (getrennt geführt)
+12.11.2026 / 08:16:40   Profil übernommen / Stadtnetz aktiv
+Dateiname  —
+SHA-256    9ac3852fce9309d87023031a5f705a6e4bd6e91eb5fcd5ae1d36575df05104a9
+
+NETZBETREIBER    Messstelle West / eigener Messkreis
+08:16:53   61 %
+08:16:54   61 %
+08:16:55   60 %
+Grenzwert  95 %
+
+HANDBUCH  /  Abschnitt 4
+TEST=0   Nur Messwerte aus dem Stadtnetz übernehmen.
+         Die übrigen Übungseinstellungen werden ignoriert.
+TEST=1   Nach der in START_NACH_SEKUNDEN angegebenen Wartezeit
+         die gespeicherte Übung abspielen. Die Übung liefert
+         Messwerte, Funk und Textmeldungen.
+
+WESTUFER    Verstrichene Zeit ab Übungsstart (Minuten:Sekunden)
++00:00      Lastgrenze erreicht
++00:09      Straßenlicht aus / Klinik versorgen
++00:12      Textkanal einblenden
++00:13      Steuerung in Ruhemodus versetzen

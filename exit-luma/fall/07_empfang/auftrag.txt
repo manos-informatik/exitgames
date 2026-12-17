@@ -1,0 +1,14 @@
+LEITSTELLE WEST    /    NELE VOGT    /    07    Drei Profile, zwei Uhren
+
+Ich hab die beiden Profile vom Wagen und ein drittes aus dem Reservegerät.
+Auf unserem Empfangsbeleg fehlt ausgerechnet der Dateiname. Die Prüfsumme
+ist noch da.
+
+Könnt ihr nachweisen, welche Datei um 08:16:40 geladen wurde? Und rechnet
+mal nach, wann mit dieser Datei das Textfenster aufgehen müsste. Wenn die
+Zeiten auseinanderliegen, haben wir was übersehen.
+
+Antwortformat und freiwillige Notizen
+Dateiname und berechnete Uhrzeit. Fürs Logbuch eignen sich die Rechnung und
+der Vergleich der Prüfsummen. Wenn ihr mögt, schreibt für Ben drei bis vier
+Sätze mit zwei Belegen und einer offenen Frage.

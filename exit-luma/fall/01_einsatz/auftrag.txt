@@ -1,0 +1,8 @@
+LEITSTELLE WEST    /    NELE VOGT    /    01    Der Anruf
+
+Ben hat vorhin noch mal gefragt, wann der Alarm losging. Im Protokoll stehen
+zwei Warnungen. Ich brauche die Uhrzeit der ersten, auf die Sekunde genau.
+
+Antwortformat und freiwillige Notizen
+Uhrzeit mit Sekunden. Wenn ihr mögt, haltet auch fest, wie lange danach das
+Licht ausging.

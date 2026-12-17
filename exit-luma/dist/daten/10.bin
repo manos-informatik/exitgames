@@ -1,0 +1,8 @@
+FUNKDIENST WEST   /   Lehrgang    •    Karte B
+01   Geht für jeden Buchstaben so viele Stellen vor, wie auf dem Display stehen.
+     Hinter Z geht es mit A weiter.
+02   Für den Versand mit Base64 codieren.
+     Der Empfänger macht die Schritte in umgekehrter Reihenfolge rückgängig.
+
+Alphabet    ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Beispiel    Bei einem Schritt wird aus AZ beim Senden BA.

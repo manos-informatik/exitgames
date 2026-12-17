@@ -1,0 +1,13 @@
+{
+  "name": "luma-falkenbrueck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "npm run build && node tests/game.test.js",
+    "test:browser": "npm run build && node tests/browser.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

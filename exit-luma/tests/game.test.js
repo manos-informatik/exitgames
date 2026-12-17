@@ -1,0 +1,212 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { archive, scenes, prologue } from '../dist/archiv.js'
+import { newGame, initial, validSave, run, pending, open, unlocked, complete, suggestions, logbook, tasks, path } from '../dist/game.js'
+import { routes, solutions, wrong } from './cases.js'
+
+const text = (g,cmd)=>run(g,cmd).map(x=>x.text).join('\n')
+const folder = id => archive[id].folder
+const play = (g,id) => {
+  run(g,'cd '+folder(id))
+  const result = run(g,'solve '+solutions[id][0])
+  while (pending(g)) result.push(...run(g,''))
+  return result
+}
+const roundTrip = g => {
+  const saved = JSON.parse(JSON.stringify({...initial(),game:g}))
+  assert(validSave(saved))
+  return saved.game
+}
+
+test('Aufträge, Hinweise, Dateiinhalt und Veröffentlichungsumfang',()=>{
+  assert.equal(archive.flatMap(a=>a.files).length,32)
+  assert.equal(prologue.length,10)
+  assert.match(prologue[4].text,/08:17:06/)
+  assert.match(prologue[6].text,/08:17:07/)
+  assert.equal(readdirSync('dist/daten').length,32)
+  assert.deepEqual(readdirSync('dist').sort(),['app.js','archiv.js','bruecke.svg','daten','game.js','index.html','style.css'])
+  for (const file of ['app.js','archiv.js','game.js','index.html','style.css']) {
+    assert.doesNotMatch(readFileSync('dist/'+file,'utf8'),/\u00b7|\bprobe\b|Antwortformat|freiwillig/i)
+  }
+  const dirs = readdirSync('fall').filter(f=>/^\d\d_/.test(f)).sort()
+  for (const [id,a] of archive.entries()) {
+    const dir = id ? 'fall/'+dirs[id-1]+'/' : 'fall/'
+    if (id) {
+      assert.deepEqual(a.files.map(f=>f.name).sort(),readdirSync(dir).sort())
+      assert.equal(a.hints.length,2)
+      assert.equal(a.folder,id===1?'~':dirs[id-1].slice(3))
+    }
+    const g = newGame(id)
+    assert.equal(text(g,'pwd'),path(id))
+    for (const {name,url} of a.files) {
+      const original = readFileSync(dir+(id ? name : 'probe.txt'))
+      let expected = original
+      if (name === 'auftrag.txt') {
+        const message = original.toString().split(/\r?\n\r?\nAntwortformat /)[0]
+        assert(message.includes('NELE VOGT') && message.length > 150)
+        expected = Buffer.from(message.replaceAll('\r\n','\n')+'\n')
+        assert.match(text(g,'grep Antwortformat auftrag.txt'),/Keine Treffer/)
+        assert.doesNotMatch(text(g,'cat auftrag.txt'),/Logbuch|Notizen|Wenn ihr mögt|Fürs Logbuch|Uhrzeit mit Sekunden/)
+      }
+      assert.deepEqual(readFileSync('dist/'+url),expected)
+      assert.equal(run(g,'get '+name)[0].value.url,url)
+      if (/\.(txt|log|cfg|csv)$/.test(name)) {
+        assert.equal(text(g,'cat '+name),expected.toString('utf8'))
+      } else {
+        for (const cmd of ['cat ','grep Bild ']) assert(text(g,cmd+name).includes('get '+name))
+      }
+    }
+  }
+  const content = readFileSync('dist/archiv.js','utf8')
+  for (const hidden of ['Mögliche Fassung','Lehrkraft','Material.','Denkanstoß**','Befundkarte','Sämtliche','Die Teams','In Falkenbrück ist heute Morgen eine Übung']) assert(!content.includes(hidden))
+})
+
+test('Shell - Suche, Pfade, unzulässige Eingaben und Vervollständigung',()=>{
+  const g = newGame()
+  assert.equal(text(g,'grep wArN einsatz.log'),'08:16:54 WARN LASTGRENZE\n08:17:04 WARN VERBINDUNG INSTABIL')
+  assert.match(text(g,'grep .* einsatz.log'),/Keine Treffer/)
+  assert.match(text(g,'grep frühschicht einsatz.log'),/Frühschicht/)
+  assert.match(text(g,'help'),/LINUX[\s\S]*SPIEL/)
+  assert.match(text(g,'help get'),/get DATEI/)
+  assert.match(text(g,'tools'),/hexedit[\s\S]*cyberchef[\s\S]*jimpl[\s\S]*GIMP[\s\S]*Audacity[\s\S]*Explorer[\s\S]*7-Zip/)
+  assert.match(text(g,'tools jimpl'),/nur das fiktive Foto/)
+  for (const cmd of ['__proto__','constructor','tools toString','cd /','pwd ..','grep','cat','hint 3','unknown','cat ../tutorial.txt','solve','bericht','nachtrag','ls kamera','cd kamera','log 1']) {
+    assert.equal(run(g,cmd)[0].type,'warn',cmd)
+  }
+  assert.deepEqual(g,newGame())
+  assert.deepEqual(suggestions(g,'c'),['cd','cat','clear'])
+  assert.deepEqual(suggestions(g,'grep WARN ein'),['einsatz.log'])
+  assert.deepEqual(suggestions(g,'solve 0'),[])
+  assert.deepEqual(suggestions(g,'cat a'),['auftrag.txt'])
+  assert.deepEqual(suggestions(g,'cd k'),[])
+  run(g,'cd ..')
+  assert.equal(g.dir,1)
+  play(g,1)
+  assert.deepEqual(suggestions(g,'cd k'),['kamera'])
+  assert.match(text(g,'ls'),/kamera\/  -  offen/)
+  run(g,'cd funk')
+  run(g,'cd kamera')
+  assert.equal(g.dir,2)
+  assert.deepEqual(suggestions(g,'cat '),['zufahrt.jpg','auftrag.txt'])
+  assert.equal(text(g,'cat formate.txt'),text(g,'get /'))
+  run(g,'cd ~')
+  assert.equal(g.dir,1)
+})
+
+test('Tutorial ist isoliert',()=>{
+  const g = newGame(0)
+  assert.equal(text(g,'pwd'),'~/tutorial')
+  assert.match(logbook(g),/Tutorial\ntutorial.txt/)
+  assert.deepEqual(suggestions(g,'cat t'),['tutorial.txt'])
+  assert.equal(text(g,'ls'),'tutorial.txt')
+  assert.equal(text(g,'cat tutorial.txt').trim(),'Verbindung steht')
+  assert.equal(text(g,'hint 1'),'Was meldet die Verbindung?')
+  assert.match(text(g,'hint 2'),/cat tutorial.txt/)
+  for (const cmd of ['cd ..','cd ~','cd kamera','solve 08:16:54','nachtrag','status','reset','cat einsatz.log']) assert.equal(run(g,cmd)[0].type,'warn')
+  assert.deepEqual(g,newGame(0))
+})
+
+for (const [i,route] of routes.entries()) test('Spielweg '+route.join(' → '),()=>{
+  let g = newGame()
+  const emitted = []
+  for (const [step,id] of route.entries()) {
+    const last = [1,3,3,5,5,6,7,9,9,10][step]
+    const allowed = Array.from({length:last},(_,i)=>i+1)
+    assert.deepEqual(unlocked(g),allowed)
+    assert(open(g).length <= 2 && open(g).includes(id))
+    assert.equal(complete(g),step>=7)
+    run(g,'cd ~')
+    const before = structuredClone(g)
+    const listed = text(g,'ls')
+    const read = text(g,'status')
+    const dump = logbook(g)
+    const choices = suggestions(g,'cd ')
+    for (const n of allowed.slice(1)) {
+      assert(choices.includes(folder(n)))
+      assert(listed.includes(folder(n)+'/  -  '+(g.solved.includes(n)?'gelöst':'offen')))
+    }
+    for (let n=last+1;n<=10;n++) {
+      const a = archive[n]
+      assert(!choices.includes(a.folder))
+      assert(!listed.includes(a.folder+'/'))
+      assert(!read.includes(a.title))
+      assert(!dump.includes(a.title))
+      assert(!read.includes(a.hints[0]))
+      for (const cmd of ['cd '+a.folder, 'cat '+a.folder+'/auftrag.txt', 'get '+a.folder+'/auftrag.txt']) {
+        assert.deepEqual(run(g,cmd),run(g,'cd nirgendwo'))
+      }
+      assert.equal(run(g,'hint '+n+' 1')[0].type,'warn')
+      assert.equal(run(g,'solve '+solutions[n][0])[0].type,g.solved.includes(1)?'info':'warn')
+    }
+    if (last<10) assert(!read.includes('Ruth Hansen'))
+    if (last<9) assert(!read.includes('Hecktür geht übrigens'))
+    if (step < 7) for (const cmd of ['nachtrag','bericht']) assert.equal(run(g,cmd)[0].type,'warn')
+    assert.deepEqual(g,before)
+    run(g,'cd '+folder(id))
+    assert.equal(g.dir,id)
+    const original = structuredClone(g)
+    for (const n of [2,1,1,2]) assert.equal(text(g,'hint '+n),archive[id].hints[n-1])
+    assert(text(g,'solve').includes(tasks[id][1]))
+    for (const error of [...wrong[id],solutions[id][0]+' x']) assert.equal(run(g,'solve '+error)[0].type,'warn',error)
+    assert.deepEqual(g,original)
+    for (const solution of solutions[id]) {
+      const copy = roundTrip(g)
+      const events = run(copy,'   SoLvE    '+solution.toLowerCase().replaceAll(' ','    ')+'  ')
+      assert.equal(events[0],scenes['reply'+id],solution)
+      assert.equal(copy.solved.at(-1),id)
+    }
+    const out = run(g,'solve '+solutions[id].at(-1))
+    assert.equal(out[0],scenes['reply'+id])
+    if ([1,3,7].includes(step)) assert.deepEqual(out.filter(e=>e.type==='nele'),[scenes['reply'+id]])
+    while (pending(g)) {
+      g = roundTrip(g)
+      const saved = structuredClone(g)
+      run(g,'solve '+solutions[id][0])
+      assert.deepEqual(g,saved)
+      out.push(...run(g,''))
+    }
+    emitted.push(...out)
+    assert.equal(g.dir,id)
+    const solved = roundTrip(g)
+    assert.equal(text(g,'solve '+solutions[id][0]),'Bereits gelöst')
+    assert.deepEqual(g,solved)
+    if (id === 7) {
+      assert.deepEqual(open(g),[])
+      assert.equal(g.extra,false)
+      assert.equal(g.seen.at(-1),'window')
+      assert(!text(g,'status').includes('Hecktür geht übrigens'))
+      assert(!suggestions(g,'cd ').includes('belege'))
+      assert.equal(run(g,'cd rueckkanal')[0].type,'warn')
+      g = roundTrip(g)
+      emitted.push(...run(g,'nachtrag'))
+    }
+    if (g.extra) {
+      const snap = roundTrip(g)
+      emitted.push(...run(g,'nachtrag'))
+      assert.deepEqual(g,snap)
+    }
+  }
+  assert.equal(g.seen.length,Object.keys(scenes).length)
+  for (const [key,scene] of Object.entries(scenes)) assert.equal(emitted.filter(e=>e===scene).length,1,key)
+  assert.deepEqual(g.seen.slice(-6),['reply10','tape','period','phone','answer','tilt'])
+  assert.deepEqual(g.solved,route)
+  assert(!logbook(g).includes('Ruth Hansen'))
+  assert.match(text(g,'status'),/Ruth Hansen/)
+  assert(run(g,'status').some(e => e.label === 'Ein Anruf nach acht Jahren'))
+  assert.match(text(g,'status'),/Keksdose/)
+})
+
+test('Lokale Entwürfe, Exportgrenzen und Version',()=>{
+  const g = newGame()
+  play(g,1)
+  play(g,3)
+  g.team = 'Käuze'
+  g.notes[3] = ['Öffnen\nZweite Zeile','<img>','Was heißt das?']
+  assert.deepEqual(g,roundTrip(g))
+  const dump=logbook(g)
+  assert.doesNotMatch(dump,/\u00b7/)
+  for (const expected of [g.team,...g.notes[3],'Spur 02','Spur 03','funk.wav','gelöst','offen']) assert(dump.includes(expected))
+  for (const hidden of ['auftrag.txt','solve','Spur 04','DREI','08:16:54','NELE']) assert(!dump.includes(hidden))
+  for (const invalid of [null,{}, {version:10}, {...initial(),game:{...g,dir:9}}, {...initial(),game:{...g,solved:[7]}}]) assert.equal(validSave(invalid),false)
+})
