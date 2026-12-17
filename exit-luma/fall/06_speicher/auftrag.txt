@@ -1,15 +1,15 @@
 LEITSTELLE WEST    /    NELE VOGT    /    06    Was nach dem Abschalten blieb
 
-Ben hat mir gerade einen Screenshot geschickt. In der Nachbarschaftsgruppe
-schreibt einer, LUMA hätte nach der Nachricht ihren Speicher gelöscht.
-Darunter fragen schon drei Leute, ob heute Abend die Laternen wieder
-angehen.
+In der Nachbarschaftsgruppe behauptet jemand, LUMA hätte nach der Nachricht
+ihren Speicher gelöscht. Ben will wissen, ob da was dran ist.
 
-Der Rechner am Ersatzplatz hat die letzten Daten von LUMA gesichert. Ich seh
-lauter Kästchen und Punkte, dazwischen einzelne Wörter. Offenbar liegen
-mehrere Vorgänge durcheinander. Welcher gehört zu dem Funkspruch und dem
-Gebäude auf dem Foto? Ich brauch die ID und den letzten Status dieses
-Vorgangs.
+Zum Glück hat der Ersatzrechner noch eine Kopie gesichert. Ich hab mir
+speicher.bin als Hexdump angesehen. Erst dachte ich, da stehen nur Zahlen.
+Dann hab ich mitten zwischen den Punkten ein paar Buchstaben entdeckt. Die
+IT hat mir noch handbuch.txt dazugelegt.
+
+Welcher Vorgang passt zu unserem Funkspruch und dem Bild vom Westufer?
+Schickt mir seine ID und den letzten Status, den ihr für ihn belegen könnt.
 
 Antwortformat und freiwillige Notizen
 ID und letzter Status für diese ID.

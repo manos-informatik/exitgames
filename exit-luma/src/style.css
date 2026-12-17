@@ -314,6 +314,8 @@ textarea {height:clamp(4rem,11vh,10rem);resize:vertical}
 .playing #side dd {font-size:.94rem}
 .task h3,.entryNotes h3 {font-size:clamp(1.13rem,1.66vw,1.5rem);margin:.48rem 0 .4rem;line-height:1.2}
 .entryNotes h3 {font-size:1rem;margin-top:1rem}
+.investigation {margin:.5rem 0;padding-left:1.45rem;font-size:.95rem}
+.investigation li::marker {color:var(--mint);font-family:var(--mono)}
 .lesson {font-size:.94rem;color:var(--muted)}
 .format {margin-top:.36rem}
 .slots {color:var(--white);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.2rem}

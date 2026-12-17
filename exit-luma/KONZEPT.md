@@ -185,7 +185,7 @@ Befehle, Zeitstempel und Messwerte stehen in **Consolas** oder **DejaVu Sans Mon
 
 Die Stadtwerke haben ihre Geräte über Jahre einzeln ausgetauscht. Das erklärt, warum das Schrankenfoto wie eine gewöhnliche Kameraaufnahme aussieht, das alte Funkgerät ein grünes Rasterdisplay hat und auf der Bandhülle gerade einmal Platz für eine winzige Pixelbrücke ist. Dieses Brückenmotiv taucht schon im Zeichen der Stadtwerke oben links auf.
 
-**Die Beweiskopien bleiben unverändert.** Der Nebel gehört ins Panorama. Bilder, Ton und Speicherabzüge werden außerhalb des Terminals untersucht. Es gibt keine automatische Vorschau oder Dateityperkennung. So verrät auch der Browser im Spiel nicht vorzeitig, was sich in `funk.wav` verbirgt. Auch Downloads behalten ihre ursprünglichen Bytes. So bleibt der erste Blick auf die Fassade in Spur 5 den Teams vorbehalten.
+**Die Beweiskopien bleiben unverändert.** Der Nebel gehört ins Panorama. Bilder, Ton und Binärdateien werden außerhalb des Terminals untersucht. Es gibt keine automatische Vorschau oder Dateityperkennung. So verrät auch der Browser im Spiel nicht vorzeitig, was sich in `funk.wav` verbirgt. Auch Downloads behalten ihre ursprünglichen Bytes. So bleibt der erste Blick auf die Fassade in Spur 5 den Teams vorbehalten.
 
 Neles Antworten tragen ihren Namen und eine schmale Linie am linken Rand. Systemmeldungen beginnen mit Uhrzeit und Quelle. Warnungen sind am Wort `WARN` erkennbar. Wenn eine Eingabe scheitert, bleibt die bisherige Ausgabe stehen. Auf Flackern, Sirenen und rote Fehlerblitze verzichten. Bei reduzierter Bewegung wechseln die Szenen als Standbilder. Sämtliche Hinweise sind auch ohne Ton verständlich.
 
@@ -283,7 +283,7 @@ Bei `hint 1` gibt Nele einen Denkanstoß. Mit `hint 2` öffnet sich die passende
 
 > Ben hat vorhin noch mal gefragt, wann der Alarm losging. Im Protokoll stehen zwei Warnungen. Ich brauche die Uhrzeit der ersten, auf die Sekunde genau.
 
-**Material.** `einsatz.log` enthält 24 Ereignisse. Hier sind die wichtigsten Zeilen. Alle Zeiten gehören zum selben Tag und derselben Ortszeit.
+**Material.** `einsatz.log` enthält 281 Ereignisse. Zwischen den Routineeinträgen der Messstationen lassen sich die beiden Warnungen mit einer gezielten Suche finden. Hier sind die wichtigsten Zeilen. Alle Zeiten gehören zum selben Tag und derselben Ortszeit.
 
 ```text
 08:16:40 INFO WARTUNG ENDE
@@ -372,12 +372,12 @@ Im Archiv erscheinen `telegramm/` und `westufer/`.
 >
 > Unten am Bildrand blendet die Leitstelle den Namen des Gebäudes ein, das gerade Vorrang hat. Kriegt ihr den Namen lesbar? Ich brauch noch die Zahl der großen, hellen Fenster in der obersten Reihe. Ist da eins dabei, das anders aussieht?
 
-**Material.** `monitor.png` ist ein simuliertes Kamerabild mit 960 × 540 Pixeln und 8 Bit Graustufen. Die Szene liegt zwischen den Werten 4 und 8. Nur die Kontrolllampe hat den Wert 255. Die Messdaten enthalten Fassaden, Fenster, Reflexionen und eine Statuszeile. [Kontrollansicht für die Lehrkraft](lehrkraft/tonwerte.png).
+**Material.** `monitor.png` ist ein simuliertes Kamerabild mit 960 × 540 Pixeln und 16 Bit Graustufen. Die Szene nutzt die Werte 0, 7, 14, 21 und 28 von 65535. Nur die Kontrolllampe erreicht 65535. Die heruntergeladene PNG direkt öffnen, denn bei einem Screenshot oder einer Umwandlung in 8 Bit gehen die Unterschiede verloren. Die Messdaten enthalten Fassaden, Fenster, Reflexionen und eine Statuszeile. [Kontrollansicht für die Lehrkraft](lehrkraft/tonwerte.png).
 
 - **Denkanstoß** – Der Punkt rechts oben ist weiß. Seid ihr sicher, dass der Rest überall gleich schwarz ist?
-- **Methodenhinweis** – Öffnet in GIMP „Farben → Werte“. Im Histogramm liegen die interessanten Pixel ganz links. Zieht den weißen Regler der Eingabewerte weit nach links. Was passiert mit der Häuserfront?
+- **Methodenhinweis** – Öffnet die Originaldatei in GIMP und behaltet 16 Bit bei. Setzt unter „Farben → Werte“ den weißen Eingabewert von 255 auf 1. Bestätigt mit OK und wiederholt den Schritt mit einem Weißwert um 28.
 
-**Lösung.** In [GIMP](https://docs.gimp.org/3.0/de/gimp-tool-levels.html) unter Farben → Werte die Eingabegrenzen auf 4 und 8 setzen. Die Antwort lautet `KLINIK 6`. Auch `Krankenhaus 6` annehmen. Den Teams kurz Zeit lassen, das kleinere Fenster zu entdecken. Die sichtbaren Fenster belegen, dass dort Licht brannte. Die Herkunft des Stroms lässt sich am Bild allein nicht ablesen.
+**Lösung.** In [GIMP](https://docs.gimp.org/3.0/de/gimp-tool-levels.html) unter „Farben → Werte“ mit nichtlinearen Werten arbeiten. Auf der Skala von 0 bis 255 zunächst die Eingabegrenzen 0 und 1 einstellen, mit OK bestätigen und den Dialog erneut öffnen. Nun die Grenzen 0 und 28 wählen. Gamma jeweils bei 1 belassen. Die Antwort lautet `KLINIK 6`. Auch `Krankenhaus 6` annehmen. Den Teams kurz Zeit lassen, das kleinere Fenster zu entdecken. Die sichtbaren Fenster belegen, dass dort Licht brannte. Die Herkunft des Stroms lässt sich am Bild allein nicht ablesen.
 
 **Nele**
 
@@ -402,22 +402,24 @@ STADTARCHIV    Sicherung abgeschlossen
 
 ### 6 · Was nach dem Abschalten blieb · 8 min
 
-> Ben hat mir gerade einen Screenshot geschickt. In der Nachbarschaftsgruppe schreibt einer, LUMA hätte nach der Nachricht ihren Speicher gelöscht. Darunter fragen schon drei Leute, ob heute Abend die Laternen wieder angehen.
+> In der Nachbarschaftsgruppe behauptet jemand, LUMA hätte nach der Nachricht ihren Speicher gelöscht. Ben will wissen, ob da was dran ist.
 >
-> Der Rechner am Ersatzplatz hat die letzten Daten von LUMA gesichert. Ich seh lauter Kästchen und Punkte, dazwischen einzelne Wörter. Offenbar liegen mehrere Vorgänge durcheinander. Welcher gehört zu dem Funkspruch und dem Gebäude auf dem Foto? Ich brauch die ID und den letzten Status dieses Vorgangs.
+> Zum Glück hat der Ersatzrechner noch eine Kopie gesichert. Ich hab mir speicher.bin als Hexdump angesehen. Erst dachte ich, da stehen nur Zahlen. Dann hab ich mitten zwischen den Punkten ein paar Buchstaben entdeckt. Die IT hat mir noch handbuch.txt dazugelegt.
+>
+> Welcher Vorgang passt zu unserem Funkspruch und dem Bild vom Westufer? Schickt mir seine ID und den letzten Status, den ihr für ihn belegen könnt.
 
-**Material.** Der 4 KiB große Speicherabzug `speicher.bin` enthält zehn lesbare Zeichenfolgen. Die Reihenfolge im Speicher entspricht der Belegung freier Plätze. Zeitstempel innerhalb der Meldungen geben die tatsächliche Reihenfolge an. Zwei Vorgänge haben denselben Plan, zwei dasselbe Ziel.
+**Material.** In der Hexdump-Ansicht der 4 KiB großen Datei `speicher.bin` sind zehn ASCII-Zeichenfolgen zu finden. Die Reihenfolge im Speicher entspricht der Belegung freier Plätze. Zeitstempel innerhalb der Meldungen geben die tatsächliche Reihenfolge an. Zwei Vorgänge haben denselben Plan, zwei dasselbe Ziel. `handbuch.txt` zeigt an einem neutralen Beispiel, wie sich Bytes und Zeichen im Hexdump entsprechen.
 
-- **Denkanstoß** – Der letzte Eintrag ganz unten klingt schlüssig. Gehört er wirklich zu unserem Gebäude? Schaut mal, welche Nummern immer wieder auftauchen.
-- **Methodenhinweis** – Ladet die Datei in CyberChef und sucht mit „Strings“ nach lesbaren Texten. Findet die Zeile, die zu beiden Spuren passt. Vergleicht dann nur Zeiten mit derselben ID.
+- **Denkanstoß** – In der Textspalte sind mir ein paar Buchstaben aufgefallen. Wie nennt man eine ganze Folge von Zeichen auf Englisch? Schaut euch auch das Beispiel in handbuch.txt an.
+- **Methodenhinweis** – Holt die Originaldatei mit get speicher.bin und öffnet tools cyberchef. Zieht die Datei in Input. Sucht unter Operations nach „Strings“ und zieht die Operation ins Rezept. Vergleicht PLAN und ZIEL mit euren beiden Funden. Welche STATUS-Meldung derselben ID hat die späteste Uhrzeit?
 
-**Lösung.** [CyberChef](https://gchq.github.io/CyberChef/) oder die Textspalte in HexEd.it verwenden. Nur `K8` verbindet das Wort aus Spur 4 mit dem Ziel aus Spur 5. Für K8 ergibt sich zeitlich sortiert folgende Folge.
+**Lösung.** [CyberChef](https://gchq.github.io/CyberChef/) mit „Strings“ direkt auf die Binärdatei anwenden oder die Textspalte in HexEd.it lesen. Nur `K8` verbindet das Wort aus Spur 4 mit dem Ziel aus Spur 5. Für K8 ergibt sich zeitlich sortiert folgende Folge (Abstände gekürzt).
 
 ```text
-08:16:54 ID=K8 INPUT=LASTGRENZE
-08:17:02 ID=K8 STATUS=AKTIV
-08:17:03 ID=K8 PLAN=NOTSTROM ZIEL=KLINIK LICHT=AUS
-08:17:07 ID=K8 STATUS=RUHEMODUS
+08:16:54 | ID: K8 | INPUT: LASTGRENZE
+08:17:02 | ID: K8 | STATUS: AKTIV
+08:17:03 | ID: K8 | PLAN: NOTSTROM | ZIEL: KLINIK | LICHT: AUS
+08:17:07 | ID: K8 | STATUS: RUHEMODUS
 ```
 
 Antwort `K8 RUHEMODUS`. B4 betrifft das Depot, L2 eine frühere Prüfung der Klinik. Die letzte gespeicherte Zeile gehört zu B4. Der Auszug belegt den gemeldeten Zustand von K8 um 08:17:07. Über spätere Vorgänge sagt er nichts aus.
@@ -663,7 +665,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 
 **Auslieferung.** Eine statische Anwendung mit HTML, CSS und JavaScript. Der veröffentlichbare Ordner `dist/` enthält `index.html`, die benötigten lokalen Ressourcen und die vorgesehenen Downloads. Alle Ressourcen relativ zum Anwendungsordner adressieren, damit auch ein Link wie `https://schule.example/informatik/luma/` funktioniert. Die Schule benötigt weder Serverlogik noch eine installierte Laufzeit auf den Schülerrechnern. Referenz sind aktuelle Desktopbrowser unter Windows. Keine Accounts, zentrale Abgabe, Telemetrie oder externe Schrift- und Skriptdienste. Analysewerkzeuge sind die einzige vorgesehene Nutzung externer Angebote.
 
-**Inhalte und Dateien.** Auftrag, Dateiliste, zwei Hinweise, Lösung, Einzelantwort und Übergänge je Spur getrennt von der Darstellung pflegen. Die 31 Dateien der zehn Spuren sowie `fall/probe.txt` bytegetreu bereitstellen. Auf dem Webserver bei Bedarf eine neutrale Endung für den Transport verwenden und beim Download den ursprünglichen Namen setzen. Die Dateinamen im Terminal bleiben unverändert. Weder `KONZEPT.md`, `lehrkraft/`, die Gesamt-ZIP noch das alle Spuren verratende `Hilfen.html` ausliefern. `fall/Logbuch.txt` ist nur die Papieralternative. Das Spiel erzeugt seinen Export selbst. Die Oberfläche steuert die Freigaben. Wer gezielt die statischen Dateien oder den Quelltext untersucht, kann spätere Inhalte finden. Das Spiel ist für eine unbenotete Ermittlung gedacht.
+**Inhalte und Dateien.** Auftrag, Dateiliste, zwei Hinweise, Lösung, Einzelantwort und Übergänge je Spur getrennt von der Darstellung pflegen. Die 32 Dateien der zehn Spuren sowie `fall/probe.txt` bytegetreu bereitstellen. Auf dem Webserver bei Bedarf eine neutrale Endung für den Transport verwenden und beim Download den ursprünglichen Namen setzen. Die Dateinamen im Terminal bleiben unverändert. Weder `KONZEPT.md`, `lehrkraft/`, die Gesamt-ZIP noch das alle Spuren verratende `Hilfen.html` ausliefern. `fall/Logbuch.txt` ist nur die Papieralternative. Das Spiel erzeugt seinen Export selbst. Die Oberfläche steuert die Freigaben. Wer gezielt die statischen Dateien oder den Quelltext untersucht, kann spätere Inhalte finden. Das Spiel ist für eine unbenotete Ermittlung gedacht.
 
 **Sitzung.** Je Browserprofil und Anwendungspfad einen versionierten lokalen Spielstand führen. Nach jeder Änderung gelöste Spuren, aktuellen Ordner, Nachtragsstatus, Leseposition, bisherige Nachrichten, Entwürfe und Einstellungen speichern. Nach Neuladen zunächst `weiter` und `reset` anbieten, ohne private Notizen anzuzeigen. Bei blockiertem Speicher im Arbeitsspeicher weiterspielen und auf den Verlust beim Neuladen sowie `export` hinweisen. Bei unbekanntem Speicherformat verständlich auf das Problem hinweisen und vor dem Zurücksetzen bestätigen lassen. Beim Zurücksetzen nur den eigenen Spielstand löschen, den angezeigten Verlauf und die Eingabehistorie leeren und zum Startbildschirm zurückkehren. Freitext, Dateiinhalte und Befehle immer als Text darstellen.
 
@@ -676,7 +678,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 - [ ] Alle acht Kombinationen der drei Reihenfolgeentscheidungen prüfen. Kein verfrühter Zugriff über `ls`, `cd`, Tab, `status`, `cat`, `get` oder `hint`. Bereits gelöste Spuren und Wiederholungen dürfen keinen Übergang verdoppeln.
 - [ ] Zwei komplette Durchläufe testen. Einer kommt ohne Logbuch, Bericht und Kürzel bis zum Abspann. Der andere enthält Umlaute und mehrzeilige Notizen. In beiden erscheint Bens Korrektur genau einmal. Der Nachtrag beginnt nur auf Eingabe.
 - [ ] Nach einer einzelnen gelösten Parallelspur, mitten in einer Szene, beim Bearbeiten eines Berichts und nach dem Hauptfall neu laden. Fortschritt und Texte prüfen. Fehlenden Browserspeicher, Abbruch von `reset` und bestätigtes Zurücksetzen testen.
-- [ ] `python3 lehrkraft/pruefen.py` überprüft das vorhandene Unterrichtsmaterial. Zusätzlich alle 32 über die Webanwendung heruntergeladenen Dateien mit ihren jeweiligen Originalen in `fall/` byteweise vergleichen. Die Materialprüfung allein bestätigt noch keine Browserfunktion.
+- [ ] `python3 lehrkraft/pruefen.py` überprüft das vorhandene Unterrichtsmaterial. Zusätzlich alle 33 über die Webanwendung heruntergeladenen Dateien mit ihren jeweiligen Originalen in `fall/` byteweise vergleichen. Die Materialprüfung allein bestätigt noch keine Browserfunktion.
 
 ### Beim Probelauf auf die Geschichte achten
 

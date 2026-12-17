@@ -14,7 +14,7 @@ with zipfile.ZipFile(root/'LUMA-Fallakte.zip') as archive:
     data={name:archive.read(name) for name in archive.namelist()}
     for name,value in data.items():
         assert value==(root/'fall'/name).read_bytes(),name
-assert len(data)==34 and data['Hilfen.html'].count(b'<details>')==30
+assert len(data)==35 and data['Hilfen.html'].count(b'<details>')==30
 def get(n,file):
     value,=[v for k,v in data.items() if k.startswith(f'{n:02}_') and k.endswith('/'+file)]
     return value
@@ -23,7 +23,9 @@ for n in range(1,11):
 def time(s):
     return datetime.strptime(s,'%H:%M:%S')
 lines=get(1,'einsatz.log').decode().splitlines()[2:]
-assert len(lines)==24
+assert len(lines)==281
+assert lines==sorted(lines,key=lambda line:time(line[:8]))
+assert not any(' WARN ' in line for line in lines[:80]+lines[-80:])
 warnings=[l[:8] for l in lines if ' WARN ' in l]
 assert warnings==['08:16:54','08:17:04']
 off=next(l[:8] for l in lines if 'LICHT AUS' in l)
@@ -39,14 +41,26 @@ cipher=base64.b64decode(get(4,'telegramm.txt').strip(),validate=True)
 word=''.join(chr(65+(b-65-3)%26) for b in cipher)
 assert word=='NOTSTROM'
 img=np.array(Image.open(io.BytesIO(get(5,'monitor.png'))))
-assert img.shape==(540,960) and set(np.unique(img))=={4,5,6,7,8,255}
-assert sorted(map(len,re.findall(b'\x08+',img[180].tobytes())))==[30]+[51]*6
-records=[s.decode() for s in re.findall(rb'[ -~]{6,}',get(6,'speicher.bin'))]
+assert img.shape==(540,960) and set(np.unique(img))=={0,7,14,21,28,65535}
+assert np.all(np.rint(img[img!=65535] * (1023/65535))==0)
+assert img[29,917]==65535 and not np.any(img[40:]==65535)
+# Beide Tonwertspreizungen mit nichtlinearen Eingabewerten simulieren.
+revealed=np.clip(img.astype(float)/65535 * 255 * (255/28),0,1)
+assert np.allclose(revealed, np.asarray(Image.open(root/'lehrkraft/tonwerte.png'))/255, atol=.03)
+assert sorted(map(len,re.findall(b"\x01+",(img[180]==28).tobytes())))==[30]+[51]*6
+dump=get(6,'speicher.bin')
+assert len(dump)==4096 and b'Hexdump' in get(6,'handbuch.txt')
+def messages(raw):
+    return [' '.join(s.decode().split()) for s in re.findall(rb'[ -~]{6,}',raw)]
+records=messages(dump)
 assert len(records)==10
-plan,=[s for s in records if 'PLAN='+word+' ZIEL=KLINIK' in s]
-key=plan.split()[1]
-last=max(s for s in records if key in s and 'STATUS=' in s)
-assert last=='08:17:07 ID=K8 STATUS=RUHEMODUS'
+# Der gemeldete Lesefehler lässt drei Bytes pro Zeilenwechsel aus.
+cropped=bytes(b for i,b in enumerate(dump) if 2<=i%16<=14)
+assert messages(cropped)==records
+plan,=[s for s in records if f'PLAN: {word} | ZIEL: KLINIK' in s]
+key=plan.split(' | ')[1]
+last=max(s for s in records if key in s and 'STATUS:' in s)
+assert last=='08:17:07 | ID: K8 | STATUS: RUHEMODUS'
 ref=get(7,'leitstelle.txt').decode()
 digest=re.search('[0-9a-f]{64}',ref)[0]
 assert digest in doc

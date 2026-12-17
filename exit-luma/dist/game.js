@@ -8,7 +8,7 @@ export const tasks = [
   ['Was für eine Datei ist das und welches Wort steht darin?', 'DATEITYP WORT', /^\S+ \S+$/, /^png (drei|3)$/],
   ['Welches Wort wurde gefunkt?', 'KLARTEXT', /^\S+$/, /^notstrom$/],
   ['Welches Gebäude hat Vorrang und wie viele große Fenster sind oben hell?', 'GEBÄUDE ANZAHL', /^\S+ \S+$/, /^(klinik|krankenhaus) (6|sechs)$/],
-  ['Welche ID passt zu beiden Funden und was war ihr letzter Status?', 'ID STATUS', /^\S+ \S+$/, /^k8 ruhemodus$/],
+  ['Welche ID gehört zu euren beiden Funden? Welcher Status galt zuletzt?', 'ID STATUS', /^\S+ \S+$/, /^k8 ruhemodus$/],
   ['Welche Datei wurde geladen und wann müsste das Textfenster aufgehen?', 'DATEINAME HH:MM:SS', /^\S+\.\S+ \d{1,2}:\d\d:\d\d$/, /^s(ue|ü)d\.cfg 0?8:17:06$/],
   ['Wie lautet die Funkkennung?', 'FUNKKENNUNG', /^[a-z]\d$/, /^m7$/],
   ['Welcher Fehler und welche Bandnummer stehen auf dem passenden Beleg?', 'FEHLER BANDNUMMER', /^\S+ \S+ (band )?\d+$/, /^profil verwechselt (band )?17$/],
@@ -17,7 +17,7 @@ export const tasks = [
 
 // Beispiele enthalten keine Falldaten. Erkenntnisse erscheinen erst nach der Lösung.
 export const examples = ['bereit', '12:34:56', 'NORD-01 12:34:56', 'JPG MOND', 'MORGEN',
-  'SCHULE 4', 'A1 AKTIV', 'test.cfg 12:34:56', 'A1', 'KABEL DEFEKT 42', 'AB']
+  'SCHULE 4', 'A1 PAUSE', 'test.cfg 12:34:56', 'A1', 'KABEL DEFEKT 42', 'AB']
 const formats = [
   'Gebt das zweite Wort der Datei ein.', 'Die Uhrzeit braucht Stunden, Minuten und Sekunden.',
   'Gebt zuerst die Kamerakennung und dann die Uhrzeit mit Sekunden ein.',
@@ -33,7 +33,7 @@ export const lessons = [null,
   ['Dateisignaturen', 'Die ersten Bytes können ein Dateiformat verraten, auch wenn die Endung irreführt.'],
   ['Codierung und Verschlüsselung', 'Base64 codiert Daten. Bei der Caesar-Verschlüsselung bestimmt ein Schlüssel die Verschiebung.'],
   ['Tonwerte', 'Eine Tonwertkorrektur kann geringe Helligkeitsunterschiede sichtbar machen.'],
-  ['Speicheranalyse', 'Eine gemeinsame ID verbindet Einträge, die im Speicher verstreut liegen.'],
+  ['Hexdump', 'Zwischen den Bytes lassen sich lesbare Zeichenfolgen finden. Die ID verbindet die Meldungen eines Vorgangs, die Uhrzeiten zeigen ihre Reihenfolge.'],
   ['Prüfsummen', 'Mit einer SHA-256-Prüfsumme lässt sich eine Dateikopie mit einem bekannten Stand vergleichen.'],
   ['Spektrogramme', 'Ein Spektrogramm zeigt, zu welchen Zeiten bestimmte Frequenzen im Signal vorkommen.'],
   ['Dateiaufbau', 'Hinter den Bilddaten können weitere Daten liegen, die ein Bildbetrachter nicht zeigt.'],

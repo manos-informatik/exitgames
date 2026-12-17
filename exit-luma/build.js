@@ -42,12 +42,18 @@ function fileData(path, name, original = name) {
 }
 const folders = readdirSync('fall').filter(f => /^\d\d_/.test(f)).sort()
 assert.equal(folders.length, 10)
+const supplements = []
 const archive = [{ folder: 'tutorial', title: 'Verbindungstest', files: [fileData('', 'tutorial.txt', 'probe.txt')],
   hints: ['Was meldet die Verbindung?', 'Lest die Datei mit cat tutorial.txt.'] }]
 for (const [i, folder] of folders.entries()) {
   const n = i + 1
   const source = blocks[n]
-  const files = readdirSync('fall/' + folder).sort().map(f => fileData(folder + '/', f))
+  const files = []
+  for (const name of readdirSync('fall/' + folder).sort()) {
+    // Nachträge erhalten neue Download-URLs, damit bestehende Beweise ihre Nummer behalten.
+    if (name === 'handbuch.txt') supplements.push({files, folder, name})
+    else files.push(fileData(folder + '/', name))
+  }
   files.push(...files.splice(files.findIndex(f => f.name === 'auftrag.txt'), 1)) // Auftrag hinter den Beweisen
   assert.equal(files.at(-1).name, 'auftrag.txt')
   const hints = [...source.matchAll(/^- \*\*(?:Denkanstoß|Methodenhinweis)\*\* – (.+)$/gm)].map(m => clean(m[1]))
@@ -60,7 +66,8 @@ for (const [i, folder] of folders.entries()) {
   assert(response.startsWith('> '))
   add('reply' + n, 'nele', quotes(response).join('\n\n'))
 }
-assert.equal(serial, 32)
+for (const {files,folder,name} of supplements) files.splice(-1, 0, fileData(folder + '/', name))
+assert.equal(serial, 33)
 const after = (n, marker) => blocks[n].slice(blocks[n].indexOf(marker) + marker.length)
 add('tin', 'nele', quotes(after(3, '**Sobald Foto'))[0])
 const memory = after(5, '**Sobald Funkwort')

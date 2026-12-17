@@ -229,7 +229,13 @@ function sidebar() {
     detail.className = 'task'
     detail.append(el('h3','',archive[id].title))
     if (!solved) {
-      detail.append(el('p','',tasks[id][0]))
+      if (id === 6) {
+        const steps = el('ol','investigation')
+        for (const question of ['Was lässt sich im Hexdump lesen?', 'Welcher Vorgang passt zu beiden Funden?', 'Was war sein letzter Status?']) {
+          steps.append(el('li','',question))
+        }
+        detail.append(steps)
+      } else detail.append(el('p','',tasks[id][0]))
       const format = el('code','format','solve ')
       format.append(el('span','slots',tasks[id][1]))
       detail.append(format, el('small','example','Beispiel: solve ' + examples[id]))
@@ -253,6 +259,9 @@ function sidebar() {
     const rows = [['bericht','Für Ben schreiben'],['bilanz','Auswertung'],['export','Logbuch sichern']]
     if (!game.extra) rows.unshift(['nachtrag','Zusatzfall öffnen'])
     section(game.seen.includes('tilt') ? 'Epilog gelesen' : 'Hauptfall gelöst','book',rows)
+  }
+  if (id === 6 && !solved) {
+    section('Bisherige Funde','book',[['Spur 04','NOTSTROM'],['Spur 05','KLINIK']])
   }
   if (!solved && id) section('Hinweise','lightbulb',[['hint 1','Denkanstoß'],['hint 2','Methode']])
   if (latestCopy) section('Letzte Kopie','download').append(el('code','copy',latestCopy))

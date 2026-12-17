@@ -32,6 +32,6 @@ Die fertige Fallakte lässt sich ohne Python verteilen. Das Foto ist eine KI-gen
 - Die beiden Kontrollansichten für die Lehrkraft sind getrennte Abbildungen. Nach Änderungen an Messbild oder Tonsignal auch diese erneuern. Bei unveränderten Quellen sind die folgenden Befehle aus dem Projektverzeichnis geeignet.
 
 ```sh
-ffmpeg -v error -y -i fall/05_westufer/monitor.png -vf "lut=y='clip((val-4)*62,0,255)'" lehrkraft/tonwerte.png
+ffmpeg -v error -y -i fall/05_westufer/monitor.png -vf "format=gray16le,lut=y='clip(val*65535/28,0,65535)',format=gray" lehrkraft/tonwerte.png
 sox fall/08_rueckkanal/rueckkanal.wav -n rate 8000 spectrogram -y 129 -x 640 -w Hann -z 60 -Z -26 -t "Funkarchiv   |   Messung West" -o lehrkraft/spektrum.png
 ```

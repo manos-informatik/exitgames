@@ -290,6 +290,12 @@ await localTest(async(browser,url)=>{
       await command('cat auftrag.txt')
       assert.equal((await $('.auftrag').last().textContent()),archive[id].files.at(-1).text)
       assert.doesNotMatch(await text('body'),/\u00b7|Antwortformat|freiwillige Notizen|Uhrzeit mit Sekunden/)
+      if (id === 6) {
+        assert.equal(await $('#side .investigation li').count(),3)
+        assert.match(await text('#side'),/Hexdump[\s\S]*NOTSTROM[\s\S]*KLINIK/)
+        assert.doesNotMatch(await text('#side'),/K8|RUHEMODUS|Strings|CyberChef/)
+        if (!i) await shot('hexdump')
+      } else assert.equal(await $('.investigation').count(),0)
       if (!i) await getAll(id)
       if (notes && id===1) {
         await command('log')
@@ -386,8 +392,8 @@ await localTest(async(browser,url)=>{
     }
     console.log('Abspann',route.join(' → '),notes ? 'mit Notizen und Bericht' : 'ohne Notizen')
   }
-  assert.equal(downloads.size,32)
-  console.log(downloads.size,'Downloads geprüft - 22 unveränderte Inhalte und 10 gekürzte Aufträge')
+  assert.equal(downloads.size,33)
+  console.log(downloads.size,'Downloads geprüft - 23 unveränderte Inhalte und 10 gekürzte Aufträge')
 
   const full = await stored()
   await page.reload()

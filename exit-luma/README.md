@@ -75,4 +75,4 @@ Bei Änderungen an `src/`, Drehbuch oder Beweisen mit Node.js ab 18 `npm run bui
 |---|---|
 | Material mit Pillow und NumPy | `python3 lehrkraft/pruefen.py` |
 | Build, Befehle, Antworten und alle acht Spielwege | `npm test` |
-| Tastatur, Spielstände, Export und 32 echte Downloads unter einem Unterpfad | Einmal `npm ci`, dann `npm run test:browser` mit installiertem Chrome |
+| Tastatur, Spielstände, Export und 33 echte Downloads unter einem Unterpfad | Einmal `npm ci`, dann `npm run test:browser` mit installiertem Chrome |

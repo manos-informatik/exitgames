@@ -27,7 +27,7 @@ def archive(files):
     return b.getvalue()
 
 d = folder('01_einsatz')
-write(d/'einsatz.log', """
+protocol = """
 STADTWERKE FALKENBRÜCK   •   LEITSTELLE WEST
 12.11.2026    Ortszeit    Frühschicht / Auszug
 08:15:00 INFO SCHICHTUEBERGABE OK
@@ -54,7 +54,28 @@ STADTWERKE FALKENBRÜCK   •   LEITSTELLE WEST
 08:17:07 INFO LUMA OFFLINE
 08:17:08 INFO SICHERUNG BEGINN
 08:17:12 INFO ERSATZPLATZ AKTIV
-""")
+""".strip().splitlines()
+
+# Die Leitstelle erfasst pro Sekunde einen weiteren Messpunkt im Stadtgebiet.
+# Eigener Zufallsgenerator für reproduzierbare Daten unabhängig von anderen Spuren.
+rng = random.Random(12112026)
+events = protocol[2:]
+for second in range(1, 258):
+    minute, sec = divmod(second, 60)
+    station = rng.choice(['HAFEN', 'MARKT', 'RATHAUS', 'BAHNHOF', 'PARK', 'ALTSTADT'])
+    reading = rng.choice([
+        'ZEITABGLEICH OK', 'MESSDATEN GESPEICHERT', 'SENSORTEST OK',
+        'FUNKPAKET EMPFANGEN', 'NETZWERK BEREIT', 'GEHAEUSE GESCHLOSSEN',
+        f'TEMPERATUR {rng.randint(48, 56) / 10:.1f} C',
+        f'LUFTFEUCHTE {rng.randint(97, 100)} %',
+        f'SPANNUNG {rng.randint(228, 232)} V',
+        f'ANTWORTZEIT {rng.randint(8, 36)} MS',
+        f'SIGNALSTAERKE -{rng.randint(54, 72)} DBM',
+    ])
+    events.append(f'08:{15+minute:02}:{sec:02} INFO {station} {reading}')
+events.sort(key=lambda line: line[:8])
+write(d/'einsatz.log', '\n'.join(protocol[:2] + events))
+
 d = folder('02_kamera')
 photo = d/'zufahrt.jpg'
 photo.write_bytes((HERE/'zufahrt-vorlage.jpg').read_bytes())
@@ -99,7 +120,7 @@ FUNKDIENST WEST   /   Lehrgang    •    Karte B
 Alphabet    {abc}
 Beispiel    Bei einem Schritt wird aus AZ beim Senden BA.
 """)
-# Das Messbild ist ein synthetischer Rasterdatensatz mit exakten 8-Bit-Werten.
+# Zunächst die fünf Helligkeitsstufen der Szene und die Kontrolllampe zeichnen.
 d = folder('05_westufer')
 cam = Image.new('L',(960,540),4)
 g=ImageDraw.Draw(cam)
@@ -129,24 +150,46 @@ g.text((32,20),'WEST / 02      12.11.26   08:17:03',font=font(22),fill=7)
 g.line((28,470,932,470),7,width=2)
 g.text((30,482),'VORRANG   /   KLINIK',font=font(36),fill=8)
 g.ellipse((908,20,926,38),fill=255)
-cam.save(d/'monitor.png')
-# Binäre Aufzeichnung mit Ringpuffer und separatem Diagnoselauf.
+# Selbst bei 10 Bit Anzeige runden alle fünf Stufen auf Schwarz.
+# Erst die Tonwertspreizung der 16-Bit-Originaldaten trennt sie wieder.
+levels = np.asarray(cam, dtype=np.uint16)
+samples = np.where(levels == 255, 65535, (levels - 4) * 7).astype(np.uint16)
+Image.fromarray(samples).save(d/'monitor.png')
+# Die Meldungen bleiben in Speicherreihenfolge, nicht in zeitlicher Reihenfolge.
 d=folder('06_speicher')
+write(d/'handbuch.txt', """
+STADTWERKE FALKENBRÜCK   /   IT   /   Hexdump
+
+Adresse    Bytes                     ASCII
+00000020   46 55 4E 4B 00 07 2E      FUNK...
+
+Ein Byte, zwei Hexziffern. Rechts stehen die zugehörigen Zeichen.
+Für Bytes ohne druckbares Zeichen zeigt die Ansicht einen Punkt.
+Auch das Zeichen 2E erscheint als Punkt.
+""")
+
+def record(time, ident, field, value, *extra):
+    return [time.rjust(12), f'| ID: {ident} |', field.rjust(8), value, *extra]
+
 blocks=[
-'PUFFER WEST / ZEITFORMAT HH:MM:SS',
-'08:17:07 ID=B4 STATUS=BEREIT',
-'08:17:03 ID=K8 PLAN=NOTSTROM ZIEL=KLINIK LICHT=AUS',
-'08:15:58 ID=L2 STATUS=BEENDET',
-'08:16:54 ID=K8 INPUT=LASTGRENZE',
-'08:17:03 ID=B4 PLAN=NOTSTROM ZIEL=DEPOT',
-'08:17:07 ID=K8 STATUS=RUHEMODUS',
-'08:17:02 ID=K8 STATUS=AKTIV',
-'08:15:30 ID=L2 PLAN=PRUEFUNG ZIEL=KLINIK',
-'08:17:08 ID=B4 STATUS=AKTIV']
+    ['SYSTEMLOG', 'WEST'],
+    record('08:17:07','B4','STATUS:','BEREIT'),
+    record('08:17:03','K8','PLAN:','NOTSTROM  |','ZIEL: KLINIK','| LICHT: AUS'),
+    record('08:15:58','L2','STATUS:','BEENDET'),
+    record('08:16:54','K8','INPUT:','LASTGRENZE'),
+    record('08:17:03','B4','PLAN:','NOTSTROM  |','ZIEL: DEPOT'),
+    record('08:17:07','K8','STATUS:','RUHEMODUS'),
+    record('08:17:02','K8','STATUS:','AKTIV'),
+    record('08:15:30','L2','PLAN:','PRUEFUNG  |','ZIEL: KLINIK'),
+    record('08:17:08','B4','STATUS:','AKTIV')]
 raw=bytearray(rng.choice([0,1,2,3,7,128,129,196,255]) for _ in range(4096))
-for j,line in enumerate(blocks):
-    start=40+385*j
-    raw[start:start+len(line)+1]=line.encode()+b'\0'
+for j,columns in enumerate(blocks):
+    # Nur Spalten 02 bis 0E jeder 16-Byte-Zeile nutzen. Auch beim Kopieren
+    # ohne die Randspalten bleiben Uhrzeit, ID und Text vollständig.
+    assert all(len(col)<=13 for col in columns)
+    line=''.join(col.ljust(16) for col in columns).rstrip().encode('ascii')
+    start=34+384*j
+    raw[start-1:start+len(line)+1]=b'\0'+line+b'\0'
 (d/'speicher.bin').write_bytes(raw)
 d=folder('07_empfang')
 for name,test,delay in [('nord',0,14),('sued',1,14),('reserve',1,30)]:
@@ -314,7 +357,7 @@ write(DATA/'Logbuch.txt','Freiwilliges Logbuch   /   Teamkürzel _______________
 write(DATA/'probe.txt','Verbindung steht')
 # Nur freigegebene Materialien verpacken, keine zusätzlichen lokalen Dateien.
 names=['einsatz.log','zufahrt.jpg','funk.wav formate.txt','telegramm.txt funkkarte.txt','monitor.png',
-    'speicher.bin','leitstelle.txt nord.cfg sued.cfg reserve.cfg','vorgang.txt rueckkanal.wav',
+    'speicher.bin handbuch.txt','leitstelle.txt nord.cfg sued.cfg reserve.cfg','vorgang.txt rueckkanal.wav',
     'vorgang.txt formate.txt beleg.png','huelle.png register.txt ascii.txt pixel.csv']
 for d,n in zip(dirs,names):
     for file in ['auftrag.txt',*n.split()]:

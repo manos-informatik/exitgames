@@ -20,11 +20,11 @@ const roundTrip = g => {
 }
 
 test('Aufträge, Hinweise, Dateiinhalt und Veröffentlichungsumfang',()=>{
-  assert.equal(archive.flatMap(a=>a.files).length,32)
+  assert.equal(archive.flatMap(a=>a.files).length,33)
   assert.equal(prologue.length,10)
   assert.match(prologue[4].text,/08:17:06/)
   assert.match(prologue[6].text,/08:17:07/)
-  assert.equal(readdirSync('dist/daten').length,32)
+  assert.equal(readdirSync('dist/daten').length,33)
   assert.deepEqual(readdirSync('dist').sort(),['app.js','archiv.js','bruecke.svg','daten','game.js','index.html','style.css'])
   for (const file of ['app.js','archiv.js','game.js','index.html','style.css']) {
     assert.doesNotMatch(readFileSync('dist/'+file,'utf8'),/\u00b7|\bprobe\b|Antwortformat|freiwillig/i)
@@ -239,4 +239,16 @@ test('Tutorial unterstützt solve ohne eine Fallspur freizugeben',()=>{
   assert.equal(run(g,'solve bereit')[0].type,'warn')
   assert.equal(run(g,'solve steht')[0].type,'success')
   assert.deepEqual(g,newGame(0))
+})
+
+test('Spur 06 führt zum Hexdump und lässt die Auswertung offen',()=>{
+  const g = newGame(6)
+  const brief = text(g,'cat auftrag.txt')
+  const manual = text(g,'cat handbuch.txt')
+  assert.match(brief,/Hexdump[\s\S]*handbuch.txt/)
+  assert.match(manual,/Hexdump[\s\S]*ASCII/)
+  assert.doesNotMatch(manual,/PLAN|ZIEL|STATUS|K8|NOTSTROM|KLINIK|RUHEMODUS/)
+  assert.doesNotMatch(brief+manual+text(g,'hint 1'),/CyberChef|Strings|K8|RUHEMODUS/i)
+  assert.match(text(g,'hint 2'),/get speicher.bin.*tools cyberchef.*Strings/)
+  assert.match(text(g,'cat speicher.bin'),/get speicher.bin/)
 })
