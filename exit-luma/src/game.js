@@ -23,6 +23,10 @@ export const investigations = {
   7: {
     questions: ['Welche .cfg-Datei hat LUMA geladen?', 'Warum gab es bei 61 % Last Alarm?', 'Wann müsste die Übungsnachricht erscheinen?'],
     findings: [['08:16:54','Alarm bei 61 % Last'],['08:17:07','K8 im Ruhemodus']]
+  },
+  10: {
+    questions: ['Wo im Brückenbild müsst ihr suchen?', 'Was verrät Neles Randnotiz über die Farbwerte?', 'Welche zwei Buchstaben lest ihr?'],
+    findings: [['Spur 08','Funkplatz M7'],['Spur 09','Band 17']]
   }
 }
 
@@ -48,7 +52,7 @@ export const lessons = [null,
   ['Prüfsummen', 'Der SHA-256-Vergleich identifiziert das Profil. Die Zeitrechnung prüft, ob der Ablauf zu den Beobachtungen passt.'],
   ['Spektrogramme', 'Ein Spektrogramm zeigt, zu welchen Zeiten bestimmte Frequenzen im Signal vorkommen.'],
   ['Dateiaufbau', 'Hinter den Bilddaten können weitere Daten liegen, die ein Bildbetrachter nicht zeigt.'],
-  ['Steganografie', 'Einzelne Bits von Farbwerten lassen sich zu Zeichen zusammensetzen.']
+  ['Steganografie', 'Das letzte Bit eines Farbwerts ist bei geraden Zahlen 0 und bei ungeraden 1. Ändert man nur dieses Bit, ist der Farbunterschied kaum sichtbar.']
 ]
 
 export const tools = {

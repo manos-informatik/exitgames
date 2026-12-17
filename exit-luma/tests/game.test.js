@@ -274,3 +274,24 @@ test('Spur 07 verbindet den Widerspruch am Messpunkt mit Wartung und Küchenzeil
   assert.match(text(g,'hint 2'),/tools cyberchef.*SHA2.*256 Bit.*64 Zeichen/)
   assert.match(scenes.clocks.text,/08:16:54[\s\S]*08:17:03[\s\S]*08:17:06[\s\S]*08:17:07/)
 })
+
+test('Spur 10 lässt sich mit Archivkarte und Kursheft ohne Hilfen entschlüsseln',()=>{
+  const g = newGame(10)
+  const brief = text(g,'cat auftrag.txt')
+  const card = text(g,'cat archivkarte.txt')
+  const course = text(g,'cat kursheft.txt')
+  for (const name of ['archivkarte.txt','kursheft.txt','brueckenbild.png','farbwerte.csv']) {
+    assert.ok(brief.includes(name))
+  }
+  assert.match(card,/M7 +Rot/)
+  assert.match(course,/letzte Bit[\s\S]*gerade +[01]{7}0 +0[\s\S]*ungerade +[01]{7}1 +1/)
+  const row = text(g,'grep 17;Rot farbwerte.csv')
+  const bits = row.split(';').slice(2).map(n=>Number(n)%2).join('')
+  assert.equal(bits.length,16)
+  const initials = bits.match(/.{8}/g).map(b=>course.match(new RegExp(b+' +([A-Z])'))[1]).join('')
+  assert.ok(solutions[10].includes(initials))
+  const first = text(g,'hint 1')
+  assert.match(first,/archivkarte\.txt.*Spur 08.*Spur 09/)
+  assert.doesNotMatch(first,/Zettel|Rot|ungerade/)
+  assert.doesNotMatch(brief+card+course+first+text(g,'hint 2'),/\bRH\b|Ruth Hansen/)
+})

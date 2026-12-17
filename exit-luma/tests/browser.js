@@ -307,6 +307,11 @@ await localTest(async(browser,url)=>{
           assert.match(await output(),/START_NACH_SEKUNDEN/)
           await screenshotLater('handbuch')
         }
+      } else if (id === 10) {
+        assert.equal(await $('#side .investigation li').count(),3)
+        assert.match(await text('#side'),/Brückenbild[\s\S]*Randnotiz[\s\S]*Funkplatz M7[\s\S]*Band 17/)
+        assert.doesNotMatch(await text('#side'),/Rot|\bRH\b|Ruth Hansen/)
+        if (!i) await screenshotLater('kuerzel')
       } else assert.equal(await $('.investigation').count(),0)
       if (!i) await getAll(id)
       if (notes && id===1) {

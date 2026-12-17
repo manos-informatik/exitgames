@@ -523,7 +523,7 @@ Hier endet der gemeinsame Fall. Die Klasse kann mit der Radiomeldung in die Ausw
 
 > **Nele** — „Die Leute vom Wagen sind wieder auf dem Hof. Die Hecktür geht übrigens immer noch nicht auf. Einer von denen hat mir durch die Seitentür die Speicherkarte aus dem Funkgerät gereicht. Da sind die Anmeldung und die Belege von heute früh drauf.“
 >
-> „Im Keller gibt's ein Regal mit den alten Übungen. Die Schachteln sind nach Funkkennung sortiert und in jeder liegen 24 Aufzeichnungen. Ich brauch die Kennung und die Bandnummer auf dem Beleg, sonst sitz ich morgen noch hier unten.“
+> „Im Keller gibt's ein Regal mit den alten Übungen. Für jeden Funkplatz steht da eine Schachtel mit 24 Bändern. Ich brauch die Funkkennung und die Bandnummer vom Beleg, sonst sitz ich morgen noch hier unten.“
 
 Die Teams erhalten `rueckkanal/` und `belege/`. In beiden Ordnern steht auf dem Deckblatt dieselbe Vorgangsnummer `FB-1211-0640`.
 
@@ -531,7 +531,7 @@ Die Teams erhalten `rueckkanal/` und `belege/`. In beiden Ordnern steht auf dem 
 
 > Hört sich an, als würde jemand mit einer Gabel über einen Teller fahren. Ihr könnt die Lautsprecher ruhig auslassen.
 >
-> Früher hatten wir für diese Töne ein kleines Gerät mit einem Bildschirm. Wenn der Wagen sich angemeldet hat, konnte man darauf die Kennung ablesen. Ein Buchstabe und eine Ziffer. Was schreib ich auf meinen Zettel?
+> Früher hatten wir für diese Töne ein kleines Gerät mit einem Bildschirm. Wenn der Wagen sich angemeldet hat, konnte man darauf die Kennung ablesen. Ein Buchstabe und eine Ziffer. Welche Funkkennung gehört zu unserem Wagen?
 
 **Material.** `vorgang.txt` ordnet den Mitschnitt dem aktuellen Vorgang zu. `rueckkanal.wav` enthält 3,25 Sekunden Mono-PCM mit 44,1 kHz und 16 Bit. Je 0,25 Sekunden bilden eine Spalte. Schmale Tonbänder um 600 bis 3000 Hz ergeben zwei Zeichen. Eine Viertelsekunde Abstand trennt die Zeichen. [Spektrogramm als Reserve](lehrkraft/spektrum.png).
 
@@ -573,14 +573,18 @@ Die Teams erhalten `rueckkanal/` und `belege/`. In beiden Ordnern steht auf dem 
 
 ### 10 · Mit zwei Buchstaben unterschrieben · 8 min, optional
 
-> Hier stecken gleich 24 Bänder in einer Hülle. Wir hatten damals eine ziemlich alberne Tradition. Nach jeder Übung hat die Kursleitung ihr Kürzel in dem kleinen Brückenbild auf der Hülle versteckt. Die nächste Gruppe durfte dann suchen.
+> Ich muss das Band erst zurückspulen. Wisst ihr, was ich in der Hülle gefunden hab? Die Archivkarte und eine Seite aus meinem alten Kursheft!
 >
-> Innen steht mit Bleistift „Eine Zeile pro Band. Jeder Funkplatz hat seine Farbe.“ Ich hab das Register und die Farbwerte mitgeschickt. Welche zwei Buchstaben gehören zu unserer Aufnahme?
+> Wir hatten damals ein Spiel. Nach jeder Übung hat die Kursleitung ihr Kürzel im Brückenbild auf dem Archivcomputer versteckt. Wer es vor dem Abspielen fand, durfte die nächste Übung leiten.
+>
+> Ich schick euch brueckenbild.png und die Farbwerte der Bildpunkte in farbwerte.csv. In archivkarte.txt steht, wo ihr suchen müsst. In kursheft.txt erkennt ihr sogar noch meine Randnotiz.
+>
+> Mit welchen zwei Buchstaben hat die Kursleitung bei uns unterschrieben?
 
-**Material.** `huelle.png` ist ein verlustfreies RGB-Bild mit 16 × 24 Pixeln. `register.txt` erklärt die Zählrichtung und ordnet den Funkplätzen Farbkanäle zu. `pixel.csv` enthält für jede Zeile alle drei Kanäle. In einem Texteditor öffnen oder mit Semikolon als Trennzeichen importieren. `ascii.txt` enthält die Großbuchstaben mit achtstelligen Bitmustern.
+**Material.** `brueckenbild.png` ist ein verlustfreies RGB-Bild mit 16 × 24 Pixeln. `archivkarte.txt` erklärt die Zählrichtung und ordnet den Funkplätzen Farben zu. `farbwerte.csv` enthält für jede Bildzeile alle drei Farbkanäle. In einem Texteditor öffnen oder mit Semikolon als Trennzeichen importieren. `kursheft.txt` zeigt an vier Beispielen den Zusammenhang zwischen geraden und ungeraden Farbwerten und dem letzten Bit. Darunter steht die ASCII-Tabelle für Großbuchstaben.
 
-- **Denkanstoß** – Auf meinem Zettel aus dem Keller stehen zwei Dinge. Welches sagt uns, wo wir lesen müssen? Welches bestimmt die Farbe?
-- **Methodenhinweis** – Sucht im Register euren Kanal und in der Tabelle die Zeile eures Bands. Lest gerade Werte als 0 und ungerade als 1. Vergleicht die beiden Achtergruppen von links nach rechts mit der ASCII-Tabelle.
+- **Denkanstoß** – Schaut euch archivkarte.txt an. Wir haben die Funkkennung aus Spur 08 und die Bandnummer vom Beleg aus Spur 09. Welche davon verrät uns die Farbe und welche die Bildzeile?
+- **Methodenhinweis** – Sucht in farbwerte.csv die Zeile, die zu Bandnummer und Farbe passt. Nehmt von jedem der 16 Farbwerte nur das letzte Bit. Gerade Werte ergeben 0, ungerade 1. Lest von links nach rechts und vergleicht jeweils acht Bits mit der ASCII-Tabelle in kursheft.txt.
 
 **Lösung.** M7 aus Spur 8 steht für Rot. Band 17 aus Spur 9 bezeichnet die siebzehnte Zeile, in einem Bildeditor mit Zählung ab null also y = 16. In der CSV die Zeile `17;Rot` suchen. Wer Zeit hat, prüft einzelne Pixel direkt mit der GIMP-Farbpipette ohne Mittelwertbildung.
 

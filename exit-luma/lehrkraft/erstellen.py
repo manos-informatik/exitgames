@@ -317,7 +317,7 @@ for y in range(24):
         if (x-11)**2+(y-6)**2<8: color=(252,194,88)
         if y in (12,13) or y in (14,15) and x%7<2: color=(16,34,52)
         cover.putpixel((x,y),tuple(v+rng.randrange(2) for v in color))
-# Auch die Nachbarbänder tragen Kürzel. Nur das richtige Register weist RH zu.
+# Auch die anderen Aufnahmen tragen Kürzel. Nur eine ergibt RH.
 for row in range(24):
     for channel in range(3):
         initials = 'RH' if (row,channel)==(16,0) else rng.choice(['JT','LW','MA','FS','PD','EK'])
@@ -325,20 +325,40 @@ for row in range(24):
             rgb=list(cover.getpixel((i,row)))
             rgb[channel]=(rgb[channel] & 254) | int(bit)
             cover.putpixel((i,row),tuple(rgb))
-cover.save(d/'huelle.png')
-write(d/'register.txt',"""
-BANDARCHIV   /   Sammelhülle West   /   24 Bänder pro Hülle
-Von oben nach unten, erste Zeile = Band 1.
-Jeder Funkplatz hat seine eigene Farbe.
+cover.save(d/'brueckenbild.png')
+write(d/'archivkarte.txt',"""
+ARCHIVKARTE   /   Schulungswagen West   /   Brückenbild
+
+Für alle drei Funkplätze gibt es ein gemeinsames Bild.
+Jeder Bildpunkt hat einen roten, grünen und blauen Farbwert.
+
+Funkplatz und Farbe
 M2   Blau
 M7   Rot
 M9   Grün
-Zwei Großbuchstaben je Zeile, links beginnen.
+
+Die Bänder stehen in jeder Schachtel in derselben Reihenfolge.
+Band 1 gehört zur obersten Bildzeile, Band 24 zur untersten.
+P1 liegt ganz links, P16 ganz rechts. Lest von links nach rechts.
 """)
-write(d/'pixel.csv','Band;Kanal;'+';'.join(f'P{i}' for i in range(1,17))+'\n'+
+write(d/'farbwerte.csv','Bildzeile;Farbe;'+';'.join(f'P{i}' for i in range(1,17))+'\n'+
     '\n'.join(f'{y+1};{name};'+';'.join(str(cover.getpixel((x,y))[c]) for x in range(16))
     for y in range(24) for c,name in enumerate(('Rot','Grün','Blau'))))
-write(d/'ascii.txt','ASCII / Großbuchstaben\n'+'\n'.join(f'{ord(c):08b}   {c}' for c in abc))
+write(d/'kursheft.txt',"""
+KURSHEFT   /   Nele Vogt   /   Versteckte Unterschriften
+
+Meine Randnotiz
+Wenn ich nur das letzte Bit ändere, sieht die Farbe fast gleich aus.
+Genau dort verstecken wir die Unterschrift. Ein Bit pro Bildpunkt!
+
+Farbwert              Binär       Letztes Bit
+  42   gerade         00101010         0
+  43   ungerade       00101011         1
+  51   ungerade       00110011         1
+  50   gerade         00110010         0
+
+ASCII   /   Acht Bits pro Großbuchstabe
+"""+'\n'.join(f'{ord(c):08b}   {c}' for c in abc))
 print('SHA-256:',digest)
 
 # Kurze Arbeitsaufträge und freiwillige Hilfen direkt aus dem Drehbuch übernehmen.
@@ -390,7 +410,7 @@ write(DATA/'probe.txt','Verbindung steht')
 # Nur freigegebene Materialien verpacken, keine zusätzlichen lokalen Dateien.
 names=['einsatz.log','zufahrt.jpg','funk.wav formate.txt','telegramm.txt funkkarte.txt','monitor.png',
     'speicher.bin handbuch.txt','leitstelle.txt handbuch.txt nord.cfg sued.cfg reserve.cfg','vorgang.txt rueckkanal.wav',
-    'vorgang.txt formate.txt beleg.png','huelle.png register.txt ascii.txt pixel.csv']
+    'vorgang.txt formate.txt beleg.png','brueckenbild.png archivkarte.txt kursheft.txt farbwerte.csv']
 for d,n in zip(dirs,names):
     for file in ['auftrag.txt',*n.split()]:
         files[f'{d.name}/{file}']=(d/file).read_bytes()

@@ -1,0 +1,13 @@
+ARCHIVKARTE   /   Schulungswagen West   /   Brückenbild
+
+Für alle drei Funkplätze gibt es ein gemeinsames Bild.
+Jeder Bildpunkt hat einen roten, grünen und blauen Farbwert.
+
+Funkplatz und Farbe
+M2   Blau
+M7   Rot
+M9   Grün
+
+Die Bänder stehen in jeder Schachtel in derselben Reihenfolge.
+Band 1 gehört zur obersten Bildzeile, Band 24 zur untersten.
+P1 liegt ganz links, P16 ganz rechts. Lest von links nach rechts.

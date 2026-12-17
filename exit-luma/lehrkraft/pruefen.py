@@ -101,9 +101,14 @@ with zipfile.ZipFile(io.BytesIO(tail)) as z:
     entry,=[z.read(n) for n in z.namelist() if ticket in z.read(n)]
     assert b'PROFIL VERWECHSELT' in entry
     band=int(re.search(rb'Band (\d+)',entry)[1])
-channel=re.search(r'M7 +(\w+)',get(10,'register.txt').decode())[1]
-cover=np.array(Image.open(io.BytesIO(get(10,'huelle.png'))))
-rows=list(csv.reader(io.StringIO(get(10,'pixel.csv').decode()),delimiter=';'))[1:]
+channel=re.search(r'M7 +(\w+)',get(10,'archivkarte.txt').decode())[1]
+cover=np.array(Image.open(io.BytesIO(get(10,'brueckenbild.png'))))
+rows=list(csv.reader(io.StringIO(get(10,'farbwerte.csv').decode()),delimiter=';'))[1:]
+course=get(10,'kursheft.txt').decode()
+examples=re.findall(r'(\d+) +(un)?gerade +([01]{8}) +([01])',course)
+assert len(examples)==4
+for value,odd,binary,bit in examples:
+    assert int(value)==int(binary,2) and int(value)%2==int(bit)==bool(odd)
 assert cover.shape==(24,16,3) and len(rows)==72
 found=[]
 for number,color,*values in rows:
@@ -112,6 +117,6 @@ for number,color,*values in rows:
     bits=''.join(str(v%2) for v in raw)
     if int(bits,2).to_bytes(2,'big')==b'RH':
         found.append((int(number),color))
-        assert all(b in get(10,'ascii.txt').decode() for b in [bits[:8],bits[8:]])
+        assert all(f'{b}   {c}' in course for b,c in zip([bits[:8],bits[8:]],'RH'))
 assert found==[(band,channel)]==[(17,'Rot')]
 print(f'OK: {len(data)} Dateien, 10 Spuren, {minutes}, Archiv und Arbeitskopien identisch.')

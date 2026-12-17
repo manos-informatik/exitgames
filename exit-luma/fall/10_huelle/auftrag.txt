@@ -1,13 +1,17 @@
 LEITSTELLE WEST    /    NELE VOGT    /    10    Mit zwei Buchstaben unterschrieben
 
-Hier stecken gleich 24 Bänder in einer Hülle. Wir hatten damals eine
-ziemlich alberne Tradition. Nach jeder Übung hat die Kursleitung ihr Kürzel
-in dem kleinen Brückenbild auf der Hülle versteckt. Die nächste Gruppe
-durfte dann suchen.
+Ich muss das Band erst zurückspulen. Wisst ihr, was ich in der Hülle
+gefunden hab? Die Archivkarte und eine Seite aus meinem alten Kursheft!
 
-Innen steht mit Bleistift „Eine Zeile pro Band. Jeder Funkplatz hat seine
-Farbe.“ Ich hab das Register und die Farbwerte mitgeschickt. Welche zwei
-Buchstaben gehören zu unserer Aufnahme?
+Wir hatten damals ein Spiel. Nach jeder Übung hat die Kursleitung ihr Kürzel
+im Brückenbild auf dem Archivcomputer versteckt. Wer es vor dem Abspielen
+fand, durfte die nächste Übung leiten.
+
+Ich schick euch brueckenbild.png und die Farbwerte der Bildpunkte in
+farbwerte.csv. In archivkarte.txt steht, wo ihr suchen müsst. In
+kursheft.txt erkennt ihr sogar noch meine Randnotiz.
+
+Mit welchen zwei Buchstaben hat die Kursleitung bei uns unterschrieben?
 
 Antwortformat und freiwillige Notizen
 Zwei Buchstaben. Ihr könnt die beiden Bitfolgen ins Logbuch übernehmen.
