@@ -12,7 +12,7 @@ Eine Sekunde später bricht die Verbindung ab. Das Lokalradio meldet, LUMA habe 
 
 Die Schülerinnen und Schüler übernehmen die digitale Spurensicherung. Für die nächste Radiosendung sollen sie rekonstruieren, was an diesem Morgen passiert ist. Dazu durchsuchen sie in einem simulierten Linux-Terminal das fiktive Stadtarchiv und untersuchen Kopien der Dateien mit Werkzeugen wie CyberChef und GIMP.
 
-Sieben Rätsel führen durch den Hauptfall. Mal enthält ein Kamerafoto mehrere Zeitangaben, mal lässt sich eine vermeintliche Tonaufnahme nicht abspielen. Die Teams entscheiden, welche Angaben sie brauchen und wie sie diese überprüfen können. Jede richtige Antwort öffnet die nächste Spur. Bei Bedarf gibt es zu jeder Aufgabe zwei Hinweise.
+Sieben Rätsel führen durch den Hauptfall. Mal enthält ein Kamerafoto mehrere Zeitangaben, mal lässt sich eine vermeintliche Tonaufnahme nicht abspielen. Die Teams entscheiden, welche Angaben sie brauchen und wie sie diese überprüfen können. An mehreren Stellen können die Teams zwischen zwei Spuren wählen. Erst wenn beide gelöst sind, geht es gemeinsam weiter. Bei Bedarf gibt es zu jeder Aufgabe zwei Hinweise.
 
 Wer möchte, hält die Befunde im Logbuch fest und schreibt eine kurze Meldung fürs Lokalradio. Darin sollen die Teams ihre Erklärung mit zwei Belegen stützen und eine Frage benennen, die offenbleibt. Nach dem Hauptfall führen drei freiwillige Zusatzrätsel tiefer ins Archiv.
 
@@ -41,9 +41,23 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 [Spiel öffnen](http://127.0.0.1:8000/) und einen Befehl mit **Enter** bestätigen. Die Module und Downloads benötigen HTTP. Zum Beenden im Serverfenster **Strg+C** drücken.
 
 - `prolog` öffnet den Vorlesemodus. **Enter** blättert vor, **←** zurück und **Esc** schließt ihn.
-- Im `tutorial` mit `ls`, `cat tutorial.txt` und `get tutorial.txt` üben. **Esc** beendet das Tutorial auch aus dem Logbuch oder der Seitenleiste. Die Übungsnotizen werden dabei verworfen.
-- `start` öffnet den Fall. Mit `cat auftrag.txt` beginnen. `help`, `tools`, `hint 1` und `hint 2` helfen weiter. **Tab** ergänzt Namen, **↑/↓** holen Befehle zurück. **Bild auf/ab** scrollt. Mit leerer Eingabe erreicht **Tab** die Lesehilfe, **Esc** führt zurück. Der Browserzoom vergrößert die Schrift. `bild` klappt das Panorama ein.
-- `log` und später `bericht` öffnen die Notizen und den Radiotext. **Logbuch exportieren** lädt beides als `LUMA-Logbuch.txt` herunter. Den Button mit **Tab** ansteuern und mit **Enter** auslösen oder direkt anklicken. **Esc** führt im Fall zum Terminal zurück. `nachtrag` eröffnet nach dem Hauptfall die drei Zusatzspuren.
+- Das optionale `tutorial` führt durch vier Schritte. Mit `ls` Dateien auflisten, mit `cat tutorial.txt` den Text lesen, mit `get tutorial.txt` eine Kopie anfordern und mit `solve WORT` die Antwort einreichen. **Esc** beendet die Übung auch im Logbuch. Die Übungsnotizen werden verworfen.
+- `start` öffnet den Fall oder setzt ihn fort. Mit `cat auftrag.txt` beginnen. Die Lesehilfe zeigt, wie die Antwort aufgebaut sein muss. Die Beispiele enthalten erfundene Werte.
+- **Tab** ergänzt Namen, **↑/↓** holen Befehle zurück und **Bild auf/ab** scrollt im Verlauf. **F2** wechselt zwischen Lesehilfe und Eingabe, auch im Konzentrationsmodus, auf kleinen Bildschirmen und beim Schreiben.
+
+### Während der Ermittlung
+
+| Befehl | Funktion |
+|---|---|
+| `status` | Spurenplan und bisherige Nachrichten lesen. Ein Haken markiert gelöste Spuren, eine Raute offene. |
+| `help`, `bedienung`, `tools` | Befehle nachschlagen, Hilfe zu Downloads und Programmwechseln lesen oder Analysewerkzeuge finden. |
+| `hint 1`, `hint 2` | Einen Denkanstoß oder einen Methodenhinweis zur aktuellen Spur abrufen. |
+| `log`, `log 2` | Notizen zur aktuellen oder einer freigeschalteten Spur bearbeiten. **Esc** führt zum Terminal zurück. |
+| `akte` | Eigene Einträge und Erkenntnisse zu gelösten Spuren zusammen lesen. |
+| `bild`, `fokus` | Panorama einklappen oder nur das Terminal anzeigen. Derselbe Befehl schaltet zurück. |
+| `schrift`, `kontrast`, `effekte`, `ton` | Größere Schrift, hohen Kontrast, Bewegung und Bestätigungston einzeln umschalten. Der Ton ist anfangs aus. |
+| `bilanz`, `bericht`, `nachtrag` | Nach dem Hauptfall die Auswertung nachlesen, mit den eigenen Notizen einen Radiotext verfassen oder drei Zusatzspuren öffnen. |
+| `export` | Logbuch und Radiotext als `LUMA-Logbuch.txt` herunterladen. Im Editor ist dafür auch die Schaltfläche **Logbuch exportieren** verfügbar. |
 
 ## Im Schulnetz bereitstellen
 

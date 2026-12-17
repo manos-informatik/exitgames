@@ -71,7 +71,7 @@ test('Shell - Suche, Pfade, unzulässige Eingaben und Vervollständigung',()=>{
   assert.match(text(g,'help get'),/get DATEI/)
   assert.match(text(g,'tools'),/hexedit[\s\S]*cyberchef[\s\S]*jimpl[\s\S]*GIMP[\s\S]*Audacity[\s\S]*Explorer[\s\S]*7-Zip/)
   assert.match(text(g,'tools jimpl'),/nur das fiktive Foto/)
-  for (const cmd of ['__proto__','constructor','tools toString','cd /','pwd ..','grep','cat','hint 3','unknown','cat ../tutorial.txt','solve','bericht','nachtrag','ls kamera','cd kamera','log 1']) {
+  for (const cmd of ['__proto__','constructor','tools toString','cd /','pwd ..','grep','cat','hint 3','unknown','cat ../tutorial.txt','solve','bericht','nachtrag','ls kamera','cd kamera','log 2']) {
     assert.equal(run(g,cmd)[0].type,'warn',cmd)
   }
   assert.deepEqual(g,newGame())
@@ -209,4 +209,34 @@ test('Lokale Entwürfe, Exportgrenzen und Version',()=>{
   for (const expected of [g.team,...g.notes[3],'Spur 02','Spur 03','funk.wav','gelöst','offen']) assert(dump.includes(expected))
   for (const hidden of ['auftrag.txt','solve','Spur 04','DREI','08:16:54','NELE']) assert(!dump.includes(hidden))
   for (const invalid of [null,{}, {version:10}, {...initial(),game:{...g,dir:9}}, {...initial(),game:{...g,solved:[7]}}]) assert.equal(validSave(invalid),false)
+})
+
+test('Bedienhilfen verraten keine gesperrten Namen, Notizen wechseln den Ordner nicht',()=>{
+  const g = newGame()
+  assert.match(text(g,'cat auftrg.txt'),/auftrag.txt/)
+  assert.match(text(g,'hlep'),/help/)
+  assert.match(text(g,'12:34:56'),/solve/)
+  assert.match(text(g,'solve 12:34'),/Sekunden/)
+  assert.match(text(g,'bedienung'),/Strg \+ J/)
+  assert.doesNotMatch(text(g,'akte'),/Spur 02|Metadaten|Zeitstempel/)
+  assert.equal(run(g,'bilanz')[0].type,'warn')
+  assert.equal(run(g,'log 02')[0].type,'warn')
+  play(g,1)
+  run(g,'cd kamera/')
+  assert.equal(g.dir,2)
+  assert.match(text(g,'solve NORD-01'),/Kamerakennung/)
+  assert.match(text(g,'akte'),/Zeitstempel/)
+  assert.doesNotMatch(text(g,'akte'),/Spur 04|Dateisignaturen/)
+  assert.equal(run(g,'log 01')[0].action,'edit')
+  assert.equal(roundTrip(g).noteId,1)
+  assert.equal(g.dir,2)
+  assert(!validSave({...initial(),game:{...g,noteId:4}}))
+  assert(!validSave({...initial(),game:g,large:'ja'}))
+})
+
+test('Tutorial unterstützt solve ohne eine Fallspur freizugeben',()=>{
+  const g = newGame(0)
+  assert.equal(run(g,'solve bereit')[0].type,'warn')
+  assert.equal(run(g,'solve steht')[0].type,'success')
+  assert.deepEqual(g,newGame(0))
 })

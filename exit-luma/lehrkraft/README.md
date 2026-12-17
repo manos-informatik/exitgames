@@ -1,6 +1,6 @@
 # LUMA im Unterricht erproben
 
-Für den ersten Probelauf reichen die [Fallakte](../LUMA-Fallakte.zip) und das [Drehbuch](../KONZEPT.md). Eine Terminalanwendung gibt es noch nicht. Die Dateien in der Fallakte enthalten die Aufträge und freiwilligen Hilfen, aber keine Musterlösungen. Der Prolog, die Antworten von Nele und die Schlussdialoge stehen im Drehbuch der Lehrkraft.
+Für den ersten Probelauf reichen die [Fallakte](../LUMA-Fallakte.zip) und das [Drehbuch](../KONZEPT.md). Diese Anleitung beschreibt die Variante ohne Terminal. Für die Webanwendung siehe [Spiel und Bedienung](../README.md#lokal-ausprobieren). Die Dateien in der Fallakte enthalten die Aufträge und freiwilligen Hilfen, aber keine Musterlösungen. Der Prolog, die Antworten von Nele und die Schlussdialoge stehen im Drehbuch der Lehrkraft.
 
 1. Nur die Fallakte an die Teams geben und vollständig entpacken lassen. In Windows die Dateinamenerweiterungen einblenden. `Hilfen.html` lokal im Browser öffnen und bei Bedarf `Logbuch.txt` unter einem Teamkürzel speichern. Logbuch und Radiobericht sind freiwillig. Bei Bedarf Textdateien wie `.log` und `.cfg` über „Öffnen mit → Editor“ ansehen.
 2. Den Prolog vorlesen. An `probe.txt` das Öffnen einer Kopie üben. Den Teams zeigen, wo sie in CyberChef die Suche nach Operationen finden und wie man eine Datei hineinzieht. Nur die fiktiven Falldaten verwenden.

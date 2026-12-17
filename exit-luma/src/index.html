@@ -26,7 +26,7 @@
       <div id="consoleHead" class="tag">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8"/></svg>
         <span id="heading">Digitale Spurensicherung</span>
-        <span id="below" hidden>Bild ↓ - Mehr lesen</span>
+
         <span id="position"></span>
       </div>
       <div id="scroll" tabindex="0" aria-label="Terminalverlauf">
@@ -36,17 +36,25 @@
         </div>
         <div id="history" role="log" aria-label="Ausgabe" aria-live="polite" aria-relevant="additions"></div>
       </div>
+      <div id="below" hidden>Bild ↓ zum Weiterlesen</div>
       <form id="commandLine" autocomplete="off">
         <div class="entry">
           <label for="command" id="prompt">archiv@falkenbrueck:~$</label>
           <div class="caret"><input id="command" aria-label="Befehl" aria-describedby="instruction" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=" "></div>
         </div>
+        <span id="refocus">Esc zur Eingabe</span>
+        <span id="keyTip">F2 Lesehilfe</span>
         <p id="instruction">Befehl tippen und mit <kbd>Enter</kbd> bestätigen</p>
       </form>
       <div id="readMore" hidden><kbd>Enter</kbd> Weiterlesen</div>
       <section id="editor" aria-label="Notizen" hidden></section>
     </section>
-    <aside id="side" tabindex="0" aria-label="Lesehilfe"></aside>
+    <aside id="rail" aria-label="Lesehilfe">
+      <div id="progress"></div>
+      <div id="side" tabindex="0" aria-label="Auftrag und Hilfen"></div>
+      <div id="sideMore"></div>
+      <div id="dock"></div>
+    </aside>
     <section id="reading" hidden aria-label="Prolog">
       <div id="page" tabindex="0" role="region" aria-live="polite" aria-label="Vorlesetext"></div>
       <div class="guide"><span id="pageCount"></span><span id="morePage" hidden><kbd>↓</kbd> Scrollen</span><span><kbd>←</kbd> Zurück</span><span><kbd>Esc</kbd> Schließen</span><span><kbd>Enter</kbd> <span id="nextPage"></span></span></div>

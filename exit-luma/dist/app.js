@@ -1,6 +1,6 @@
 import { archive, scenes, prologue, bensNote, logTip } from './archiv.js'
 import { newGame, initial, validSave, run, pending, suggestions, number, names, open,
-  complete, tasks, path, stateLabel, warn, fields, logbook, normalize } from './game.js'
+  complete, tasks, path, unlocked, examples, lessons, stateLabel, warn, fields, logbook, normalize } from './game.js'
 
 const $ = id => document.getElementById(id)
 const body = document.body
@@ -15,6 +15,47 @@ let incompatible = false
 let memoryOnly = false
 let game = null
 let tutorialSettings
+let practice = new Set()
+let latestCopy = ''
+let failures = {}
+let audio
+const rail = $('rail')
+const steps = [
+  ['ls','Listet die Dateien im Übungsordner auf.'],
+  ['cat tutorial.txt','Lest den Inhalt der Textdatei.'],
+  ['get tutorial.txt','Ladet eine Kopie herunter. Schaut im Downloadordner nach.'],
+  ['solve WORT','Was meldet die Verbindung? Ersetzt WORT durch das zweite Wort der Datei.']
+]
+function practiceStep(index) {
+  if (practice.has(index)) return
+  practice.add(index)
+  if (practice.size === steps.length) {
+    print({type:'success',text:'✓ Tutorial abgeschlossen. Mit start geht es in den Fall. Esc führt zum Startbildschirm.'})
+    chime()
+  } else {
+    const [cmd,tip] = steps.find((_,i)=>!practice.has(i))
+    print({type:'success',text:'✓ ' + ['Dateien aufgelistet','Datei gelesen','Download angefordert','Antwort angenommen'][index] +
+      '.  Weiter mit ' + cmd + '\n' + tip})
+  }
+}
+function chime() {
+  if (!settings().sound || !window.AudioContext) return
+  try {
+    audio ??= new AudioContext()
+    audio.resume().catch(()=>{})
+    const t = audio.currentTime
+    for (const [delay,hz] of [[0,523],[.1,784]]) {
+      const osc = audio.createOscillator(), gain = audio.createGain()
+      osc.frequency.value = hz
+      gain.gain.setValueAtTime(0,t+delay)
+      gain.gain.linearRampToValueAtTime(.055,t+delay+.015)
+      gain.gain.exponentialRampToValueAtTime(.0001,t+delay+.28)
+      osc.connect(gain).connect(audio.destination)
+      osc.start(t+delay)
+      osc.stop(t+delay+.3)
+    }
+  } catch { /* Die visuelle Bestätigung bleibt auch ohne Audio verfügbar. */ }
+}
 let reading = -1
 let confirming = false
 let session = []
@@ -104,33 +145,99 @@ function section(title, symbol, rows, keys = false) {
   return group
 }
 
+function track(branches = false) {
+  const box = el('div',branches ? 'branch' : 'track')
+  const stages = [[1],[2,3],[4,5],[6],[7]]
+  if (game.extra) stages.push([8,9],[10])
+  const ids = (game.extra && !branches ? stages.slice(5) : stages).flat()
+  const count = ids.filter(id=>game.solved.includes(id)).length
+  box.append(el('div','tag',(game.extra && !branches ? 'Nachtrag' : branches ? 'Spurenplan' : 'Hauptfall') + '   ' + count + ' / ' + ids.length))
+  const row = el('div','nodes')
+  function marker(id) {
+    const current = game.dir === id
+    const state = game.solved.includes(id) ? 'done' : unlocked(game).includes(id) ? 'open' : 'locked'
+    const label = {done:'gelöst',open:'offen',locked:'ausstehend'}[state]
+    const node = el('span',state + (current ? ' here' : ''), (state==='done' ? '✓' : state==='open' ? '◇' : '')+number(id))
+    node.title = 'Spur ' + number(id) + ' – ' + label + (current ? ', hier' : '')
+    node.setAttribute('aria-label',node.title)
+    if (current) node.setAttribute('aria-current','step')
+    return node
+  }
+  if (branches) {
+    for (const stage of stages) {
+      const group = el('div',stage.length===2 ? 'phase pair' : 'phase')
+      group.append(...stage.map(marker))
+      row.append(group)
+    }
+  } else row.append(...ids.map(marker))
+  box.append(row)
+  if (branches) box.append(el('small','','✓ gelöst　◇ offen　Markiert ist euer Ordner. Spuren übereinander könnt ihr in beliebiger Reihenfolge lösen.'))
+  return box
+}
+
+function showNotes(id,parent) {
+  const notes = game.notes[id]
+  if (!notes?.some(Boolean)) return false
+  const block = el('div','entryNotes')
+  block.append(el('h3','','Spur ' + number(id) + ' – ' + archive[id].title))
+  notes.forEach((value,i)=>{
+    if (value) block.append(el('strong','noteTitle',fields[i]),el('p','note',value))
+  })
+  parent.append(block)
+  return true
+}
+
 function sidebar() {
+  const progress = $('progress'), dock = $('dock')
+  progress.replaceChildren()
+  dock.replaceChildren()
   side.replaceChildren()
   if (home()) {
-    const menu = [['prolog','Geschichte lesen'],['tutorial','Terminal ausprobieren'],['start',save.game ? 'Einsatz fortsetzen' : 'Ermittlung starten']]
-    if (save.game) menu.unshift(['weiter','Spielstand laden'])
-    if (save.game || incompatible) menu.push(['reset','Spielstand löschen'])
-    section('Befehle','console',menu)
-    section('Tastatur','keyboard', [['Tab','Befehl ergänzen'],['↑ ↓','Verlauf durchsuchen'],['Esc','Zurück zur Eingabe']], true)
+    const menu = [['prolog','Geschichte lesen'],['tutorial','Terminal erproben'],['start','Direkt ermitteln']]
+    if (save.game) {
+      menu.pop()
+      menu.unshift(['weiter','Ermittlung fortsetzen'])
+      menu.push(['reset','Spielstand löschen'])
+    }
+    const start = section(save.game ? 'Zurück ins Archiv' : 'Erster Einsatz','console',menu)
+    start.className = save.game ? 'resume' : 'onboarding'
+    section('Tastatur','keyboard', [['Tab','Befehl ergänzen'],['↑ ↓','Eingaben durchblättern'],['Esc','Zurück zur Eingabe']], true)
     return
   }
-  const id = game.dir
+  const id = game.noteId ?? game.dir
   const editing = game.editor
-  const notes = game.notes[id]
   const solved = game.solved.includes(id)
   const done = complete(game)
-  const heading = id ? 'Spur ' + number(id) + '   /   ' + stateLabel(game,id) : 'Tutorial'
-  const detail = section(heading,'folder')
-  detail.className = 'task'
-  detail.append(el('h3','',archive[id].title))
-  if (!solved) {
-    detail.append(el('p','',tasks[id][0]))
-    if (id) detail.append(el('code','format','solve ' + tasks[id][1]))
+  if (id) progress.append(track())
+  if (editing === 'bericht') {
+    section('Radiobericht','keyboard',[['Esc','Zum Terminal'],['F2','Notizen lesen']],true)
+    const box = section('Eure Notizen','book')
+    let any = false
+    for (const n of unlocked(game)) if (showNotes(n,box)) any = true
+    if (!any) box.append(el('p','logTip','Noch keine Einträge. Mit Esc zurück und log NUMMER eine Notiz ergänzen.'))
+    return
+  }
+  if (tutorial()) {
+    const next = steps.findIndex((_,i)=>!practice.has(i))
+    const group = section('Tutorial   ' + practice.size + ' / 4','console',
+      steps.map(([cmd],i)=>[practice.has(i) ? '✓' : i===next ? '›' : String(i+1),cmd]))
+    group.className = 'training'
+    group.append(el('p','logTip',next<0 ? 'Bereit für den Fall! Tippt start.' : steps[next][1]))
+    group.append(el('p','noteTitle','Esc beendet das Tutorial und verwirft die Übungsnotizen.'))
+  } else {
+    const detail = section('Spur ' + number(id) + '   /   ' + stateLabel(game,id),'folder')
+    detail.className = 'task'
+    detail.append(el('h3','',archive[id].title))
+    if (!solved) {
+      detail.append(el('p','',tasks[id][0]))
+      const format = el('code','format','solve ')
+      format.append(el('span','slots',tasks[id][1]))
+      detail.append(format, el('small','example','Beispiel: solve ' + examples[id]))
+    } else detail.append(el('p','lesson',lessons[id][1]))
   }
   if (editing) {
-    const shortcuts = [['Tab','Weiter'],['⇧ Tab','Zurück'],['Enter','Neue Zeile im Text'],['Esc',escapeAction()]]
-    section('Schreiben','keyboard',shortcuts,true)
-    if (editing === 'log' && !tutorial()) section('Nele Vogt','book').append(el('p','logTip',logTip))
+    section('Schreiben','keyboard',[['Tab','Weiter'],['⇧ Tab','Zurück'],['F2','Lesehilfe'],['Esc',escapeAction()]],true)
+    if (!tutorial()) section('Nele Vogt','book').append(el('p','logTip',logTip))
     return
   }
   if (inScene()) {
@@ -138,28 +245,28 @@ function sidebar() {
     return
   }
   const todo = open(game)
-  if (id && (solved || todo.length > 1 || !todo.includes(id))) {
-    const rows = todo.map(n=>['cd ' + archive[n].folder,'Spur ' + number(n) + (id === n ? ' - hier' : '')])
+  if (id && (solved || todo.length > 1)) {
+    const rows = todo.filter(n=>n!==id).map(n=>['cd ' + archive[n].folder,'Spur ' + number(n)])
     if (rows.length) section(rows.length === 2 ? 'Offene Spuren' : 'Offene Spur',null,rows)
   }
   if (done && (!game.extra || game.seen.includes('tilt') || id === 7)) {
-    const rows = [['bericht','Für Ben schreiben'],['export','Logbuch sichern']]
+    const rows = [['bericht','Für Ben schreiben'],['bilanz','Auswertung'],['export','Logbuch sichern']]
     if (!game.extra) rows.unshift(['nachtrag','Zusatzfall öffnen'])
     section(game.seen.includes('tilt') ? 'Epilog gelesen' : 'Hauptfall gelöst','book',rows)
   }
-  if (!solved) section('Hinweise','lightbulb',[['hint 1','Denkanstoß'],['hint 2','Methode']])
-  if (notes?.some(Boolean) || game.team) {
+  if (!solved && id) section('Hinweise','lightbulb',[['hint 1','Denkanstoß'],['hint 2','Methode']])
+  if (latestCopy) section('Letzte Kopie','download').append(el('code','copy',latestCopy))
+  if (game.notes[id]?.some(Boolean) || game.team) {
     const box = section('Logbuch','book')
     box.id = 'notes'
     if (game.team) box.append(el('p','note',game.team))
-    notes?.forEach((value,i)=>{
-      if (value) box.append(el('strong','noteTitle',fields[i]),el('p','note',value))
-    })
+    showNotes(id,box)
   }
-  const commands = [['log','Logbuch öffnen'],['tools','Werkzeuge'],['help','Alle Befehle']]
-  if (tutorial()) commands.unshift(['Esc',escapeAction()])
-  else if (solved) commands.unshift(['status','Fall nachlesen'])
-  section('Befehle','console',commands)
+  section('Bedienung','keyboard',[
+    ['bedienung','Dateien und Tastatur'],['bild','Panorama umschalten'],['fokus','Nur Terminal'],
+    ['schrift','Schriftgröße'],['kontrast','Hoher Kontrast'],['ton','Bestätigungston']
+  ])
+  for (const cmd of ['tools','log',...(id ? ['akte','status'] : []),'help']) dock.append(el('code','',cmd))
 }
 
 function picture() {
@@ -170,13 +277,18 @@ function picture() {
     home:home(), playing:!home(), prologue:!!page, signal:!!page?.signal, mail:!!page?.header,
     lights:page ? reading < 2 : home(), outage:!!page?.blackout,
     revealed:!page && !!game && complete(game), tilted:!page && !!game?.seen.includes('tilt'),
-    compact:!wide, motion:effects(), folded:!page && !settings().picture,
+    compact:!wide, concentrated:!!game && !page && !!settings().focus,
+    highContrast:!!settings().contrast, motion:effects(), folded:!page && !settings().picture,
     editing:!!game?.editor, continuing:inScene()
   }
   for (const [cls, flag] of Object.entries(mode)) body.classList.toggle(cls,flag)
+  document.documentElement.classList.toggle('large',!!settings().large)
+  const stage = page || !game ? 0 : Math.min(game.solved.length,7)
+  body.style.setProperty('--mist',1 - stage * .08)
+  body.style.setProperty('--dawn',1 + stage * .018)
   $('connection').classList.toggle('online', !!before)
   $('connection').lastElementChild.textContent = before ? 'LUMA Online' : 'LUMA Offline'
-  $('view').setAttribute('viewBox', wide ? '0 0 1600 360' : '0 25 1600 274')
+  $('view').setAttribute('viewBox', wide ? '0 0 1600 360' : page ? '0 25 1600 274' : '0 124 1600 166')
   $('panorama').setAttribute('aria-label',
     'Falkenbrück im Morgennebel. Ein Mann mit rotem Schirm und sein Dackel auf der Brücke. ' +
     (mode.lights ? 'Drei Laternen leuchten.' : 'Die Laternen sind aus.') +
@@ -184,10 +296,15 @@ function picture() {
     (mode.tilted ? ' Der obere Fensterflügel kippt nach innen.' : ''))
 }
 
+let previousPanel
 function refresh() {
+  const panel = [game?.dir,game?.editor,game?.solved.length,inScene(),reading].join('/')
+  const position = panel === previousPanel ? side.scrollTop : 0
+  previousPanel = panel
   picture()
   sidebar()
-  side.scrollTop = 0
+  side.scrollTop = position
+  sidebarHint()
   $('heading').textContent = home() ? 'Digitale Spurensicherung' : tutorial() ? 'Archiv   /   Tutorial' : 'Archiv   /   Frühschicht'
   $('position').textContent = home() ? '' : path(game.dir)
   $('prompt').textContent = confirming ? 'Bestätigung  ›' : 'archiv@falkenbrueck:' + (game ? path(game.dir) : '~') + '$'
@@ -197,10 +314,23 @@ function refresh() {
   $('commandLine').hidden = inScene() || !!game?.editor
   $('reading').hidden = reading < 0
   $('instruction').hidden = !home() && !confirming
-  $('terminal').hidden = side.hidden = reading >= 0
+  $('terminal').hidden = rail.hidden = reading >= 0
+  $('keyTip').hidden = home() || confirming
   if (confirming) $('instruction').textContent = 'RESET JA löscht den Spielstand. Esc oder jede andere Eingabe bricht ab.'
-  else if (home()) $('instruction').replaceChildren('Befehl tippen und mit ',el('kbd','','Enter'),' bestätigen')
+  else if (home()) $('instruction').replaceChildren(save.game ? 'Zum Fortsetzen ' : 'Neu hier? Tippt ',el('code','',save.game ? 'weiter' : 'tutorial'),' und drückt ',el('kbd','','Enter'),'.')
 }
+let editorFocus
+function togglePanel() {
+  if (side === document.activeElement) {
+    if (game?.editor) (editorFocus?.isConnected ? editorFocus : $('editor').querySelector('input,textarea')).focus()
+    else focus()
+  } else {
+    if ($('editor').contains(document.activeElement)) editorFocus = document.activeElement
+    body.classList.add('panelOpen')
+    side.focus({preventScroll:true})
+  }
+}
+side.addEventListener('blur',()=>body.classList.remove('panelOpen'))
 function focus() {
   const target = reading >= 0 ? $('page') : inScene() ? scroll : input
   target.focus({preventScroll:true})
@@ -212,6 +342,7 @@ function system(message, type = 'info') {
 function print({type,text,label}) {
   const line = el('div','message '+type)
   const names = {nele:'Nele Vogt',manual:'Handbuch - Spurensicherung'}
+  if (type === 'map') line.append(track(true))
   if (type === 'warn' || type === 'info') {
     // Die Stationsuhr läuft ab Neles Eingang um 08:33, ohne Zeitlimit.
     const time = new Date(30_780_000 + performance.now() - archiveStart).toISOString().slice(11,19)
@@ -227,6 +358,15 @@ function print({type,text,label}) {
   line.append(document.createTextNode(type === 'data' ? text.replaceAll('•', '-') : text))
   history.append(line)
 }
+function sidebarHint() {
+  const hint = $('sideMore')
+  const space = side.clientHeight + hint.offsetHeight
+  const more = game && space && side.scrollHeight - space > 3 && side.scrollHeight - side.clientHeight - side.scrollTop > 3
+  const text = more ? '↓ Mehr in der Lesehilfe' : ''
+  if (hint.textContent !== text) hint.textContent = text
+}
+side.addEventListener('scroll',sidebarHint)
+new ResizeObserver(sidebarHint).observe(side)
 function scrollHints() {
   const more = node => node.scrollHeight - node.clientHeight - node.scrollTop > 3
   $('below').hidden = home() ? !more(scroll) : !history.lastElementChild ||
@@ -253,6 +393,9 @@ function changeMode(next) {
   generation++
   lastOutput = null
   game = next
+  practice = new Set()
+  latestCopy = ''
+  failures = {}
   archiveStart = performance.now() - (game?.elapsed || 0)
   history.replaceChildren()
   $('editor').replaceChildren()
@@ -260,12 +403,12 @@ function changeMode(next) {
   cursor = 0
   draft = input.value = ''
   if (tutorial()) {
-    tutorialSettings = {picture:save.picture, effects:save.effects}
-    system('Tutorial - Esc beendet das Tutorial.\n\nls                  Dateien auflisten\ncat tutorial.txt    Datei lesen\nget tutorial.txt    Kopie herunterladen\nhelp                Alle Befehle')
+    tutorialSettings = {...save,game:null}
+    system('Hier könnt ihr üben. Euer Spielstand bleibt unverändert.\n\nTippt ls und drückt Enter. So seht ihr alle Dateien im Ordner.\nEsc beendet das Tutorial.')
   } else if (game) {
     if (!game.seen.length) system('Sicherung der Frühschicht geöffnet - schreibgeschützt\n\nls                 Dateien auflisten\ncat auftrag.txt    Neles Auftrag lesen\nhelp               Befehle nachschlagen')
     else {
-      system('Spielstand geladen.')
+      system('Spielstand geladen. Mit status seht ihr alle bisherigen Spuren.')
       print(scenes[game.seen.at(-1)])
       if (!inScene() && open(game).length) system('Offen - ' + open(game).map(n=>'cd '+archive[n].folder).join('    '))
     }
@@ -297,7 +440,7 @@ function prolog(index) {
 
 function edit() {
   const container = $('editor')
-  const id = game.dir
+  const id = game.noteId ?? game.dir
   const heading = el('div','editor-heading')
   const title = game.editor === 'bericht' ? 'Bens Notizzettel' : 'Logbuch - ' + (id ? 'Spur '+number(id) : 'Tutorial')
   const button = el('button','export','Logbuch exportieren')
@@ -306,7 +449,13 @@ function edit() {
   const receipt = el('span','receipt')
   receipt.setAttribute('role','status')
   button.addEventListener('click',()=>exportLog(receipt))
-  heading.append(el('h2','',title),button)
+  const saved = el('span','saveState')
+  saved.setAttribute('role','status')
+  const updateState = () => {
+    saved.textContent = tutorial() ? 'Übung – nur bis zum Verlassen' : memoryOnly ? 'Nur in diesem Tab' : '✓ Lokal gespeichert'
+  }
+  updateState()
+  heading.append(el('h2','',title),saved,button)
   container.replaceChildren(heading)
   function field(name,value,update,single = false) {
     const label = el('label','',name)
@@ -317,6 +466,7 @@ function edit() {
       receipt.textContent = ''
       update(control.value)
       persist()
+      updateState()
     })
     label.append(control)
     container.append(label)
@@ -332,7 +482,7 @@ function edit() {
       game.notes[id][i] = value
     }))
   }
-  const footer = el('p','closing','Esc - ' + escapeAction())
+  const footer = el('p','closing','Esc – ' + escapeAction() + '     F2 – Lesehilfe')
   footer.append(receipt)
   container.append(footer)
   container.scrollTop = 0
@@ -373,7 +523,10 @@ async function download(file) {
     if (started !== generation) return
     if (!response.ok || bytes.byteLength !== file.bytes) throw Error()
     saveAs(new Blob([bytes],{type:'application/octet-stream'}),file.name)
-    system('Kopie angefordert - ' + file.name)
+    latestCopy = file.name
+    system('↓ Kopie angefordert – ' + file.name + '\nIm Downloadordner nachsehen. Strg + J öffnet die Downloads in Chrome.\ntools zeigt die Werkzeuge, bedienung erklärt den Wechsel.')
+    if (tutorial()) practiceStep(2)
+    if (reading < 0 && !game.editor) refresh()
   } catch {
     if (started !== generation) return
     system('Download fehlgeschlagen. Noch einmal mit get ' + file.name, 'warn')
@@ -404,11 +557,24 @@ function act(event) {
     }
     case 'download': download(value); break
     case 'export': exportLog(); break
+    case 'fokus': case 'schrift': case 'kontrast': case 'ton': {
+      const [prop,label] = {
+        fokus:['focus','Konzentrationsmodus'],schrift:['large','Große Schrift'],
+        kontrast:['contrast','Hoher Kontrast'],ton:['sound','Bestätigungston']
+      }[action]
+      const prefs = settings()
+      prefs[prop] = !prefs[prop]
+      if (!tutorial()) persist()
+      system(label + (prefs[prop] ? ' an' : ' aus') + '. Mit ' + action + ' zurückschalten.' +
+        (prefs.focus ? ' F2 öffnet die Lesehilfe.' : ''))
+      if (action === 'ton') chime()
+      break
+    }
     case 'bild': case 'effekte': {
       const prop = action === 'bild' ? 'picture' : 'effects'
       settings()[prop] = !settings()[prop]
       if (!tutorial()) persist()
-      system(prop === 'picture' ? (settings().picture ? 'Panorama sichtbar.' : 'Panorama eingeklappt. Mit bild wieder öffnen.') :
+      system(prop === 'picture' ? (settings().picture ? (settings().focus && game ? 'Panorama nach Verlassen von fokus sichtbar.' : 'Panorama sichtbar.') : 'Panorama eingeklappt. Mit bild wieder öffnen.') :
         (effects() ? 'Effekte aktiv.' : effectPreference.matches ? 'Reduzierte Bewegung ist im System aktiv.' : 'Effekte aus.'))
       break
     }
@@ -418,7 +584,7 @@ function act(event) {
 }
 function homeCommands() {
   return ['prolog','tutorial','start',...(save.game ? ['weiter'] : []),
-    ...(save.game || incompatible ? ['reset'] : []),'bild','effekte','help','clear']
+    ...(save.game || incompatible ? ['reset'] : []),'bild','effekte','schrift','kontrast','ton','help','clear']
 }
 function menu(text) {
   const cmd = normalize(text)
@@ -444,8 +610,23 @@ function submit(raw) {
         history.append(line)
       }
     }
+    const cmd = normalize(raw)
+    const before = game?.solved.length
     const result = home() ? menu(raw) : run(game,raw)
+    if (game && before < game.solved.length) {
+      print({type:'success',text:'✓ Spur ' + number(game.dir) + ' abgeschlossen. ' + lessons[game.dir][1]})
+      chime()
+    }
+    if (result[0]?.retry) {
+      failures[game.dir] = (failures[game.dir] || 0) + 1
+      if (failures[game.dir] > 1) result[0].text += '\nFestgefahren? hint 1 gibt einen Denkanstoß. bedienung erklärt die Werkzeuge.'
+    }
     result.forEach(act)
+    if (tutorial() && result[0]?.type !== 'warn') {
+      if (cmd === 'ls') practiceStep(0)
+      if (cmd === 'cat tutorial.txt') practiceStep(1)
+      if (result[0]?.type === 'success') practiceStep(3)
+    }
     if (current !== game || reading >= 0) return
     if (game && !tutorial()) {
       game.elapsed = Math.round(performance.now()-archiveStart)
@@ -480,6 +661,11 @@ function completeInput(e) {
 document.addEventListener('keydown',e=>{
   if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
   const k = e.key
+  if (reading < 0 && k === 'F2') {
+    e.preventDefault()
+    if (!e.repeat) togglePanel()
+    return
+  }
   if (k === 'Escape' && tutorial()) {
     e.preventDefault()
     return changeMode(null)
@@ -492,14 +678,19 @@ document.addEventListener('keydown',e=>{
     return
   }
   if (game?.editor) {
+    if (e.target === side && (k === 'Escape' || k === 'Tab')) {
+      e.preventDefault()
+      return togglePanel()
+    }
     if (k === 'Escape') {
       e.preventDefault()
       game.editor = ''
+      delete game.noteId
       persist()
       $('editor').replaceChildren()
       refresh()
       focus()
-      $('notes')?.scrollIntoView({block:'nearest'})
+      side.scrollTop = 0
     } else if (k === 'Tab' && $('editor').contains(e.target)) {
       const controls = [...$('editor').querySelectorAll('button, input, textarea')]
       e.preventDefault()
@@ -523,7 +714,13 @@ document.addEventListener('keydown',e=>{
   if (k === 'PageUp' || k === 'PageDown') {
     e.preventDefault()
     scroll.scrollBy(0,(k === 'PageUp' ? -1 : 1) * scroll.clientHeight * .85)
-  } else if (!confirming && k === 'Tab') completeInput(e)
+  } else if (!confirming && k === 'Tab') {
+    completeInput(e)
+    if (!e.defaultPrevented && !rail.offsetWidth) {
+      e.preventDefault()
+      togglePanel()
+    }
+  }
   else if (!confirming && (k === 'ArrowUp' || k === 'ArrowDown')) {
     e.preventDefault()
     if (cursor === session.length) draft = input.value

@@ -47,7 +47,11 @@ body {height:100vh; height:100dvh; display:flex; flex-direction:column}
 }
 #view {display:block;width:100%;height:100%}
 .compact #panorama {height:min(15.7vw,23vh)}
-.folded #panorama, .signal #panorama {height:0;border:none}
+.playing.compact:not(.prologue) #panorama {height:clamp(78px,9vw,120px)}
+.playing:not(.prologue) #view {filter:brightness(var(--dawn))}
+.playing:not(.revealed,.prologue) .haze {opacity:var(--mist)}
+.motion #view {transition:filter 1.2s ease}
+.folded #panorama, .signal #panorama,.editing #panorama {height:0!important;border:none}
 .light, .bus, .reveal {opacity:0}
 .lights .light, .revealed .reveal {opacity:1}
 .revealed .haze {opacity:.16}
@@ -78,11 +82,13 @@ main {display:grid;grid-template-columns: minmax(0, 2fr) minmax(21rem,1fr);grid-
 #consoleHead svg {color:var(--mint);stroke-width:2.1}
 #position {margin-left:auto;text-transform:none;letter-spacing:0;font: .92rem var(--mono)}
 #below,#morePage {color:var(--mint);letter-spacing:normal;font-size:.81rem;text-transform:none}
-#below {margin-left:auto;font-weight:500}
-#below:not([hidden]) + #position {display:none}
+#below {align-self:flex-end;font-weight:600;line-height:1.35;padding:0 .4rem}
+#rail {display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--slate);border-left:1px solid var(--rule)}
+#progress,#dock {flex:none}
+#side {flex:auto}
+#side:focus-visible {outline-offset:-3px}
 #side {
   padding:1.25rem var(--pad) 1.65rem; background:var(--slate);
-  border-left:1px solid var(--rule);
 }
 #side section+section {margin-top:1.3rem; padding-top:1.22rem; border-top:1px solid var(--rule)}
 #side h2 {white-space:pre-wrap}
@@ -164,7 +170,6 @@ h1 em {letter-spacing:.005em}
 .signal #reading {background:#0b141a}
 .transmission {font:clamp(1rem,2vw,2rem)/1.6 var(--mono);white-space:pre-wrap;text-align:center}
 .editing #scroll,.editing #consoleHead {display:none}
-.editing #panorama {height:0;border:0}
 #editor {padding:1.45rem .5rem 1rem 0;white-space:pre-line}
 .editor-heading,.closing {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .editor-heading {margin-bottom:.55rem}
@@ -207,7 +212,7 @@ textarea {height:clamp(4rem,11vh,10rem);resize:vertical}
   .division {display:none}
   .mast {font-size:.67rem}
   main {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
-  #side {border:0;border-top:1px solid var(--rule);max-height:31vh;padding-block:.9rem}
+  .home #rail {max-height:35vh;border-left:0;border-top:1px solid var(--rule)}
   .home #side {display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-block:1rem}
   .home #side section+section {margin:0;padding:0;border:none}
   .home #side dl {row-gap:.3rem;column-gap:.6rem;margin-top:.52rem}
@@ -226,7 +231,7 @@ textarea {height:clamp(4rem,11vh,10rem);resize:vertical}
   #connection {margin-left:auto;padding-left:0;border:0;gap:.4rem}
   #panorama,.compact #panorama {height:min(32vw,20vh)}
   #view {width:125%;margin-left:-5%}
-  .home #side {display:block;max-height:34vh}
+  .home #side {display:block}
   .home #side section+section {margin-top:1rem;border-top:1px solid var(--rule);padding-top:1rem}
   .home #side dl {column-gap:1.3rem}
   .home #consoleHead {margin-bottom:.55rem}
@@ -239,7 +244,7 @@ textarea {height:clamp(4rem,11vh,10rem);resize:vertical}
   #pageCount {width:100%}
   .tag {letter-spacing:.1em}
   #position {display:none}
-  #consoleHead:has(#below:not([hidden])) #heading {display:none}
+
   #editor textarea {height:6rem}
 }
 @media (max-height:540px) {
@@ -255,11 +260,134 @@ textarea {height:clamp(4rem,11vh,10rem);resize:vertical}
 }
 @media (max-height:460px) {
   .home:not(.prologue) .mast,.home #consoleHead,.home #welcome p {display:none}
-  .home #side {padding-block:.55rem;max-height:40vh}
+  .home #side {padding-block:.55rem}
+  .home #rail {max-height:40vh}
   .home #side dl {row-gap:.1rem;margin-top:.32rem}
   .home #instruction {margin-top:.3rem}
   .home #scroll {min-height:1.8rem}
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
+}
+
+/* Die Leitstelle bleibt auch bei langen Aufträgen erreichbar. */
+:root {--blue:#a7d7f6;--green:#a6eaa9}
+:root.large {font-size:137.5%}
+.highContrast {
+  --night:#000;--slate:#0a1015;--rule:#9eb0bc;--white:#fff;--muted:#e7f2ff;
+  --mint:#68ffdf;--amber:#ffdb70;--blue:#c6ebff;--green:#bdff95;
+  scrollbar-color:var(--white) var(--night)
+}
+.highContrast .mast {background:#000}
+.highContrast #welcome p {color:var(--white)}
+.highContrast #editor :is(input,textarea),.highContrast kbd {border-color:var(--muted)}
+.onboarding dl {counter-reset:step}
+.onboarding dt {align-items:baseline}
+.onboarding dt::before {counter-increment:step;content:counter(step,decimal-leading-zero);font:.8rem var(--mono);color:var(--muted);margin-right:.45rem}
+.home #side .onboarding dl {column-gap:1rem}
+.home .resume dd:first-of-type {color:var(--mint)}
+#commandLine {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.entry {flex:auto;min-width:0}
+#prompt {overflow-wrap:anywhere}
+#instruction {width:100%;margin-top:.15rem}
+#keyTip,#refocus,.saveState,.example,.branch small {font-size:.82rem;color:var(--muted)}
+#refocus {color:var(--amber)}
+#commandLine:focus-within #refocus,#commandLine:not(:focus-within) #keyTip,.home #refocus {display:none}
+#commandLine:focus-within {border-color:var(--mint)}
+#consoleHead {padding:.78rem 0}
+.playing #commandLine {padding:.68rem 0}
+.playing #scroll {padding-top:.8rem}
+.nele {border-color:var(--blue)}
+.nele .tag {color:var(--blue)}
+.success,.summary .tag,.saveState {color:var(--green)}
+.message.success {font-weight:550;margin:.95rem 0}
+.summary,.record {border-left:3px solid var(--green);padding:.2rem 1rem;margin:1.1rem 0}
+.summary .tag {font-size:1.05rem;letter-spacing:.07em;color:var(--green)}
+.record {border-color:var(--rule)}
+.map {font:1rem/1.5 var(--mono)}
+.playing #rail {--inset:clamp(16px,2vw,45px)}
+.playing #side {padding:.82rem var(--inset) 1rem}
+#sideMore {font-size:.77rem;text-align:right;padding:.1rem var(--inset);color:var(--mint)}
+#sideMore:empty {display:none}
+.playing #side section+section {margin-top:.8rem;padding-top:.78rem}
+.playing #side dl {gap:.22rem 1rem;margin-top:.46rem}
+.playing #side dd {font-size:.94rem}
+.task h3,.entryNotes h3 {font-size:clamp(1.13rem,1.66vw,1.5rem);margin:.48rem 0 .4rem;line-height:1.2}
+.entryNotes h3 {font-size:1rem;margin-top:1rem}
+.lesson {font-size:.94rem;color:var(--muted)}
+.format {margin-top:.36rem}
+.slots {color:var(--white);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.2rem}
+.example {display:block;margin-top:.13rem}
+.training dd {font-family:var(--mono)}
+.training dt {color:var(--mint)}
+.copy {display:block;margin-top:.4rem}
+#dock:not(:empty) {display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding:.8rem var(--inset);gap:.3rem;flex-wrap:wrap}
+#dock code {font-size:.92rem}
+.track {padding:.74rem var(--inset) .65rem;border-bottom:1px solid var(--rule)}
+.nodes {display:flex;justify-content:space-between;gap:.22rem;margin-top:.36rem;font:.85rem/1.65 var(--mono);color:var(--muted)}
+.nodes span {flex:1;text-align:center;border-bottom:2px solid var(--rule)}
+.nodes .done {color:var(--green)}
+.nodes .open {color:var(--mint)}
+.nodes .here {border-color:currentColor;background:var(--night);font-weight:bold}
+.branch {margin-bottom:1.2rem;font-family:system-ui,sans-serif;white-space:normal}
+.branch .nodes {--wire:clamp(.65rem,3vw,2.4rem);gap:var(--wire);align-items:center;margin:.75rem 0}
+.phase {flex:1;display:grid;gap:.45rem;position:relative;min-width:0}
+.phase span {background:var(--slate);padding:.14rem 0;white-space:nowrap}
+.phase:not(:first-child)::before {
+  content:"";position:absolute;right:100%;top:50%;width:var(--wire);border-top:1px solid var(--muted)
+}
+.pair::after {
+  content:"";position:absolute;inset:23% calc(var(--wire) * -.23);
+  border:1px solid var(--muted);border-radius:.25rem;z-index:-1
+}
+.branch .nodes {isolation:isolate}
+.branch .nodes .here {border-color:var(--mint);background:var(--rule)}
+.highContrast .branch .nodes .here {background:var(--mint);color:var(--night)}
+.branch small {display:block}
+.playing #rail:has(#side:focus-visible) {outline:1px solid var(--mint);outline-offset:-1px}
+.playing.concentrated :is(#panorama,.mast,#consoleHead) {display:none}
+.playing.concentrated main {grid-template-columns:1fr}
+.playing.concentrated #rail {display:none}
+.playing main {position:relative}
+@media (max-width:60em), (max-height:540px) {
+  .playing main {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+  .playing #rail {display:none}
+  .playing.compact:not(.prologue) #panorama {height:min(10vw,16vh)}
+  .playing #commandLine {padding:.4rem 0}
+  .playing #readMore {padding:.4rem 0}
+  .playing #prompt {max-width:50%}
+  .playing #editor {padding-top:.35rem}
+  .branch .nodes {font-size:.74rem}
+  .branch .nodes span {padding:.1rem}
+}
+@media (max-height:540px) {
+  .playing:not(.prologue) #panorama {display:none}
+  .playing #scroll {padding-top:.15rem}
+}
+@media (max-width:42em) {
+  #prompt {font-size:.8rem}
+  .playing #prompt {max-width:39%}
+  .playing #keyTip {font-size:.72rem}
+  .playing .entry {gap:.3rem}
+  .branch .nodes {font-size:.65rem;--wire:.55rem}
+}
+@media (max-width:60em), (max-height:540px) {
+  .playing.panelOpen #rail {position:absolute;inset:0 0 0 auto;z-index:2;width:min(100%,26rem);display:flex;box-shadow:-1rem 0 3rem #0005}
+}
+.playing.concentrated.panelOpen #rail {position:absolute;inset:0 0 0 auto;z-index:2;width:min(100%,26rem);display:flex;box-shadow:-1rem 0 3rem #0005}
+.playing.panelOpen #rail::before {content:"F2   Zurück";color:var(--mint);font-size:.85rem;padding:.28rem var(--inset);border-bottom:1px solid var(--rule)}
+@media (max-height:540px) {
+  .playing.panelOpen #rail {width:100%}
+  .playing.panelOpen #rail::before {position:absolute;right:0;top:0;background:var(--slate);font-size:.75rem;padding:.12rem var(--inset);border:none}
+  .playing.panelOpen #rail:has(#progress:empty)::before {position:static}
+  .track {padding-block:.12rem}
+  .nodes {line-height:1.35;margin-top:.12rem}
+  #dock:not(:empty) {padding-block:.25rem}
+  .playing #side {padding-block:.42rem}
+  .task h3 {margin:.16rem 0}
+  .format {margin-top:.18rem}
+}
+@media (max-width:42em) {
+  .playing.panelOpen #rail::before {font-size:.72rem}
+  .playing #rail {--inset:.8rem}
 }

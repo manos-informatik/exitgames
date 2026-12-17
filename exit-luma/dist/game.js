@@ -2,7 +2,7 @@ import { archive, scenes } from './archiv.js'
 
 // Nur Formate und Fragen werden angezeigt. Der gesamte normalisierte Text muss passen.
 export const tasks = [
-  ['Was meldet die Verbindung?', ''],
+  ['Was meldet die Verbindung?', 'WORT', /^\S+$/, /^steht$/],
   ['Wann kam die erste Warnung?', 'HH:MM:SS', /^\d{1,2}:\d\d:\d\d$/, /^0?8:16:54$/],
   ['Welche Kamera hat den Wagen wann aufgenommen?', 'KENNUNG HH:MM:SS', /^\S+ \d{1,2}:\d\d:\d\d$/, /^west-?04 0?8:16:40$/],
   ['Was für eine Datei ist das und welches Wort steht darin?', 'DATEITYP WORT', /^\S+ \S+$/, /^png (drei|3)$/],
@@ -13,6 +13,31 @@ export const tasks = [
   ['Wie lautet die Funkkennung?', 'FUNKKENNUNG', /^[a-z]\d$/, /^m7$/],
   ['Welcher Fehler und welche Bandnummer stehen auf dem passenden Beleg?', 'FEHLER BANDNUMMER', /^\S+ \S+ (band )?\d+$/, /^profil verwechselt (band )?17$/],
   ['Welches Kürzel gehört zu unserer Aufnahme?', 'KÜRZEL', /^[a-z]{2}$/, /^rh$/]
+]
+
+// Beispiele enthalten keine Falldaten. Erkenntnisse erscheinen erst nach der Lösung.
+export const examples = ['bereit', '12:34:56', 'NORD-01 12:34:56', 'JPG MOND', 'MORGEN',
+  'SCHULE 4', 'A1 AKTIV', 'test.cfg 12:34:56', 'A1', 'KABEL DEFEKT 42', 'AB']
+const formats = [
+  'Gebt das zweite Wort der Datei ein.', 'Die Uhrzeit braucht Stunden, Minuten und Sekunden.',
+  'Gebt zuerst die Kamerakennung und dann die Uhrzeit mit Sekunden ein.',
+  'Gebt zuerst den Dateityp und dann das Wort ein.', 'Gesucht ist ein einziges Wort.',
+  'Gebt das Gebäude und danach die Anzahl ein.', 'Gebt die ID und danach den Status ein.',
+  'Gebt den Dateinamen mit Endung und die Uhrzeit mit Sekunden ein.',
+  'Die Kennung besteht aus einem Buchstaben und einer Ziffer.',
+  'Gebt zwei Wörter für den Fehler und danach die Bandnummer ein.', 'Gesucht sind zwei Buchstaben.'
+]
+export const lessons = [null,
+  ['Protokolle', 'Zeitstempel zeigen, in welcher Reihenfolge Ereignisse erfasst wurden.'],
+  ['Metadaten', 'Aufnahme und Export eines Fotos können verschiedene Zeitstempel haben.'],
+  ['Dateisignaturen', 'Die ersten Bytes können ein Dateiformat verraten, auch wenn die Endung irreführt.'],
+  ['Codierung und Verschlüsselung', 'Base64 codiert Daten. Bei der Caesar-Verschlüsselung bestimmt ein Schlüssel die Verschiebung.'],
+  ['Tonwerte', 'Eine Tonwertkorrektur kann geringe Helligkeitsunterschiede sichtbar machen.'],
+  ['Speicheranalyse', 'Eine gemeinsame ID verbindet Einträge, die im Speicher verstreut liegen.'],
+  ['Prüfsummen', 'Mit einer SHA-256-Prüfsumme lässt sich eine Dateikopie mit einem bekannten Stand vergleichen.'],
+  ['Spektrogramme', 'Ein Spektrogramm zeigt, zu welchen Zeiten bestimmte Frequenzen im Signal vorkommen.'],
+  ['Dateiaufbau', 'Hinter den Bilddaten können weitere Daten liegen, die ein Bildbetrachter nicht zeigt.'],
+  ['Steganografie', 'Einzelne Bits von Farbwerten lassen sich zu Zeichen zusammensetzen.']
 ]
 
 export const tools = {
@@ -65,15 +90,17 @@ export function advance(g) {
   g.seen.push(key)
   const out = [scenes[key]]
   if (!pending(g)) {
-    if (key === 'window') out.push(info('HAUPTFALL GELÖST    bericht    nachtrag    log    export'))
-    else if (key === 'tilt') out.push(info('Das Archiv bleibt offen.    log    export'))
-    else out.push(info('Weiter mit    ' + nextCommands(g).join('    oder    ')))
+    if (key === 'window' || key === 'tilt') out.push(summary(g))
+    else out.push(info('Weiter mit    ' + open(g).map(id => 'cd ' + archive[id].folder + '  –  ' + archive[id].title).join('\n             ')))
   }
   return out
 }
 
 export function validSave(save) {
   if (save?.version !== 1 || typeof save.picture !== 'boolean' || typeof save.effects !== 'boolean') return false
+  for (const name of ['sound','contrast','large','focus']) {
+    if (Object.hasOwn(save,name) && typeof save[name] !== 'boolean') return false
+  }
   const g = save.game
   if (g === null) return true
   if (!g || !Array.isArray(g.solved) || !Array.isArray(g.seen) || typeof g.extra !== 'boolean' ||
@@ -94,6 +121,7 @@ export function validSave(save) {
       (g.solved.length && !g.seen.includes('reply' + g.solved.at(-1))) ||
       (pending(g) && (g.editor || g.dir !== g.solved.at(-1))) ||
       ((g.editor === 'bericht' || g.report) && !complete(g))) return false
+  if (g.noteId !== undefined && (g.editor !== 'log' || !unlocked(g).includes(g.noteId))) return false
   return Object.entries(g.notes).every(([id, note]) => unlocked(g).includes(Number(id)) &&
     Array.isArray(note) && note.length === fields.length && note.every(v => typeof v === 'string'))
 }
@@ -112,26 +140,35 @@ const common = {
   hint: ['hint 1 / hint 2', 'Denkanstoß oder Methode lesen'],
   tools: ['tools [NAME]', 'Werkzeuge auflisten oder im neuen Tab öffnen'],
   log: ['log', 'Logbuch öffnen'],
+  solve: ['solve ANTWORT', 'Antwort zur aktuellen Spur prüfen'],
+  bedienung: ['bedienung', 'Tastatur, Downloads und Werkzeugwechsel'],
+  fokus: ['fokus', 'Nur Terminal anzeigen oder Ansicht zurücksetzen'],
+  schrift: ['schrift', 'Schriftgröße wechseln'],
+  kontrast: ['kontrast', 'Hoher Kontrast ein oder aus'],
+  ton: ['ton', 'Bestätigungston ein oder aus'],
   export: ['export', 'Logbuch als Textdatei speichern'],
   bild: ['bild', 'Panorama ein- oder ausklappen'],
   effekte: ['effekte', 'Übergänge und Schreibeffekt umschalten']
 }
+const tutorialCommands = {start:['start','Tutorial verlassen und den Fall öffnen']}
 const gameCommands = {
   status: ['status', 'Spuren, Nachrichten und Prolog nachlesen'],
   prolog: ['prolog', 'Die Geschichte erneut lesen'],
-  solve: ['solve ANTWORT', 'Antwort zur aktuellen Spur prüfen'],
+  log: ['log [NUMMER]', 'Aktuelle oder freigeschaltete Spur bearbeiten'],
+  akte: ['akte', 'Alle eigenen Einträge und Erkenntnisse lesen'],
   reset: ['reset', 'Spielstand nach Bestätigung löschen']
 }
 const finalCommands = {
+  bilanz: ['bilanz', 'Auswertung erneut lesen'],
   bericht: ['bericht', 'Radiotext bearbeiten'],
   nachtrag: ['nachtrag', 'Zusatzgeschichte öffnen']
 }
-const available = g => ({...shell, ...common, ...(g.dir ? gameCommands : {}), ...(complete(g) ? finalCommands : {})})
+const available = g => ({...shell, ...common, ...(g.dir ? gameCommands : tutorialCommands), ...(complete(g) ? finalCommands : {})})
 const info = text => ({ type:'info', text })
 export const warn = text => ({ type:'warn', text })
 const action = (name, value) => ({ action: name, value })
 const inaccessible = warn('Hier nicht gefunden. Prüft die Namen mit ls.')
-const unknown = warn('Befehl unbekannt. Mit help seht ihr alle Befehle.')
+const unknown = warn('Befehl unbekannt. Mit help seht ihr alle Befehle. Antworten beginnt ihr mit solve.')
 const helpList = obj => Object.values(obj).map(([cmd, desc]) => cmd.padEnd(19) + desc).join('\n')
 
 export function suggestions(g, input, startCommands = []) {
@@ -157,15 +194,31 @@ function solve(g, answer) {
   const id = g.dir
   if (g.solved.includes(id)) return [info('Bereits gelöst')]
   const [,format, shape, correct] = tasks[id]
-  if (!shape.test(answer)) return [warn('solve ' + format)]
-  if (!correct.test(answer)) return [warn('Das passt noch nicht. Prüft die Belege noch einmal.')]
+  if (!shape.test(answer)) return [warn(formats[id] + '\nsolve ' + format + '   Beispiel: solve ' + examples[id])]
+  if (!correct.test(answer)) return [{...warn('Die Antwort passt noch nicht zu den Belegen. Prüft eure Fundstelle.'), retry:true}]
+  if (!id) return [{type:'success',text:'✓ Verbindung bestätigt. Mit solve reicht ihr eure Antwort ein.'}]
   g.solved.push(id)
   return advance(g)
 }
 
+// Genau ein fehlendes, zusätzliches, vertauschtes oder falsches Zeichen.
+function nearby(word, names) {
+  if (word.length < 3 || word.includes('/')) return
+  return names.find(name => {
+    if (Math.abs(name.length-word.length)>1) return false
+    let i = 0
+    while (i < name.length && name[i] === word[i]) i++
+    const a = name.slice(i), b = word.slice(i)
+    return a.slice(1) === b || b.slice(1) === a || a.slice(1) === b.slice(1) ||
+      (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2))
+  })
+}
 function fileCommand(g, cmd, args) {
   const file = archive[g.dir].files.find(f => f.name === args.at(-1))
-  if (!file) return [inaccessible]
+  if (!file) {
+    const match = nearby(args.at(-1), archive[g.dir].files.map(f=>f.name))
+    return [match ? warn('Datei nicht gefunden. Meint ihr „' + match + '“? Tab ergänzt Namen.') : inaccessible]
+  }
   if (cmd === 'get') return [action('download', file)]
   if (file.text === undefined) return [info('Bitte als Kopie untersuchen - get ' + file.name)]
   if (cmd === 'cat') return [{type: file.name === 'auftrag.txt' ? 'auftrag' : 'data', text: file.text}]
@@ -173,11 +226,34 @@ function fileCommand(g, cmd, args) {
   return hits.length ? [{type:'data', text:hits.join('\n')}] : [info('Keine Treffer.')]
 }
 
+function summary(g) {
+  const end = g.seen.includes('tilt')
+  return {type:'summary', label:end ? 'Nachtrag abgeschlossen' : 'Hauptfall gelöst',
+    text:'✓ 7 von 7 Hauptspuren' + (end ? ' und 3 von 3 Zusatzspuren' : '') +
+      '\n' + g.solved.filter(id=>end || id<=7).sort((a,b)=>a-b).map(id=>lessons[id][0]).join('  /  ') +
+      '\n\nWelche zwei Belege erklären den Ablauf? Was bleibt über LUMAs Absichten offen?' +
+      '\nbericht   akte   log    export' + (!g.extra ? '   nachtrag' : '')}
+}
+
+function dossier(g) {
+  return [{type:'info',text:'Ermittlungsakte' + (g.team ? ' – ' + g.team : '') + '\nMit log NUMMER bearbeitet ihr eine Spur.'},
+    ...unlocked(g).map(id => {
+      const entries = fields.flatMap((field,i) => {
+        const value = g.notes[id]?.[i]
+        return value?.trim() ? [field + '\n' + value] : []
+      })
+      return {type:'record',label:clue(g,id),text:names(id) + '\n\n' +
+        (entries.join('\n\n') || 'Noch keine eigenen Notizen.') +
+        (g.solved.includes(id) ? '\n\nErkenntnis – ' + lessons[id][1] : '')}
+    }), ...(g.report ? [{type:'record',label:'Radiobericht',text:g.report}] : [])]
+}
+
 function status(g) {
   const now = archive[g.dir]
   return [
-    {type:'data', text: unlocked(g).map(id => path(id).padEnd(15) + clue(g, id)).join('\n')},
-    info('Aktuell - ' + now.title + '\n' + tasks[g.dir][0] + '  -  solve ' + tasks[g.dir][1]),
+    {type:'map', text: unlocked(g).map(id => path(id).padEnd(15) + clue(g, id)).join('\n')},
+    info('Aktuell - ' + now.title + '\n' + (g.solved.includes(g.dir) ?
+      'Gelöst. ' + nextCommands(g).join('    ') : tasks[g.dir][0] + '  -  solve ' + tasks[g.dir][1])),
     ...g.seen.map(key => scenes[key]),
     ...(complete(g) ? [info('Hauptfall gelöst - bericht    nachtrag    log    export')] : [])
   ]
@@ -188,16 +264,23 @@ export function run(g, input) {
   const [cmd, ...args] = normalize(input).split(' ')
   const arg = args.join(' ')
   const commands = available(g)
-  if (!Object.hasOwn(commands, cmd)) return [unknown]
+  if (!Object.hasOwn(commands, cmd)) {
+    const match = nearby(cmd,Object.keys(commands))
+    if (match) return [warn('Befehl unbekannt. Meint ihr „' + match + '“? Tab ergänzt Befehle.')]
+    if (!g.solved.includes(g.dir) && (tasks[g.dir][2].test(normalize(input)) || /\d:\d/.test(cmd))) {
+      return [warn('Eine Antwort? Gebt solve vor eurer Antwort ein. Beispiel: solve ' + examples[g.dir])]
+    }
+    return [unknown]
+  }
   const usage = [warn('Eingabe - ' + commands[cmd][0])]
   if (['cat','get','cd','hint'].includes(cmd) && args.length !== 1 ||
       cmd === 'grep' && args.length !== 2 ||
-      !['solve','grep','cat','get','cd','hint','help','tools'].includes(cmd) && args.length) return usage
+      !['log','solve','grep','cat','get','cd','hint','help','tools'].includes(cmd) && args.length) return usage
   switch (cmd) {
     case 'help':
       if (arg) return Object.hasOwn(commands, arg) ? [info(commands[arg].join(' - '))] : [unknown]
       return [{type:'data', text:'LINUX\n' + helpList(shell) + '\n\nSPIEL\n' +
-        helpList({...common, ...(g.dir ? gameCommands : {}), ...(complete(g) ? finalCommands : {})})},
+        helpList({...common, ...(g.dir ? gameCommands : tutorialCommands), ...(complete(g) ? finalCommands : {})})},
         info('Tab ergänzt Namen - ↑ ↓ Verlauf - Bild ↑ ↓ scrollen - Esc ' +
           (g.dir ? 'zurück' : 'beendet das Tutorial'))]
     case 'pwd': return [info(path(g.dir))]
@@ -207,13 +290,25 @@ export function run(g, input) {
       return [{type:'data', text:[files, ...(g.dir === 1 ? dirs : [])].join('\n')}]
     }
     case 'cd': {
-      const id = g.dir && ['..','~'].includes(arg) ? 1 :
-        unlocked(g).find(id => id && archive[id].folder === arg)
+      const folder = arg.replace(/\/$/,'')
+      const id = g.dir && ['..','~'].includes(folder) ? 1 :
+        unlocked(g).find(id => id && archive[id].folder === folder)
       if (!id) return [inaccessible]
       g.dir = id
       return [info(clue(g, id) + '\nls    cat auftrag.txt')]
     }
     case 'cat': case 'get': case 'grep': return fileCommand(g, cmd, args)
+    case 'akte': return dossier(g)
+    case 'bilanz': return [summary(g)]
+    case 'bedienung': return [info([
+      'Tab ergänzt Befehle oder Dateinamen. ↑ ↓ holen frühere Eingaben zurück.',
+      'Bild ↑ ↓ scrollt im Verlauf. F2 wechselt zur Lesehilfe und zurück.',
+      'get DATEI fordert eine Kopie an. Strg + J öffnet die Downloads in Chrome.',
+      'tools zeigt die Werkzeuge. tools NAME öffnet ein Webwerkzeug in einem neuen Tab.',
+      'Strg + Tab wechselt den Browsertab. Alt + Tab wechselt das Programm.',
+      'Öffnet die Kopie über Datei → Öffnen oder zieht sie ins Werkzeug.',
+      uploadWarning, 'Ansicht: bild, fokus, schrift, kontrast, effekte. Bestätigungston: ton.'
+    ].join('\n'))]
     case 'status': return status(g)
     case 'hint':
       if (!['1','2'].includes(arg)) return usage
@@ -227,6 +322,10 @@ export function run(g, input) {
       if (!Object.hasOwn(tools, arg)) return [warn('Werkzeug unbekannt. Gebt tools ein.')]
       return [...(arg === 'jimpl' ? [warn(uploadWarning)] : []), action('tool', tools[arg][1])]
     case 'log': case 'bericht':
+      if (arg) {
+        if (!g.dir || !/^\d{1,2}$/.test(arg) || !unlocked(g).includes(Number(arg))) return usage
+        g.noteId = Number(arg)
+      }
       g.editor = cmd
       return [action('edit')]
     case 'nachtrag':

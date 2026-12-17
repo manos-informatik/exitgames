@@ -80,7 +80,7 @@ Anlage      Sicherung der Frühschicht [schreibgeschützt]
 
 ## Was in dieser Frühschicht passiert ist
 
-**Nur für die Lehrkraft.** Die folgenden Abschnitte enthalten die Auflösung und die Vorlagen für die spätere Spielentwicklung. Die [Beweisdateien](fall/) liegen nach Spuren sortiert vor. Die [Fallakte für die Teams](LUMA-Fallakte.zip) enthält zusätzlich zu den Spuren das Logbuch, eine Beispieldatei und ein aufklappbares Hilfenblatt. Die Terminalanwendung steht noch aus. Für einen Probelauf ohne Terminal gibt es [eine kurze Anleitung](lehrkraft/README.md). Bei der Veröffentlichung bleibt diese Datei außerhalb des Spielverzeichnisses.
+**Nur für die Lehrkraft.** Die folgenden Abschnitte enthalten die Auflösung und die Vorlagen für die spätere Spielentwicklung. Die [Beweisdateien](fall/) liegen nach Spuren sortiert vor. Die [Fallakte für die Teams](LUMA-Fallakte.zip) enthält zusätzlich zu den Spuren das Logbuch, eine Beispieldatei und ein aufklappbares Hilfenblatt. Die Webanwendung liegt in `dist/`. Für einen Probelauf ohne Terminal gibt es [eine kurze Anleitung](lehrkraft/README.md). Bei der Veröffentlichung bleibt diese Datei außerhalb des Spielverzeichnisses.
 
 In Falkenbrück überwacht LUMA das Stromnetz. Bei einer drohenden Überlast kann sie vorübergehend die Straßenbeleuchtung abschalten, um Strom für die Klinik am Westufer freizuhalten. Die Klinik liegt gleich hinter der Brücke. Im dritten Stock gehen sechs Fenster des Aufwachraums zum Fluss hinaus. Daneben sitzt ein einzelnes, kleineres Fenster. Dahinter kocht die Frühschicht Kaffee.
 
@@ -137,7 +137,7 @@ Die ersten drei Aufgaben führen jeweils ein Werkzeug ein. Bei der vierten Spur 
 | Minute | Ablauf |
 |---|---|
 | 0–3 | Prolog vorlesen. Zwei Vermutungen zur Küchenzeile an der Tafel festhalten. Noch offenlassen, wer sie geschrieben hat. |
-| 3–8 | Im Modus `probe` an einer neutralen Beispieldatei `probe.txt` mit dem Text „Verbindung steht“ die Befehle `ls`, `cat`, `get` und den Downloadordner zeigen. Originale erhalten, nur Kopien bearbeiten. |
+| 3–8 | Im Modus `tutorial` an der Beispieldatei `tutorial.txt` mit dem Text „Verbindung steht“ die Befehle `ls`, `cat`, `get` und den Downloadordner zeigen. Mit `solve steht` die Antwort bestätigen. Originale erhalten, nur Kopien bearbeiten. |
 | 8–12 | Ein freiwilliges Logbuchbeispiel gemeinsam formulieren. Dateiname, Beobachtung und Deutung trennen. Die Befehle `tools`, `hint 1` und `hint 2` an der Probe zeigen. |
 | 12–15 | Teams bilden, Rollen verteilen. Nach dem gemeinsam gelesenen Prolog wechseln die Teams mit `start` in den Einsatz. |
 | 15–65 | Sieben Kernrätsel mit Lesepausen und Zeit für freiwillige Notizen und den Radiobericht. Zeitansätze zusammen 50 Minuten. |
@@ -193,12 +193,12 @@ Neles Antworten tragen ihren Namen und eine schmale Linie am linken Rand. System
 
 ### Start am Beamer und im Team
 
-Beim Öffnen des Links steht der Cursor in der Eingabezeile. Die Startansicht nennt die folgenden Befehle sowie bei vorhandenem Spielstand `reset` und erklärt „Befehl tippen und mit Enter bestätigen“. Keine Anmeldung, keine automatische Wiedergabe. Die Lehrkraft steuert nur ihren eigenen Bildschirm.
+Beim Öffnen des Links steht der Cursor in der Eingabezeile. Die Startansicht empfiehlt das Tutorial. Bei vorhandenem Spielstand bietet sie `weiter` und `reset` an. Keine Anmeldung, keine automatische Wiedergabe. Die Lehrkraft steuert nur ihren eigenen Bildschirm.
 
 | Befehl | Wirkung |
 |---|---|
 | `prolog` | Vorlesemodus. Mit Enter abschnittsweise durch die Eröffnung bis zur Nachricht um 08:33 gehen, mit Esc zur vorherigen Ansicht. Eigene Schritte für Laternenausfall, Küchenzeile, Verbindungsabbruch und Radiomeldung. |
-| `probe` | Abgetrennter Übungsordner mit `fall/probe.txt`. `ls`, `cat`, `get`, `tools`, `help` und `log` demonstrieren. `hint 1` fragt „Was meldet die Verbindung?“, `hint 2` schlägt `cat probe.txt` vor. Mit Esc zurück. Keine Änderungen am Fall. |
+| `tutorial` | Abgetrennter Übungsordner. Die Beispieldatei heißt im Spiel `tutorial.txt`. Mit `ls`, `cat tutorial.txt`, `get tutorial.txt` und `solve steht` den Ablauf üben. Esc beendet das Tutorial, `start` öffnet direkt den Fall. |
 | `start` | Ohne bestehenden Spielstand Spur 1 starten und `ls`, `cat auftrag.txt` und `help` vorschlagen. Bei vorhandenem Spielstand wie `weiter` fortsetzen. |
 | `weiter` | Den gespeicherten Stand einschließlich noch ungelesener Szenen öffnen. Nur anbieten, wenn ein Spielstand existiert. |
 
@@ -219,7 +219,7 @@ archiv@falkenbrueck:~$ grep WARN einsatz.log
 | Eingabe | Verbindliches Verhalten |
 |---|---|
 | `pwd`, `ls` | Aktuellen virtuellen Pfad und Inhalt des aktuellen Ordners anzeigen. Freigeschaltete Ordner im Stammverzeichnis mit Status „offen“ oder „gelöst“ markieren. |
-| `cd kamera`, `cd ..`, `cd ~` | In einen freigeschalteten Ordner bzw. zur Wurzel wechseln. Die flachen Ordner sind von überall mit ihrem Namen erreichbar. In der Wurzel bleibt `cd ..` dort. |
+| `cd kamera`, `cd kamera/`, `cd ..`, `cd ~` | In einen freigeschalteten Ordner bzw. zur Wurzel wechseln. Die flachen Ordner sind von überall mit ihrem Namen erreichbar. In der Wurzel bleibt `cd ..` dort. |
 | `cat DATEI`, `grep WORT DATEI` | UTF-8-Text mit Zeilenumbrüchen anzeigen bzw. alle passenden Zeilen in Dateireihenfolge suchen. Suche als einfache Zeichenfolge ohne Unterscheidung der Großschreibung. Null Treffer ausdrücklich melden. |
 | `get DATEI` | Eine unveränderte Kopie aus dem aktuellen Ordner mit ursprünglichem Dateinamen herunterladen. Bei Fehlschlag Wiederholung anbieten. |
 | `clear`, `help`, `help BEFEHL` | Sichtbaren Verlauf leeren bzw. Bedienhilfe und neutrale Beispiele zeigen. Linux-Befehle und Spielbefehle getrennt auflisten. |
@@ -227,12 +227,16 @@ archiv@falkenbrueck:~$ grep WARN einsatz.log
 | `hint 1`, `hint 2` | Nur den gewünschten Hinweis der aktuellen Spur zeigen, unabhängig voneinander und beliebig oft. |
 | `solve ANTWORT` | Den gesamten Rest der Zeile gegen die aktuelle Spur prüfen. Ohne Antwort das erwartete Format nennen. |
 | `tools`, `tools NAME` | Werkzeugverzeichnis anzeigen bzw. das gewählte Webwerkzeug in einem neuen Tab öffnen. Wenn der Browser dies blockiert, die URL zum Kopieren ausgeben. |
+| `bedienung` | Tastatur, Downloads und Programmwechsel erklären. |
+| `akte`, `log NUMMER` | Eigene Einträge und Erkenntnisse lesen oder die Notizen einer freigeschalteten Spur bearbeiten, ohne den Ordner zu wechseln. |
+| `bilanz` | Nach Abschluss die Methoden und Reflexionsfragen erneut anzeigen. |
+| `schrift`, `kontrast`, `fokus`, `ton` | Große Schrift, hohen Kontrast, Konzentrationsmodus und optionalen Bestätigungston umschalten. |
 | `log`, `bericht`, `export` | Freiwillige Notizen öffnen, nach Spur 7 den Radiotext bearbeiten oder den aktuellen Stand als Textdatei herunterladen. |
 | `nachtrag` | Nach dem Hauptfall die Zusatzgeschichte einmalig starten. Bei weiterer Eingabe zum bereits erreichten Stand zurückführen. |
 | `bild`, `effekte` | Panorama ein- oder ausklappen bzw. dezente Übergänge und Schreibeffekt umschalten. Keine künstliche Wartezeit. |
 | `reset` | Um Bestätigung bitten und den Bestätigungstext vorgeben. Erst die nächste exakte Eingabe `RESET JA` löscht den lokalen Spielstand. Esc oder jede andere Eingabe bricht ab. |
 
-**Tastatur.** Enter sendet einen Befehl. Pfeil hoch und runter blättern durch die Eingaben der laufenden Sitzung. Tab ergänzt passende Befehle, bereits sichtbare Ordner oder Dateien. Bei mehreren Treffern die Auswahl anzeigen. Niemals Lösungen oder gesperrte Namen ergänzen. Tab ohne Ergänzung lässt den Fokus weiterwandern. Esc bringt den Fokus aus der Seitenansicht zurück zur Eingabe. Längere Ausgaben bleiben per Tastatur scrollbar und kopierbar. Texteingabefelder im Logbuch haben ihre eigene Tastenbelegung. Browserkürzel bleiben erhalten.
+**Tastatur.** Enter sendet einen Befehl. Pfeil hoch und runter blättern durch die Eingaben der laufenden Sitzung. Tab ergänzt passende Befehle, bereits sichtbare Ordner oder Dateien. Bei mehreren Treffern die Auswahl anzeigen. Niemals Lösungen oder gesperrte Namen ergänzen. Tab ohne Ergänzung lässt den Fokus weiterwandern. F2 wechselt zwischen Lesehilfe und Eingabe, auch im Editor. Esc beendet im Tutorial immer die Übung. Längere Ausgaben bleiben per Tastatur scrollbar und kopierbar. Texteingabefelder im Logbuch haben ihre eigene Tastenbelegung. Browserkürzel bleiben erhalten.
 
 **Dateien.** Das Stammverzeichnis `~` enthält die Dateien aus `fall/01_einsatz/` und gehört zu Spur 1. Für alle weiteren Spuren entfällt das nummerierte Präfix des jeweiligen Ordners. Ein Ordner enthält exakt die dort vorhandenen Dateien einschließlich `auftrag.txt`. Dateinamen werden im aktuellen Ordner aufgelöst. `solve` und `hint` beziehen sich immer auf dessen Spur. So bleiben die zwei verschiedenen `formate.txt` und die zwei `vorgang.txt` getrennt. Nur `.txt`, `.log`, `.cfg` und `.csv` sind im Terminal lesbar. Bei allen anderen Typen verweisen `cat` und `grep` auf `get DATEI`. Unbekannte oder gesperrte Pfade liefern dieselbe neutrale Fehlermeldung. Das Terminal kennt nur die aufgeführten Befehle und Daten. Es greift weder auf eine echte Shell noch auf Verzeichnisse des PCs zu.
 
@@ -628,7 +632,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 
 | Spur / Datei | Methode | Beobachtung | Schlussfolgerung oder offene Frage |
 |---|---|---|---|
-| Probe / probe.txt | cat | „Verbindung steht“ | Der Test meldet eine Verbindung. Zu wem? |
+| Tutorial / tutorial.txt | cat | „Verbindung steht“ | Der Test meldet eine Verbindung. Zu wem? |
 | … | … | … | … |
 
 ### Bens Notizzettel für die Sendung
@@ -667,7 +671,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 
 ### Abnahme der Webanwendung
 
-- [ ] Über einen Unterpfad starten. Am Beamer Prolog und Probe ohne Fortschritt durchlaufen. Am Team-PC allein mit der Tastatur von `start` bis zum Abspann kommen. Bei 1366 × 768 und vergrößerter Schrift bleiben Eingabe und Hinweise erreichbar.
+- [ ] Über einen Unterpfad starten. Am Beamer Prolog und Tutorial ohne Fortschritt durchlaufen. Am Team-PC allein mit der Tastatur von `start` bis zum Abspann kommen. Bei 1366 × 768 und vergrößerter Schrift bleiben Eingabe und Hinweise erreichbar.
 - [ ] Für jede Spur richtige Eingaben, erlaubte Varianten, falsche Antworten und fehlende Bestandteile testen. `solve 08:17:04` muss in Spur 1 scheitern, `solve png 3` in Spur 3 gelingen. Weder Fehler noch Hinweise ändern den Fortschritt.
 - [ ] Alle acht Kombinationen der drei Reihenfolgeentscheidungen prüfen. Kein verfrühter Zugriff über `ls`, `cd`, Tab, `status`, `cat`, `get` oder `hint`. Bereits gelöste Spuren und Wiederholungen dürfen keinen Übergang verdoppeln.
 - [ ] Zwei komplette Durchläufe testen. Einer kommt ohne Logbuch, Bericht und Kürzel bis zum Abspann. Der andere enthält Umlaute und mehrzeilige Notizen. In beiden erscheint Bens Korrektur genau einmal. Der Nachtrag beginnt nur auf Eingabe.
@@ -689,3 +693,20 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 - [ ] Links im Schulnetz prüfen. Nur die eigens erzeugten Spieldateien verwenden. Jimpl erfordert einen Upload. Für die lokale Variante Windows-Details vorab prüfen. [CyberChef](https://github.com/gchq/CyberChef) kann auch lokal bereitgestellt werden.
 - [ ] Papierlogbuch, Befundkarte für das Finale und Ausdrucke der Werkzeugansichten als Reserve vorbereiten. Bei Ausfall der Webtools die Ausdrucke zur Auswertung nutzen.
 - [ ] Ein unerfahrenes Testteam spielen lassen. Zeiten einschließlich Werkzeugwechsel und Protokoll messen. Falls die Gruppe bis Minute 51 noch nicht bei Spur 7 ist, das Bedienproblem notieren und die gemeinsame Auflösung vorbereiten. Beim nächsten Test zuerst die betroffenen Werkzeuge vorab öffnen.
+
+
+### Bedienung mit drei bis fünf Teams erproben
+
+Den Teams den Spielzugang geben und sie zunächst selbst entscheiden lassen, wie sie einsteigen. Pro Team ein Kürzel, die Fenstergröße und die beobachteten Hürden festhalten. Keine Namen oder persönlichen Dateien erfassen. Bei Bedarf helfen und die Art der Hilfe notieren.
+
+| Beobachtung | Ohne Hilfe, mit Hilfe oder noch offen | Zeitverlust durch Bedienung |
+|---|---|---|
+| Findet das Team Eingabe und Tutorial? | | |
+| Reicht es eine Antwort selbstständig ein? | | |
+| Unterscheidet es Eingabefehler und falsche Befunde? | | |
+| Findet es die heruntergeladene Kopie und kehrt es zum Terminal zurück? | | |
+| Erkennt es nach der ersten Lösung beide offenen Spuren? | | |
+| Findet es die Bedienhilfe und die beiden fachlichen Hinweise? | | |
+| Kann es am Ende seine Erklärung mit zwei Belegen begründen? | | |
+
+In der Nachbesprechung eine Stelle zeigen lassen, an der die Gruppe unsicher war. Bedienprobleme und fachliche Schwierigkeiten getrennt auswerten.
