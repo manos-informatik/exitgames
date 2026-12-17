@@ -1,6 +1,6 @@
 import { archive, scenes, prologue, bensNote, logTip } from './archiv.js'
 import { newGame, initial, validSave, run, pending, suggestions, number, names, open,
-  complete, tasks, investigations, path, unlocked, examples, lessons, stateLabel, warn, fields, logbook, normalize } from './game.js'
+  complete, summary, tasks, investigations, path, unlocked, examples, lessons, stateLabel, warn, fields, logbook, normalize } from './game.js'
 
 const $ = id => document.getElementById(id)
 const body = document.body
@@ -258,7 +258,7 @@ function sidebar() {
   }
   if (done && (!game.extra || game.seen.includes('tilt') || id === 7)) {
     const rows = [['bericht','Für Ben schreiben'],['bilanz','Auswertung'],['export','Logbuch sichern']]
-    if (!game.extra) rows.unshift(['nachtrag','Zusatzfall öffnen'])
+    if (!game.extra) rows.unshift(['nachtrag','Drei weitere Rätsel'])
     section(game.seen.includes('tilt') ? 'Epilog gelesen' : 'Hauptfall gelöst','book',rows)
   }
   if (investigation && !solved) {
@@ -420,6 +420,7 @@ function changeMode(next) {
     else {
       system('Spielstand geladen. Mit status seht ihr alle bisherigen Spuren.')
       print(scenes[game.seen.at(-1)])
+      if (complete(game) && !game.extra) print(summary(game))
       if (!inScene() && open(game).length) system('Offen - ' + open(game).map(n=>'cd '+archive[n].folder).join('    '))
     }
   }

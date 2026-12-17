@@ -354,7 +354,8 @@ await localTest(async(browser,url)=>{
         assert.equal(await $('body.revealed').count(),1)
         if (!i) await screenshotLater('main')
         assert.equal(await $('#history .radio').count(),1)
-        assert.match(await output(),/7 von 7 Hauptspuren/)
+        assert.match(await output(),/7 von 7 Hauptspuren[\s\S]*drei weitere Rätsel.*nachtrag.*Enter/)
+        assert.match(await text('#side'),/nachtrag\s*Drei weitere Rätsel/)
         await command('bilanz')
         assert.match(await output(),/Absichten/)
         assert(!(await text('#history')).includes('M7, Band 17'))
@@ -364,6 +365,7 @@ await localTest(async(browser,url)=>{
         assert.equal(await $('#history .radio').count(),1)
         if (notes) {
           await resume('weiter')
+          assert.match(await output(),/drei weitere Rätsel.*nachtrag/)
           await command('bericht')
           assert((await text('#side')).includes(note))
           await insert(report)

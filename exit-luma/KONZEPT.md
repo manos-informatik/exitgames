@@ -512,7 +512,9 @@ Nach Bens Korrektur können die Teams mit `bericht` einen freiwilligen Beitrag f
 Nele öffnet das Fenster einen Spalt. Der Nebel hat sich vom Fluss zurückgezogen. Auf der anderen Seite der Brücke erkennt sie jetzt mit bloßem Auge die sechs hohen Fenster der Klinik. Am kleinen Fenster daneben steht jemand mit einer Tasse in der Hand.
 
 ```text
-HAUPTFALL GELÖST      bericht     nachtrag     log     export
+HAUPTFALL GELÖST    ✓ 7 von 7 Hauptspuren
+„Wer hat den Satz mit der Küche geschrieben?“, fragt Nele.
+Lust auf drei weitere Rätsel im Archiv? Tippt nachtrag und drückt Enter.
 ```
 
 Hier endet der gemeinsame Fall. Die Klasse kann mit der Radiomeldung in die Auswertung gehen. Wer noch Zeit hat, ruft mit `nachtrag` den „Nachtrag der Frühschicht“ auf.

@@ -302,7 +302,7 @@ textarea {height:clamp(4rem,11vh,10rem);resize:vertical}
 .success,.summary .tag,.saveState {color:var(--green)}
 .message.success {font-weight:550;margin:.95rem 0}
 .summary,.record {border-left:3px solid var(--green);padding:.2rem 1rem;margin:1.1rem 0}
-.summary .tag {font-size:1.05rem;letter-spacing:.07em;color:var(--green)}
+.summary .tag {display:inline-block;margin-right:1rem;font-size:1.05rem;letter-spacing:.07em;color:var(--green)}
 .record {border-color:var(--rule)}
 .map {font:1rem/1.5 var(--mono)}
 .playing #rail {--inset:clamp(16px,2vw,45px)}

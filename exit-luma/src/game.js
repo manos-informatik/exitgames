@@ -172,7 +172,7 @@ const gameCommands = {
 const finalCommands = {
   bilanz: ['bilanz', 'Auswertung erneut lesen'],
   bericht: ['bericht', 'Radiotext bearbeiten'],
-  nachtrag: ['nachtrag', 'Zusatzgeschichte öffnen']
+  nachtrag: ['nachtrag', 'Drei weitere Rätsel im Archiv starten oder fortsetzen']
 }
 const available = g => ({...shell, ...common, ...(g.dir ? gameCommands : tutorialCommands), ...(complete(g) ? finalCommands : {})})
 const info = text => ({ type:'info', text })
@@ -237,13 +237,17 @@ function fileCommand(g, cmd, args) {
   return hits.length ? [{type:'data', text:hits.join('\n')}] : [info('Keine Treffer.')]
 }
 
-function summary(g) {
+const invitation = '„Wer hat den Satz mit der Küche geschrieben?“, fragt Nele.\n' +
+  'Lust auf drei weitere Rätsel im Archiv? Tippt nachtrag und drückt Enter.'
+
+export function summary(g) {
   const end = g.seen.includes('tilt')
   return {type:'summary', label:end ? 'Nachtrag abgeschlossen' : 'Hauptfall gelöst',
     text:'✓ 7 von 7 Hauptspuren' + (end ? ' und 3 von 3 Zusatzspuren' : '') +
+      (g.extra ? '' : '\n' + invitation + '\n') +
       '\n' + g.solved.filter(id=>end || id<=7).sort((a,b)=>a-b).map(id=>lessons[id][0]).join('  /  ') +
       '\n\nWelche zwei Belege erklären den Ablauf? Was bleibt über LUMAs Absichten offen?' +
-      '\nbericht   akte   log    export' + (!g.extra ? '   nachtrag' : '')}
+      '\nbericht   akte   log    export'}
 }
 
 function dossier(g) {
@@ -266,7 +270,7 @@ function status(g) {
     info('Aktuell - ' + now.title + '\n' + (g.solved.includes(g.dir) ?
       'Gelöst. ' + nextCommands(g).join('    ') : tasks[g.dir][0] + '  -  solve ' + tasks[g.dir][1])),
     ...g.seen.map(key => scenes[key]),
-    ...(complete(g) ? [info('Hauptfall gelöst - bericht    nachtrag    log    export')] : [])
+    ...(complete(g) ? [summary(g)] : [])
   ]
 }
 

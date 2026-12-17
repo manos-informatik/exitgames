@@ -175,6 +175,9 @@ for (const [i,route] of routes.entries()) test('Spielweg '+route.join(' → '),(
       assert.deepEqual(open(g),[])
       assert.equal(g.extra,false)
       assert.equal(g.seen.at(-1),'window')
+      for (const message of [out.at(-1).text,text(g,'bilanz'),text(g,'status')]) {
+        assert.match(message,/Küche geschrieben.*\n.*drei weitere Rätsel.*nachtrag.*Enter/)
+      }
       assert(!text(g,'status').includes('Hecktür geht übrigens'))
       assert(!suggestions(g,'cd ').includes('belege'))
       assert.equal(run(g,'cd rueckkanal')[0].type,'warn')
@@ -182,6 +185,7 @@ for (const [i,route] of routes.entries()) test('Spielweg '+route.join(' → '),(
       emitted.push(...run(g,'nachtrag'))
     }
     if (g.extra) {
+      assert.doesNotMatch(text(g,'bilanz'),/drei weitere Rätsel/)
       const snap = roundTrip(g)
       emitted.push(...run(g,'nachtrag'))
       assert.deepEqual(g,snap)
