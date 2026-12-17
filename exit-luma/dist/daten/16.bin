@@ -1,9 +1,16 @@
-LEITSTELLE WEST    /    NELE VOGT    /    07    Drei Profile, zwei Uhren
+LEITSTELLE WEST    /    NELE VOGT    /    07    Alarm bei 61 Prozent
 
-Ich hab die beiden Profile vom Wagen und ein drittes aus dem Reservegerät.
-Auf unserem Empfangsbeleg fehlt ausgerechnet der Dateiname. Die Prüfsumme
-ist noch da.
+Die Werkstatt hat angerufen. Bei der Wartung hat LUMA eine
+Konfigurationsdatei (.cfg) geladen. Sie legt fest, woher LUMA die Messwerte
+bekommt.
 
-Könnt ihr nachweisen, welche Datei um 08:16:40 geladen wurde? Und rechnet
-mal nach, wann mit dieser Datei das Textfenster aufgehen müsste. Wenn die
-Zeiten auseinanderliegen, haben wir was übersehen.
+Zwei Dateien lagen auf dem Wagen, eine auf dem Reservegerät. Auf dem
+Empfangsbeleg in leitstelle.txt steht statt des Dateinamens die Prüfsumme.
+
+In allen drei Dateien steht WESTUFER. So hieß unsere Übung! Über den
+Textkanal der Übung schickten uns die Ausbilder Nachrichten. Die erschienen
+im selben Meldungsfenster wie heute „Nele, du hast die Küche mitgezählt.“
+
+Könnte der Satz von damals sein? In handbuch.txt steht der Ablauf. Welche
+Datei hat LUMA geladen? Wann müsste die Übungsnachricht laut eurer Rechnung
+erscheinen?

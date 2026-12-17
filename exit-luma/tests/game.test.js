@@ -20,11 +20,11 @@ const roundTrip = g => {
 }
 
 test('Aufträge, Hinweise, Dateiinhalt und Veröffentlichungsumfang',()=>{
-  assert.equal(archive.flatMap(a=>a.files).length,33)
+  assert.equal(archive.flatMap(a=>a.files).length,34)
   assert.equal(prologue.length,10)
   assert.match(prologue[4].text,/08:17:06/)
   assert.match(prologue[6].text,/08:17:07/)
-  assert.equal(readdirSync('dist/daten').length,33)
+  assert.equal(readdirSync('dist/daten').length,34)
   assert.deepEqual(readdirSync('dist').sort(),['app.js','archiv.js','bruecke.svg','daten','game.js','index.html','style.css'])
   for (const file of ['app.js','archiv.js','game.js','index.html','style.css']) {
     assert.doesNotMatch(readFileSync('dist/'+file,'utf8'),/\u00b7|\bprobe\b|Antwortformat|freiwillig/i)
@@ -251,4 +251,22 @@ test('Spur 06 führt zum Hexdump und lässt die Auswertung offen',()=>{
   assert.doesNotMatch(brief+manual+text(g,'hint 1'),/CyberChef|Strings|K8|RUHEMODUS/i)
   assert.match(text(g,'hint 2'),/get speicher.bin.*tools cyberchef.*Strings/)
   assert.match(text(g,'cat speicher.bin'),/get speicher.bin/)
+})
+
+test('Spur 07 verbindet den Widerspruch am Messpunkt mit Wartung und Küchenzeile',()=>{
+  const g = newGame(7)
+  const brief = text(g,'cat auftrag.txt')
+  const receipt = text(g,'cat leitstelle.txt')
+  const manual = text(g,'cat handbuch.txt')
+  assert.match(scenes.question.text,/K8[\s\S]*61 Prozent[\s\S]*95[\s\S]*Wartungswagen/)
+  assert.match(prologue[3].text,/Meldungsfenster[\s\S]*Stadt-KI[\s\S]*Übungsleitung/)
+  assert.match(brief,/Konfigurationsdatei[\s\S]*\.cfg[\s\S]*leitstelle\.txt[\s\S]*Prüfsumme/)
+  assert.match(brief,/Textkanal der Übung[\s\S]*Meldungsfenster[\s\S]*Küche[\s\S]*handbuch\.txt/)
+  assert.match(manual,/Textdatei[\s\S]*cat DATEINAME[\s\S]*TON=1[\s\S]*SHA-256[\s\S]*Fingerabdruck/)
+  assert.match(manual,/TEXTKANAL=1[\s\S]*Meldungsfenster/)
+  assert.match(receipt,/08:16:40[\s\S]*SHA-256[\s\S]*[0-9a-f]{64}/)
+  assert.match(manual,/TEST=0[\s\S]*TEST=1[\s\S]*START_NACH_SEKUNDEN[\s\S]*\+00:12 +Textkanal/)
+  assert.doesNotMatch(brief+receipt+manual+text(g,'hint 1'),/sued\.cfg|08:17:06|CyberChef/i)
+  assert.match(text(g,'hint 2'),/tools cyberchef.*SHA2.*256 Bit.*64 Zeichen/)
+  assert.match(scenes.clocks.text,/08:16:54[\s\S]*08:17:03[\s\S]*08:17:06[\s\S]*08:17:07/)
 })

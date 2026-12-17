@@ -41,7 +41,7 @@ Etwas fällt mit einem dumpfen Klack unter den Tisch.
 
 „Bist du noch dran?“, fragt Ben.
 
-Auf dem Bildschirm, auf dem sonst die Meldungen der Stadt-KI einlaufen, steht eine einzige Zeile.
+Nele schaut zum Meldungsfenster. Seit LUMA im Einsatz ist, liest sie dort jeden Morgen die Meldungen der Stadt-KI. Früher kamen über dasselbe Fenster auch Nachrichten von den Einsatzkräften und der Übungsleitung. Jetzt steht da eine einzige Zeile.
 
 ```text
 08:17:06    Nele, du hast die Küche mitgezählt.
@@ -438,17 +438,23 @@ NETZBETREIBER FALKENBRÜCK   Messstelle West / eigener Messkreis
 Grenzwert  95 %
 ```
 
-> Einundsechzig Prozent. Und im selben Augenblick meldet LUMA, dass wir an der Grenze sind. Könnt ihr noch mal ganz an den Anfang gehen? Zu der Zeile mit der Wartung?
+> Moment mal. Um 08:16:54 hat K8 die Warnung „Lastgrenze“ bekommen. Da lag die Last bei 61 Prozent. Die Grenze ist 95. Woher kam dann der Alarm?
+>
+> Wartet. Auf eurem Foto fährt doch kurz vorher der Wartungswagen vom Hof. Ich seh mal nach, was die uns da aufgespielt haben.
 
 ## Dritter Akt · Die zweite Uhr
 
-### 7 · Drei Profile, zwei Uhren · 14 min
+### 7 · Alarm bei 61 Prozent · 14 min
 
-> Ich hab die beiden Profile vom Wagen und ein drittes aus dem Reservegerät. Auf unserem Empfangsbeleg fehlt ausgerechnet der Dateiname. Die Prüfsumme ist noch da.
+> Die Werkstatt hat angerufen. Bei der Wartung hat LUMA eine Konfigurationsdatei (.cfg) geladen. Sie legt fest, woher LUMA die Messwerte bekommt.
 >
-> Könnt ihr nachweisen, welche Datei um 08:16:40 geladen wurde? Und rechnet mal nach, wann mit dieser Datei das Textfenster aufgehen müsste. Wenn die Zeiten auseinanderliegen, haben wir was übersehen.
+> Zwei Dateien lagen auf dem Wagen, eine auf dem Reservegerät. Auf dem Empfangsbeleg in leitstelle.txt steht statt des Dateinamens die Prüfsumme.
+>
+> In allen drei Dateien steht WESTUFER. So hieß unsere Übung! Über den Textkanal der Übung schickten uns die Ausbilder Nachrichten. Die erschienen im selben Meldungsfenster wie heute „Nele, du hast die Küche mitgezählt.“
+>
+> Könnte der Satz von damals sein? In handbuch.txt steht der Ablauf. Welche Datei hat LUMA geladen? Wann müsste die Übungsnachricht laut eurer Rechnung erscheinen?
 
-**Material.** Im Ordner liegen `leitstelle.txt` mit Empfangsbuch, unabhängiger Messung und Handbuch sowie drei ähnlich aufgebaute Profile. Die beiden Übungsprofile unterscheiden sich nur bei der Wartezeit. Alle drei Dateien als unveränderte Bytes herunterladen. Kopieren aus einem Textfenster kann das letzte Zeilenende verändern.
+**Material.** `leitstelle.txt` enthält den Empfangsbeleg und die Messwerte des Netzbetreibers. `handbuch.txt` erklärt Konfigurationsdateien, SHA-256 und den Textkanal der Übung WESTUFER. Die Beispielwerte gehören zu einem Bildschirm. Die beiden Übungsprofile unterscheiden sich nur bei der Wartezeit. Für den Hashvergleich die unveränderten Dateien verwenden. Beim Kopieren aus einem Textfenster kann das letzte Zeilenende verloren gehen.
 
 | Datei | TEST | Wartezeit | Bedeutung |
 |---|---|---|---|
@@ -456,8 +462,8 @@ Grenzwert  95 %
 | `sued.cfg` | 1 | 14 s | Übung beginnt um 08:16:54 |
 | `reserve.cfg` | 1 | 30 s | Übung würde erst um 08:17:10 beginnen |
 
-- **Denkanstoß** – Zwei Dateien könnten die Übung starten. Bei welcher säßen wir noch da und würden auf den ersten Alarm warten, während draußen schon das Licht ausgeht?
-- **Methodenhinweis** – Ladet die vermutete Datei direkt in CyberChef. Vergleicht das Ergebnis von „SHA2“ mit 256 Bit mit dem vollständigen Wert im Empfangsbuch. Rechnet ab der Übernahme zuerst die Wartezeit und dann die Zeit bis zur Texteinblendung dazu.
+- **Denkanstoß** – Auf dem Beleg steht die Uhrzeit der Leitstelle. Im Ablauf der Übung steht am Anfang eine Null. Was muss passieren, bevor diese zweite Uhr losläuft?
+- **Methodenhinweis** – Holt die .cfg-Dateien einzeln mit get DATEINAME. Öffnet tools cyberchef und zieht jeweils die Datei in Input. Wählt „SHA2“ mit 256 Bit und vergleicht alle 64 Zeichen mit dem Beleg. Lest im passenden Profil TEST und START_NACH_SEKUNDEN. Rechnet ab dem Empfang erst bis zum Übungsstart und dann bis zur Anzeige der Übungsnachricht.
 
 **Lösung in drei Schritten**
 
@@ -471,18 +477,21 @@ Grenzwert  95 %
 
 **Nele**
 
-> Dann lief bei uns heute Morgen die Übung vom Westufer. Mitten im echten Netz.
+> Ich hab die Prüfsumme noch mal verglichen. Es war sued.cfg. Damit hat LUMA die Lastwarnung aus der Übung bekommen. Und weil die Anlage am Stadtnetz hing, gingen draußen die echten Laternen aus.
 >
-> Ich hab eure Rechnung noch mal auf die Rückseite vom Dienstplan gekritzelt. Um 08:16:40 kommt die Datei. Dann vierzehn bis zum Alarm und zwölf bis zur Nachricht.
+> Ich hab die beiden Uhren auf der Rückseite vom Dienstplan nebeneinandergeschrieben. Um 08:16:40 kam die Datei an. Vierzehn Sekunden später fing die Übung an. Schaut mal, wie genau das passt.
 
-*Auf dem Bildschirm stehen jetzt zwei Zeilen untereinander.*
+*Auf dem Bildschirm stehen die beiden Zeitreihen nebeneinander.*
 
 ```text
-ÜBUNG      +00:12      Textkanal einblenden
-HEUTE      08:17:06    Nele, du hast die Küche mitgezählt.
+ÜBUNG      HEUTE       BEOBACHTUNG
++00:00     08:16:54    K8 meldet die Lastgrenze
++00:09     08:17:03    Die Laternen gehen aus
++00:12     08:17:06    „Nele, du hast die Küche mitgezählt.“
++00:13     08:17:07    K8 wechselt in den Ruhemodus
 ```
 
-> Auf die Sekunde. Ich würd zu gern wissen, ob die meinen ersten Dienst wirklich noch irgendwo auf Band haben.
+> Sogar der Ruhemodus stimmt auf die Sekunde. Der Satz könnte also von damals sein. Aber wer hat ihn geschrieben? Ich würd zu gern wissen, ob die meinen ersten Dienst noch irgendwo auf Band haben.
 >
 > Ben ist dran. Er hat mich gerade gefragt, ob er wieder „nach Angaben einer Mitarbeiterin“ sagen soll. Ich hab ihm erst mal die Uhrzeiten durchgegeben. Wenn ihr mögt, könnt ihr ihm für die nächste Sendung noch ein paar Zeilen schreiben.
 
@@ -496,7 +505,7 @@ Nach Bens Korrektur können die Teams mit `bericht` einen freiwilligen Beitrag f
 
 **Zurück in der Leitstelle**
 
-> **Ben, auf Sendung** — „Und noch eine Korrektur in eigener Sache. Wir haben vorhin berichtet, LUMA habe sich vor dem Ausfall an eine Mitarbeiterin gewandt. Die Nachricht erschien drei Sekunden danach. Wer den Satz geschrieben hat, wissen wir bisher nicht.“
+> **Ben, auf Sendung** — „Und noch eine Korrektur in eigener Sache. Wir haben vorhin berichtet, LUMA habe sich vor dem Ausfall an eine Mitarbeiterin gewandt. Die Nachricht erschien drei Sekunden danach. Eine Übung im laufenden Stadtnetz hatte den Alarm ausgelöst. Wer den Satz geschrieben hat, wissen wir bisher nicht.“
 >
 > **Nele** — „Da hört ihr's. Drei Sekunden. Und wisst ihr, was Ben noch gehört hat? Diesen dumpfen Schlag, kurz bevor ich was gesagt hab. Ich hab eben unter den Tisch geschaut. Da liegt meine Maus.“
 
@@ -651,7 +660,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 
 ### Befundkarte
 
-**Nur für die gemeinsame Auflösung.** Ab Minute 75 bei Bedarf die bis dahin bekannten Spuren im Plenum zusammentragen. Fehlende Informationen anhand der Karte ergänzen. Die Lehrkraft kann die Messkurve und den Handbuchauszug aus `fall/07_empfang/leitstelle.txt` zeigen und die Lösung von Spur 7 mit der Klasse besprechen. Der Nachtrag bleibt eine freiwillige Vertiefung. Die Karte ist keine Spielfunktion.
+**Nur für die gemeinsame Auflösung.** Ab Minute 75 bei Bedarf die bis dahin bekannten Spuren im Plenum zusammentragen. Fehlende Informationen anhand der Karte ergänzen. Die Lehrkraft kann die Messkurve aus `fall/07_empfang/leitstelle.txt` und den Ablauf aus `fall/07_empfang/handbuch.txt` zeigen und die Lösung von Spur 7 mit der Klasse besprechen. Der Nachtrag bleibt eine freiwillige Vertiefung. Die Karte ist keine Spielfunktion.
 
 > **Schichtübergabe West**  
 > 08:16:40 · Wartung beendet. Auf dem Foto von WEST-04 ist der Wagen an der Schranke zu sehen.  
@@ -665,7 +674,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 
 **Auslieferung.** Eine statische Anwendung mit HTML, CSS und JavaScript. Der veröffentlichbare Ordner `dist/` enthält `index.html`, die benötigten lokalen Ressourcen und die vorgesehenen Downloads. Alle Ressourcen relativ zum Anwendungsordner adressieren, damit auch ein Link wie `https://schule.example/informatik/luma/` funktioniert. Die Schule benötigt weder Serverlogik noch eine installierte Laufzeit auf den Schülerrechnern. Referenz sind aktuelle Desktopbrowser unter Windows. Keine Accounts, zentrale Abgabe, Telemetrie oder externe Schrift- und Skriptdienste. Analysewerkzeuge sind die einzige vorgesehene Nutzung externer Angebote.
 
-**Inhalte und Dateien.** Auftrag, Dateiliste, zwei Hinweise, Lösung, Einzelantwort und Übergänge je Spur getrennt von der Darstellung pflegen. Die 32 Dateien der zehn Spuren sowie `fall/probe.txt` bytegetreu bereitstellen. Auf dem Webserver bei Bedarf eine neutrale Endung für den Transport verwenden und beim Download den ursprünglichen Namen setzen. Die Dateinamen im Terminal bleiben unverändert. Weder `KONZEPT.md`, `lehrkraft/`, die Gesamt-ZIP noch das alle Spuren verratende `Hilfen.html` ausliefern. `fall/Logbuch.txt` ist nur die Papieralternative. Das Spiel erzeugt seinen Export selbst. Die Oberfläche steuert die Freigaben. Wer gezielt die statischen Dateien oder den Quelltext untersucht, kann spätere Inhalte finden. Das Spiel ist für eine unbenotete Ermittlung gedacht.
+**Inhalte und Dateien.** Auftrag, Dateiliste, zwei Hinweise, Lösung, Einzelantwort und Übergänge je Spur getrennt von der Darstellung pflegen. Die 33 Dateien der zehn Spuren sowie `fall/probe.txt` bytegetreu bereitstellen. Auf dem Webserver bei Bedarf eine neutrale Endung für den Transport verwenden und beim Download den ursprünglichen Namen setzen. Die Dateinamen im Terminal bleiben unverändert. Weder `KONZEPT.md`, `lehrkraft/`, die Gesamt-ZIP noch das alle Spuren verratende `Hilfen.html` ausliefern. `fall/Logbuch.txt` ist nur die Papieralternative. Das Spiel erzeugt seinen Export selbst. Die Oberfläche steuert die Freigaben. Wer gezielt die statischen Dateien oder den Quelltext untersucht, kann spätere Inhalte finden. Das Spiel ist für eine unbenotete Ermittlung gedacht.
 
 **Sitzung.** Je Browserprofil und Anwendungspfad einen versionierten lokalen Spielstand führen. Nach jeder Änderung gelöste Spuren, aktuellen Ordner, Nachtragsstatus, Leseposition, bisherige Nachrichten, Entwürfe und Einstellungen speichern. Nach Neuladen zunächst `weiter` und `reset` anbieten, ohne private Notizen anzuzeigen. Bei blockiertem Speicher im Arbeitsspeicher weiterspielen und auf den Verlust beim Neuladen sowie `export` hinweisen. Bei unbekanntem Speicherformat verständlich auf das Problem hinweisen und vor dem Zurücksetzen bestätigen lassen. Beim Zurücksetzen nur den eigenen Spielstand löschen, den angezeigten Verlauf und die Eingabehistorie leeren und zum Startbildschirm zurückkehren. Freitext, Dateiinhalte und Befehle immer als Text darstellen.
 
@@ -678,7 +687,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 - [ ] Alle acht Kombinationen der drei Reihenfolgeentscheidungen prüfen. Kein verfrühter Zugriff über `ls`, `cd`, Tab, `status`, `cat`, `get` oder `hint`. Bereits gelöste Spuren und Wiederholungen dürfen keinen Übergang verdoppeln.
 - [ ] Zwei komplette Durchläufe testen. Einer kommt ohne Logbuch, Bericht und Kürzel bis zum Abspann. Der andere enthält Umlaute und mehrzeilige Notizen. In beiden erscheint Bens Korrektur genau einmal. Der Nachtrag beginnt nur auf Eingabe.
 - [ ] Nach einer einzelnen gelösten Parallelspur, mitten in einer Szene, beim Bearbeiten eines Berichts und nach dem Hauptfall neu laden. Fortschritt und Texte prüfen. Fehlenden Browserspeicher, Abbruch von `reset` und bestätigtes Zurücksetzen testen.
-- [ ] `python3 lehrkraft/pruefen.py` überprüft das vorhandene Unterrichtsmaterial. Zusätzlich alle 33 über die Webanwendung heruntergeladenen Dateien mit ihren jeweiligen Originalen in `fall/` byteweise vergleichen. Die Materialprüfung allein bestätigt noch keine Browserfunktion.
+- [ ] `python3 lehrkraft/pruefen.py` überprüft das vorhandene Unterrichtsmaterial. Zusätzlich alle 34 über die Webanwendung heruntergeladenen Dateien mit ihren jeweiligen Originalen in `fall/` byteweise vergleichen. Die Materialprüfung allein bestätigt noch keine Browserfunktion.
 
 ### Beim Probelauf auf die Geschichte achten
 

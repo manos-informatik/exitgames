@@ -9,11 +9,22 @@ export const tasks = [
   ['Welches Wort wurde gefunkt?', 'KLARTEXT', /^\S+$/, /^notstrom$/],
   ['Welches Gebäude hat Vorrang und wie viele große Fenster sind oben hell?', 'GEBÄUDE ANZAHL', /^\S+ \S+$/, /^(klinik|krankenhaus) (6|sechs)$/],
   ['Welche ID gehört zu euren beiden Funden? Welcher Status galt zuletzt?', 'ID STATUS', /^\S+ \S+$/, /^k8 ruhemodus$/],
-  ['Welche Datei wurde geladen und wann müsste das Textfenster aufgehen?', 'DATEINAME HH:MM:SS', /^\S+\.\S+ \d{1,2}:\d\d:\d\d$/, /^s(ue|ü)d\.cfg 0?8:17:06$/],
+  ['Welche Konfigurationsdatei hat LUMA geladen und wann müsste die Übungsnachricht erscheinen?', 'DATEINAME HH:MM:SS', /^\S+\.\S+ \d{1,2}:\d\d:\d\d$/, /^s(ue|ü)d\.cfg 0?8:17:06$/],
   ['Wie lautet die Funkkennung?', 'FUNKKENNUNG', /^[a-z]\d$/, /^m7$/],
   ['Welcher Fehler und welche Bandnummer stehen auf dem passenden Beleg?', 'FEHLER BANDNUMMER', /^\S+ \S+ (band )?\d+$/, /^profil verwechselt (band )?17$/],
   ['Welches Kürzel gehört zu unserer Aufnahme?', 'KÜRZEL', /^[a-z]{2}$/, /^rh$/]
 ]
+
+export const investigations = {
+  6: {
+    questions: ['Was lässt sich im Hexdump lesen?', 'Welcher Vorgang passt zu beiden Funden?', 'Was war sein letzter Status?'],
+    findings: [['Spur 04','NOTSTROM'],['Spur 05','KLINIK']]
+  },
+  7: {
+    questions: ['Welche .cfg-Datei hat LUMA geladen?', 'Warum gab es bei 61 % Last Alarm?', 'Wann müsste die Übungsnachricht erscheinen?'],
+    findings: [['08:16:54','Alarm bei 61 % Last'],['08:17:07','K8 im Ruhemodus']]
+  }
+}
 
 // Beispiele enthalten keine Falldaten. Erkenntnisse erscheinen erst nach der Lösung.
 export const examples = ['bereit', '12:34:56', 'NORD-01 12:34:56', 'JPG MOND', 'MORGEN',
@@ -23,7 +34,7 @@ const formats = [
   'Gebt zuerst die Kamerakennung und dann die Uhrzeit mit Sekunden ein.',
   'Gebt zuerst den Dateityp und dann das Wort ein.', 'Gesucht ist ein einziges Wort.',
   'Gebt das Gebäude und danach die Anzahl ein.', 'Gebt die ID und danach den Status ein.',
-  'Gebt den Dateinamen mit Endung und die Uhrzeit mit Sekunden ein.',
+  'Gebt den Dateinamen mit .cfg und die berechnete Uhrzeit der Übungsnachricht ein.',
   'Die Kennung besteht aus einem Buchstaben und einer Ziffer.',
   'Gebt zwei Wörter für den Fehler und danach die Bandnummer ein.', 'Gesucht sind zwei Buchstaben.'
 ]
@@ -34,7 +45,7 @@ export const lessons = [null,
   ['Codierung und Verschlüsselung', 'Base64 codiert Daten. Bei der Caesar-Verschlüsselung bestimmt ein Schlüssel die Verschiebung.'],
   ['Tonwerte', 'Eine Tonwertkorrektur kann geringe Helligkeitsunterschiede sichtbar machen.'],
   ['Hexdump', 'Zwischen den Bytes lassen sich lesbare Zeichenfolgen finden. Die ID verbindet die Meldungen eines Vorgangs, die Uhrzeiten zeigen ihre Reihenfolge.'],
-  ['Prüfsummen', 'Mit einer SHA-256-Prüfsumme lässt sich eine Dateikopie mit einem bekannten Stand vergleichen.'],
+  ['Prüfsummen', 'Der SHA-256-Vergleich identifiziert das Profil. Die Zeitrechnung prüft, ob der Ablauf zu den Beobachtungen passt.'],
   ['Spektrogramme', 'Ein Spektrogramm zeigt, zu welchen Zeiten bestimmte Frequenzen im Signal vorkommen.'],
   ['Dateiaufbau', 'Hinter den Bilddaten können weitere Daten liegen, die ein Bildbetrachter nicht zeigt.'],
   ['Steganografie', 'Einzelne Bits von Farbwerten lassen sich zu Zeichen zusammensetzen.']

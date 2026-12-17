@@ -167,8 +167,8 @@ export const archive = [
       {
         "name": "leitstelle.txt",
         "url": "daten/17.bin",
-        "bytes": 869,
-        "text": "STADTWERKE FALKENBRÜCK  •  Empfangsbuch (getrennt geführt)\n12.11.2026 / 08:16:40   Profil übernommen / Stadtnetz aktiv\nDateiname  —\nSHA-256    9ac3852fce9309d87023031a5f705a6e4bd6e91eb5fcd5ae1d36575df05104a9\n\nNETZBETREIBER    Messstelle West / eigener Messkreis\n08:16:53   61 %\n08:16:54   61 %\n08:16:55   60 %\nGrenzwert  95 %\n\nHANDBUCH  /  Abschnitt 4\nTEST=0   Nur Messwerte aus dem Stadtnetz übernehmen.\n         Die übrigen Übungseinstellungen werden ignoriert.\nTEST=1   Nach der in START_NACH_SEKUNDEN angegebenen Wartezeit\n         die gespeicherte Übung abspielen. Die Übung liefert\n         Messwerte, Funk und Textmeldungen.\n\nWESTUFER    Verstrichene Zeit ab Übungsstart (Minuten:Sekunden)\n+00:00      Lastgrenze erreicht\n+00:09      Straßenlicht aus / Klinik versorgen\n+00:12      Textkanal einblenden\n+00:13      Steuerung in Ruhemodus versetzen\n"
+        "bytes": 418,
+        "text": "STADTWERKE FALKENBRÜCK  /  LEITSTELLE WEST  /  12.11.2026\n\nEMPFANGSBELEG   Wartung abgeschlossen\n08:16:40        Profil empfangen und aktiviert\nAnlage          Mit dem Stadtnetz verbunden\nSHA-256 der empfangenen Datei\n9ac3852fce9309d87023031a5f705a6e4bd6e91eb5fcd5ae1d36575df05104a9\n\nNETZBETREIBER   Unabhängige Messung am Westufer\n08:16:53        61 %\n08:16:54        61 %\n08:16:55        60 %\nLastgrenze      95 %\n"
       },
       {
         "name": "nord.cfg",
@@ -189,17 +189,23 @@ export const archive = [
         "text": "[STADTWERKE]\nSTATION=WEST\nVERSION=4.2\nKANAL=B\n[BETRIEB]\nTEST=1\nUEBUNG=WESTUFER\nSTART_NACH_SEKUNDEN=14\nTEXTKANAL=1\nPROTOKOLL=1\n"
       },
       {
+        "name": "handbuch.txt",
+        "url": "daten/34.bin",
+        "bytes": 1652,
+        "text": "STADTWERKE FALKENBRÜCK  /  TECHNIK  /  Betriebsprofile\n\nKONFIGURATIONSDATEIEN (.cfg)\n„cfg“ steht für „configuration“. Ein Profil ist hier eine Textdatei\nmit Einstellungen. Beim Laden übernimmt das Programm die Werte.\nIm Terminal könnt ihr die Datei mit cat DATEINAME lesen.\n\nBeispiel für einen Bildschirm\nTON=1                   Ton eingeschaltet\nHELLIGKEIT=80           Helligkeit bei 80 Prozent\nSTART_NACH_SEKUNDEN=5   Start nach fünf Sekunden\n\nLinks vom Gleichheitszeichen steht die Einstellung, rechts ihr Wert.\nBei Schaltern bedeutet 1 „ein“ und 0 „aus“.\n\nPRÜFSUMME\nSHA-256 berechnet aus dem Dateiinhalt einen digitalen Fingerabdruck.\nSchon ein zusätzlicher Zeilenumbruch verändert diese Prüfsumme.\nUmbenennen ändert sie nicht. Vergleicht die Prüfsumme der unveränderten\nDatei mit allen 64 Zeichen auf dem Empfangsbeleg.\n\nMESSWERTE\nTEST=0   LUMA liest die aktuellen Messwerte des Netzbetreibers.\n         Die Einstellungen für Übungen bleiben ohne Wirkung.\nTEST=1   LUMA spielt eine Aufzeichnung mit Messwerten, Funk und Text ab.\n         START_NACH_SEKUNDEN ist die Wartezeit ab Empfang.\n\nÜbungen nur am getrennten Schulungsplatz starten. Die Steuerung\nreagiert auf aufgezeichnete Messwerte wie auf echte.\n\nTEXTKANAL DER ÜBUNG\nÜber diesen Kanal schickt die Übungsleitung kurze Nachrichten.\nBei TEXTKANAL=1 zeigt das Meldungsfenster beim Abspielen der\nAufzeichnung die gespeicherte Nachricht zur vorgesehenen Zeit an.\n\nWESTUFER   Zeit seit Beginn der Aufzeichnung (Minuten:Sekunden)\n+00:00     Lastgrenze erreicht\n+00:09     Straßenlicht aus / Klinik versorgen\n+00:12     Textkanal öffnen\n+00:13     Ruhemodus\n"
+      },
+      {
         "name": "auftrag.txt",
         "url": "daten/16.bin",
-        "bytes": 441,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    07    Drei Profile, zwei Uhren\n\nIch hab die beiden Profile vom Wagen und ein drittes aus dem Reservegerät.\nAuf unserem Empfangsbeleg fehlt ausgerechnet der Dateiname. Die Prüfsumme\nist noch da.\n\nKönnt ihr nachweisen, welche Datei um 08:16:40 geladen wurde? Und rechnet\nmal nach, wann mit dieser Datei das Textfenster aufgehen müsste. Wenn die\nZeiten auseinanderliegen, haben wir was übersehen.\n"
+        "bytes": 757,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    07    Alarm bei 61 Prozent\n\nDie Werkstatt hat angerufen. Bei der Wartung hat LUMA eine\nKonfigurationsdatei (.cfg) geladen. Sie legt fest, woher LUMA die Messwerte\nbekommt.\n\nZwei Dateien lagen auf dem Wagen, eine auf dem Reservegerät. Auf dem\nEmpfangsbeleg in leitstelle.txt steht statt des Dateinamens die Prüfsumme.\n\nIn allen drei Dateien steht WESTUFER. So hieß unsere Übung! Über den\nTextkanal der Übung schickten uns die Ausbilder Nachrichten. Die erschienen\nim selben Meldungsfenster wie heute „Nele, du hast die Küche mitgezählt.“\n\nKönnte der Satz von damals sein? In handbuch.txt steht der Ablauf. Welche\nDatei hat LUMA geladen? Wann müsste die Übungsnachricht laut eurer Rechnung\nerscheinen?\n"
       }
     ],
     "hints": [
-      "Zwei Dateien könnten die Übung starten. Bei welcher säßen wir noch da und würden auf den ersten Alarm warten, während draußen schon das Licht ausgeht?",
-      "Ladet die vermutete Datei direkt in CyberChef. Vergleicht das Ergebnis von „SHA2“ mit 256 Bit mit dem vollständigen Wert im Empfangsbuch. Rechnet ab der Übernahme zuerst die Wartezeit und dann die Zeit bis zur Texteinblendung dazu."
+      "Auf dem Beleg steht die Uhrzeit der Leitstelle. Im Ablauf der Übung steht am Anfang eine Null. Was muss passieren, bevor diese zweite Uhr losläuft?",
+      "Holt die .cfg-Dateien einzeln mit get DATEINAME. Öffnet tools cyberchef und zieht jeweils die Datei in Input. Wählt „SHA2“ mit 256 Bit und vergleicht alle 64 Zeichen mit dem Beleg. Lest im passenden Profil TEST und START_NACH_SEKUNDEN. Rechnet ab dem Empfang erst bis zum Übungsstart und dann bis zur Anzeige der Übungsnachricht."
     ],
-    "title": "Drei Profile, zwei Uhren"
+    "title": "Alarm bei 61 Prozent"
   },
   {
     "folder": "rueckkanal",
@@ -334,7 +340,7 @@ export const scenes = {
   },
   "reply7": {
     "type": "nele",
-    "text": "Dann lief bei uns heute Morgen die Übung vom Westufer. Mitten im echten Netz.\n\nIch hab eure Rechnung noch mal auf die Rückseite vom Dienstplan gekritzelt. Um 08:16:40 kommt die Datei. Dann vierzehn bis zum Alarm und zwölf bis zur Nachricht.",
+    "text": "Ich hab die Prüfsumme noch mal verglichen. Es war sued.cfg. Damit hat LUMA die Lastwarnung aus der Übung bekommen. Und weil die Anlage am Stadtnetz hing, gingen draußen die echten Laternen aus.\n\nIch hab die beiden Uhren auf der Rückseite vom Dienstplan nebeneinandergeschrieben. Um 08:16:40 kam die Datei an. Vierzehn Sekunden später fing die Übung an. Schaut mal, wie genau das passt.",
     "label": ""
   },
   "reply8": {
@@ -374,22 +380,22 @@ export const scenes = {
   },
   "question": {
     "type": "nele",
-    "text": "Einundsechzig Prozent. Und im selben Augenblick meldet LUMA, dass wir an der Grenze sind. Könnt ihr noch mal ganz an den Anfang gehen? Zu der Zeile mit der Wartung?",
+    "text": "Moment mal. Um 08:16:54 hat K8 die Warnung „Lastgrenze“ bekommen. Da lag die Last bei 61 Prozent. Die Grenze ist 95. Woher kam dann der Alarm?\n\nWartet. Auf eurem Foto fährt doch kurz vorher der Wartungswagen vom Hof. Ich seh mal nach, was die uns da aufgespielt haben.",
     "label": ""
   },
   "clocks": {
     "type": "data",
-    "text": "ÜBUNG      +00:12      Textkanal einblenden\nHEUTE      08:17:06    Nele, du hast die Küche mitgezählt.",
+    "text": "ÜBUNG      HEUTE       BEOBACHTUNG\n+00:00     08:16:54    K8 meldet die Lastgrenze\n+00:09     08:17:03    Die Laternen gehen aus\n+00:12     08:17:06    „Nele, du hast die Küche mitgezählt.“\n+00:13     08:17:07    K8 wechselt in den Ruhemodus",
     "label": ""
   },
   "call": {
     "type": "nele",
-    "text": "Auf die Sekunde. Ich würd zu gern wissen, ob die meinen ersten Dienst wirklich noch irgendwo auf Band haben.\n\nBen ist dran. Er hat mich gerade gefragt, ob er wieder „nach Angaben einer Mitarbeiterin“ sagen soll. Ich hab ihm erst mal die Uhrzeiten durchgegeben. Wenn ihr mögt, könnt ihr ihm für die nächste Sendung noch ein paar Zeilen schreiben.",
+    "text": "Sogar der Ruhemodus stimmt auf die Sekunde. Der Satz könnte also von damals sein. Aber wer hat ihn geschrieben? Ich würd zu gern wissen, ob die meinen ersten Dienst noch irgendwo auf Band haben.\n\nBen ist dran. Er hat mich gerade gefragt, ob er wieder „nach Angaben einer Mitarbeiterin“ sagen soll. Ich hab ihm erst mal die Uhrzeiten durchgegeben. Wenn ihr mögt, könnt ihr ihm für die nächste Sendung noch ein paar Zeilen schreiben.",
     "label": ""
   },
   "ben": {
     "type": "radio",
-    "text": "„Und noch eine Korrektur in eigener Sache. Wir haben vorhin berichtet, LUMA habe sich vor dem Ausfall an eine Mitarbeiterin gewandt. Die Nachricht erschien drei Sekunden danach. Wer den Satz geschrieben hat, wissen wir bisher nicht.“",
+    "text": "„Und noch eine Korrektur in eigener Sache. Wir haben vorhin berichtet, LUMA habe sich vor dem Ausfall an eine Mitarbeiterin gewandt. Die Nachricht erschien drei Sekunden danach. Eine Übung im laufenden Stadtnetz hatte den Alarm ausgelöst. Wer den Satz geschrieben hat, wissen wir bisher nicht.“",
     "label": "Ben - Radio Falkenbrück"
   },
   "mouse": {
@@ -451,7 +457,7 @@ export const prologue = [
     "blackout": true
   },
   {
-    "text": "Dann spiegelt sich im Fenster nur noch der helle Schriftzug über ihrem eigenen Kopf.\n\nLUMA - STADTWERKE FALKENBRÜCK\n\nEtwas fällt mit einem dumpfen Klack unter den Tisch.\n\n„Bist du noch dran?“, fragt Ben.\n\nAuf dem Bildschirm, auf dem sonst die Meldungen der Stadt-KI einlaufen, steht eine einzige Zeile."
+    "text": "Dann spiegelt sich im Fenster nur noch der helle Schriftzug über ihrem eigenen Kopf.\n\nLUMA - STADTWERKE FALKENBRÜCK\n\nEtwas fällt mit einem dumpfen Klack unter den Tisch.\n\n„Bist du noch dran?“, fragt Ben.\n\nNele schaut zum Meldungsfenster. Seit LUMA im Einsatz ist, liest sie dort jeden Morgen die Meldungen der Stadt-KI. Früher kamen über dasselbe Fenster auch Nachrichten von den Einsatzkräften und der Übungsleitung. Jetzt steht da eine einzige Zeile."
   },
   {
     "text": "08:17:06    Nele, du hast die Küche mitgezählt.",

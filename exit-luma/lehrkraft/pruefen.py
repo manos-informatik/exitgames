@@ -14,7 +14,7 @@ with zipfile.ZipFile(root/'LUMA-Fallakte.zip') as archive:
     data={name:archive.read(name) for name in archive.namelist()}
     for name,value in data.items():
         assert value==(root/'fall'/name).read_bytes(),name
-assert len(data)==35 and data['Hilfen.html'].count(b'<details>')==30
+assert len(data)==36 and data['Hilfen.html'].count(b'<details>')==30
 def get(n,file):
     value,=[v for k,v in data.items() if k.startswith(f'{n:02}_') and k.endswith('/'+file)]
     return value
@@ -62,15 +62,26 @@ key=plan.split(' | ')[1]
 last=max(s for s in records if key in s and 'STATUS:' in s)
 assert last=='08:17:07 | ID: K8 | STATUS: RUHEMODUS'
 ref=get(7,'leitstelle.txt').decode()
+manual=get(7,'handbuch.txt').decode()
+received=time(re.search(r'(\d\d:\d\d:\d\d) +Profil empfangen',ref)[1])
+assert received==time(original[-8:])
+assert re.search(warnings[0]+r' +61 %',ref) and '95 %' in ref
 digest=re.search('[0-9a-f]{64}',ref)[0]
 assert digest in doc
-match,=[name for name in ['nord.cfg','sued.cfg','reserve.cfg'] if hashlib.sha256(get(7,name)).hexdigest()==digest]
-assert match=='sued.cfg'
+profiles={name:get(7,name) for name in ['nord.cfg','sued.cfg','reserve.cfg']}
+match,=[name for name,raw in profiles.items() if hashlib.sha256(raw).hexdigest()==digest]
+assert match=='sued.cfg' and b'TEST=0' in profiles['nord.cfg']
+events=re.findall(r'^\+(\d\d):(\d\d) +(.+)$',manual,re.M)
+offsets={label:timedelta(minutes=int(m),seconds=int(s)) for m,s,label in events}
 for name,expected in [(match,'08:17:06'),('reserve.cfg','08:17:22')]:
-    conf=get(7,name).decode()
-    delay=int(re.search('START_NACH_SEKUNDEN=(\\d+)',conf)[1])
-    offset=int(re.search(r'\+00:(\d+) +Textkanal',ref)[1])
-    assert 'TEST=1' in conf and time(original[-8:])+timedelta(seconds=delay+offset)==time(expected)
+    conf=profiles[name].decode()
+    delay=int(re.search(r'START_NACH_SEKUNDEN=(\d+)',conf)[1])
+    start=received+timedelta(seconds=delay)
+    assert 'TEST=1' in conf and start+offsets['Textkanal öffnen']==time(expected)
+    if name==match:
+        for label,stamp in [('Lastgrenze erreicht',warnings[0]),('Straßenlicht aus / Klinik versorgen',off),
+                            ('Textkanal öffnen',expected),('Ruhemodus',last[:8])]:
+            assert start+offsets[label]==time(stamp)
 assert '08:17:06 INFO TEXTFENSTER AKTIV' in lines
 with wave.open(io.BytesIO(get(8,'rueckkanal.wav'))) as f:
     assert (f.getnchannels(),f.getsampwidth(),f.getframerate())==(1,2,44100)

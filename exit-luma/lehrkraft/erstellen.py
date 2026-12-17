@@ -207,29 +207,61 @@ PROTOKOLL=1
 """)
 digest=hashlib.sha256((d/'sued.cfg').read_bytes()).hexdigest()
 write(d/'leitstelle.txt',f"""
-STADTWERKE FALKENBRÜCK  •  Empfangsbuch (getrennt geführt)
-12.11.2026 / 08:16:40   Profil übernommen / Stadtnetz aktiv
-Dateiname  —
-SHA-256    {digest}
+STADTWERKE FALKENBRÜCK  /  LEITSTELLE WEST  /  12.11.2026
 
-NETZBETREIBER    Messstelle West / eigener Messkreis
-08:16:53   61 %
-08:16:54   61 %
-08:16:55   60 %
-Grenzwert  95 %
+EMPFANGSBELEG   Wartung abgeschlossen
+08:16:40        Profil empfangen und aktiviert
+Anlage          Mit dem Stadtnetz verbunden
+SHA-256 der empfangenen Datei
+{digest}
 
-HANDBUCH  /  Abschnitt 4
-TEST=0   Nur Messwerte aus dem Stadtnetz übernehmen.
-         Die übrigen Übungseinstellungen werden ignoriert.
-TEST=1   Nach der in START_NACH_SEKUNDEN angegebenen Wartezeit
-         die gespeicherte Übung abspielen. Die Übung liefert
-         Messwerte, Funk und Textmeldungen.
+NETZBETREIBER   Unabhängige Messung am Westufer
+08:16:53        61 %
+08:16:54        61 %
+08:16:55        60 %
+Lastgrenze      95 %
+""")
+write(d/'handbuch.txt',"""
+STADTWERKE FALKENBRÜCK  /  TECHNIK  /  Betriebsprofile
 
-WESTUFER    Verstrichene Zeit ab Übungsstart (Minuten:Sekunden)
-+00:00      Lastgrenze erreicht
-+00:09      Straßenlicht aus / Klinik versorgen
-+00:12      Textkanal einblenden
-+00:13      Steuerung in Ruhemodus versetzen
+KONFIGURATIONSDATEIEN (.cfg)
+„cfg“ steht für „configuration“. Ein Profil ist hier eine Textdatei
+mit Einstellungen. Beim Laden übernimmt das Programm die Werte.
+Im Terminal könnt ihr die Datei mit cat DATEINAME lesen.
+
+Beispiel für einen Bildschirm
+TON=1                   Ton eingeschaltet
+HELLIGKEIT=80           Helligkeit bei 80 Prozent
+START_NACH_SEKUNDEN=5   Start nach fünf Sekunden
+
+Links vom Gleichheitszeichen steht die Einstellung, rechts ihr Wert.
+Bei Schaltern bedeutet 1 „ein“ und 0 „aus“.
+
+PRÜFSUMME
+SHA-256 berechnet aus dem Dateiinhalt einen digitalen Fingerabdruck.
+Schon ein zusätzlicher Zeilenumbruch verändert diese Prüfsumme.
+Umbenennen ändert sie nicht. Vergleicht die Prüfsumme der unveränderten
+Datei mit allen 64 Zeichen auf dem Empfangsbeleg.
+
+MESSWERTE
+TEST=0   LUMA liest die aktuellen Messwerte des Netzbetreibers.
+         Die Einstellungen für Übungen bleiben ohne Wirkung.
+TEST=1   LUMA spielt eine Aufzeichnung mit Messwerten, Funk und Text ab.
+         START_NACH_SEKUNDEN ist die Wartezeit ab Empfang.
+
+Übungen nur am getrennten Schulungsplatz starten. Die Steuerung
+reagiert auf aufgezeichnete Messwerte wie auf echte.
+
+TEXTKANAL DER ÜBUNG
+Über diesen Kanal schickt die Übungsleitung kurze Nachrichten.
+Bei TEXTKANAL=1 zeigt das Meldungsfenster beim Abspielen der
+Aufzeichnung die gespeicherte Nachricht zur vorgesehenen Zeit an.
+
+WESTUFER   Zeit seit Beginn der Aufzeichnung (Minuten:Sekunden)
++00:00     Lastgrenze erreicht
++00:09     Straßenlicht aus / Klinik versorgen
++00:12     Textkanal öffnen
++00:13     Ruhemodus
 """)
 d=folder('08_rueckkanal')
 ticket='FB-1211-0640'
@@ -357,7 +389,7 @@ write(DATA/'Logbuch.txt','Freiwilliges Logbuch   /   Teamkürzel _______________
 write(DATA/'probe.txt','Verbindung steht')
 # Nur freigegebene Materialien verpacken, keine zusätzlichen lokalen Dateien.
 names=['einsatz.log','zufahrt.jpg','funk.wav formate.txt','telegramm.txt funkkarte.txt','monitor.png',
-    'speicher.bin handbuch.txt','leitstelle.txt nord.cfg sued.cfg reserve.cfg','vorgang.txt rueckkanal.wav',
+    'speicher.bin handbuch.txt','leitstelle.txt handbuch.txt nord.cfg sued.cfg reserve.cfg','vorgang.txt rueckkanal.wav',
     'vorgang.txt formate.txt beleg.png','huelle.png register.txt ascii.txt pixel.csv']
 for d,n in zip(dirs,names):
     for file in ['auftrag.txt',*n.split()]:

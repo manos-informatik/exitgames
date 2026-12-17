@@ -295,6 +295,18 @@ await localTest(async(browser,url)=>{
         assert.match(await text('#side'),/Hexdump[\s\S]*NOTSTROM[\s\S]*KLINIK/)
         assert.doesNotMatch(await text('#side'),/K8|RUHEMODUS|Strings|CyberChef/)
         if (!i) await shot('hexdump')
+      } else if (id === 7) {
+        assert.equal(await $('#side .investigation li').count(),3)
+        assert.match(await text('#side'),/\.cfg-Datei[\s\S]*61 % Last Alarm[\s\S]*Übungsnachricht[\s\S]*K8/)
+        assert.doesNotMatch(await text('#side'),/sued\.cfg|08:17:06|CyberChef/)
+        if (!i) {
+          await screenshotLater('alarm')
+          await command('cat leitstelle.txt')
+          assert.match(await output(),/SHA-256/)
+          await command('cat handbuch.txt')
+          assert.match(await output(),/START_NACH_SEKUNDEN/)
+          await screenshotLater('handbuch')
+        }
       } else assert.equal(await $('.investigation').count(),0)
       if (!i) await getAll(id)
       if (notes && id===1) {
@@ -331,6 +343,7 @@ await localTest(async(browser,url)=>{
       while (await $('#readMore').isVisible()) {
         if (notes && step===6 && pages===1) await resume('start')
         if (id===7) assert.equal(await $('body.revealed').count(),0)
+        if (!i && id===7 && pages===1) await screenshotLater('uhren')
         if (!i && id===10 && pages===1) await screenshotLater('tape')
         await press('Enter')
         assert(++pages<9)
@@ -392,8 +405,8 @@ await localTest(async(browser,url)=>{
     }
     console.log('Abspann',route.join(' → '),notes ? 'mit Notizen und Bericht' : 'ohne Notizen')
   }
-  assert.equal(downloads.size,33)
-  console.log(downloads.size,'Downloads geprüft - 23 unveränderte Inhalte und 10 gekürzte Aufträge')
+  assert.equal(downloads.size,34)
+  console.log(downloads.size,'Downloads geprüft - 24 unveränderte Inhalte und 10 gekürzte Aufträge')
 
   const full = await stored()
   await page.reload()

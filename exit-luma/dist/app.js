@@ -1,6 +1,6 @@
 import { archive, scenes, prologue, bensNote, logTip } from './archiv.js'
 import { newGame, initial, validSave, run, pending, suggestions, number, names, open,
-  complete, tasks, path, unlocked, examples, lessons, stateLabel, warn, fields, logbook, normalize } from './game.js'
+  complete, tasks, investigations, path, unlocked, examples, lessons, stateLabel, warn, fields, logbook, normalize } from './game.js'
 
 const $ = id => document.getElementById(id)
 const body = document.body
@@ -207,6 +207,7 @@ function sidebar() {
   const id = game.noteId ?? game.dir
   const editing = game.editor
   const solved = game.solved.includes(id)
+  const investigation = investigations[id]
   const done = complete(game)
   if (id) progress.append(track())
   if (editing === 'bericht') {
@@ -229,9 +230,9 @@ function sidebar() {
     detail.className = 'task'
     detail.append(el('h3','',archive[id].title))
     if (!solved) {
-      if (id === 6) {
+      if (investigation) {
         const steps = el('ol','investigation')
-        for (const question of ['Was lässt sich im Hexdump lesen?', 'Welcher Vorgang passt zu beiden Funden?', 'Was war sein letzter Status?']) {
+        for (const question of investigation.questions) {
           steps.append(el('li','',question))
         }
         detail.append(steps)
@@ -260,8 +261,8 @@ function sidebar() {
     if (!game.extra) rows.unshift(['nachtrag','Zusatzfall öffnen'])
     section(game.seen.includes('tilt') ? 'Epilog gelesen' : 'Hauptfall gelöst','book',rows)
   }
-  if (id === 6 && !solved) {
-    section('Bisherige Funde','book',[['Spur 04','NOTSTROM'],['Spur 05','KLINIK']])
+  if (investigation && !solved) {
+    section('Bisherige Funde','book',investigation.findings)
   }
   if (!solved && id) section('Hinweise','lightbulb',[['hint 1','Denkanstoß'],['hint 2','Methode']])
   if (latestCopy) section('Letzte Kopie','download').append(el('code','copy',latestCopy))
