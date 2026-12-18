@@ -1,0 +1,1 @@
+Bord.content["f21e03fe1a8fb2"]={"id":6,"text":"Das Gitter hebt sich. Jona schiebt den Hebel nach rechts. Erst zieht der Fels am Fenster vorbei, dann fällt Sonnenlicht auf das Deck. SOMA ist frei. Das Riffvideo ist gerettet. „76 Meter tief und ein L im Kamerabild. Zum Glück habt ihr auf die Spalten geschaut.“"}

@@ -1,0 +1,25 @@
+Lotsenfunk · Boje in Hex, Tiefe in m
+Boje   Tiefe   Bildseite (ASCII dezimal)
+ 53      76       82
+ 2D      72       82
+ 2D      76       76
+ 53      72       76
+
+L = links, R = rechts im Kamerabild.
+Das Pult blickt zum Bug. Bei Blick
+nach hinten sind links und rechts
+gegenüber dem Pult vertauscht.
+Die ASCII-Tafel steht in Station 2.
+
+Antwort an die Boje
+Spiegelt die acht Bits der Kennung
+links ↔ rechts. Sendet dieses Echo
+als zwei Hexziffern. Beispiel für
+vier Bits allein: 0011 → 1100.
+
+Werfttest · bei Blick nach hinten
+Pult links  → Bild R → 82
+Pult rechts → Bild L → 76
+Spiegelpaare für einzelne Hexziffern
+0↔0  1↔8  2↔4  3↔C  5↔A  6↔6
+7↔E  9↔9  B↔D  F↔F

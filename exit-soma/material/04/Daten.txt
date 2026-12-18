@@ -1,0 +1,18 @@
+Webseite · zwei Bausteine
+<… class="licht">BUG</…>
+<… class="licht">HECK</…>
+
+HTML · wählt für jede Zeile
+h1 = Hauptüberschrift    p = Absatz
+Klasse = licht oder still
+
+CSS · genau eine Regel
+SELEKTOR { EIGENSCHAFT: #ffb347; }
+h1 oder p wählt nach Elementtyp.
+.licht oder .still wählt nach Klasse.
+color färbt Text, background-color
+färbt den Hintergrund. #ffb347 ist Orange.
+
+Ohne Treffer bleibt der Text weiß
+auf dunklem Grund. Probiert eigene
+Kombinationen in der Vorschau.

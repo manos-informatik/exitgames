@@ -1,0 +1,14 @@
+Bordschreiber    vor dem Stoß → jetzt
+Kanal        1      2      3      4
+  A         78     77     76     76
+  B         70     72     74     74
+  C         72     74     76     76
+  D         72     74     76     78
+
+Fahrtenbuch von Jona
+„Von 72 m zweimal 2 m abgetaucht,
+dann auf gleicher Höhe gewartet.“
+
+Kabeltest der Werft
+A und B messen am Akku. C oder D misst
+die Tiefe. Beim Halt bleibt sie gleich.

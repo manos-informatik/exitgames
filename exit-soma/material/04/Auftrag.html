@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><meta charset="utf-8">
+<title>SOMA · Bordmappe</title>
+<style>@page{size:A4;margin:16mm}
+body{max-width:175mm;margin:auto;font:12pt/1.4 Arial,sans-serif;color:#092738}
+h1{font-size:19pt;border-bottom:3px solid #176a78}h2{font-size:14pt}
+pre{font:11pt/1.28 monospace;white-space:pre-wrap}p{margin:8pt 0}
+summary{cursor:pointer;font-weight:bold}details{margin:12pt 0}
+article{break-before:page}article:first-child{break-before:auto}
+aside{border-top:1px dashed;padding:14pt 0;break-inside:avoid}
+</style><body><article><h1>SOMA · 4 · Zwei vertauschte Anzeigen</h1><p>Der Clip läuft, aber auf der Webseite des Steuerpults sehen beide Beschriftungen gleich aus. „Wenn ich jetzt den falschen Blick wähle, fahre ich gegen die Wand.“</p><h2>Auftrag</h2><p>Baut die Anzeige so um, dass die aktive Kamera aus Station 2 die einzige Hauptüberschrift mit orangem Text ist. Die andere bleibt ein weißer Absatz. Beide Hintergründe bleiben dunkel.</p><pre>Webseite · zwei Bausteine
+&lt;… class=&quot;licht&quot;&gt;BUG&lt;/…&gt;
+&lt;… class=&quot;licht&quot;&gt;HECK&lt;/…&gt;
+
+HTML · wählt für jede Zeile
+h1 = Hauptüberschrift    p = Absatz
+Klasse = licht oder still
+
+CSS · genau eine Regel
+SELEKTOR { EIGENSCHAFT: #ffb347; }
+h1 oder p wählt nach Elementtyp.
+.licht oder .still wählt nach Klasse.
+color färbt Text, background-color
+färbt den Hintergrund. #ffb347 ist Orange.
+
+Ohne Treffer bleibt der Text weiß
+auf dunklem Grund. Probiert eigene
+Kombinationen in der Vorschau.</pre><p>Schreibt zwei HTML-Zeilen und eine CSS-Regel mit den Bausteinen. Unterstreicht die Treffer. Die Lehrkraft zeigt auf Wunsch die Wirkung eures Entwurfs.</p><p>BUG-Tag Klasse HECK-Tag Klasse Selektor Eigenschaft · Formatbeispiel h1 licht p still .still color</p></article>

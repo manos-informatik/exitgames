@@ -1,0 +1,5 @@
+Testkarte · Deck
+Lampe   AN
+Motor   AUS
+
+Sendet den Zustand der Lampe.

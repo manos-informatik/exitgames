@@ -1,0 +1,11 @@
+{
+  "name":"soma-tiefsee",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "build":"node build.js",
+    "test":"npm run build && node --test tests/game.test.js && python3 tests/material.py",
+    "test:browser":"npm run build && node tests/browser.js"
+  },
+  "devDependencies":{"playwright-core":"1.56.1"}
+}

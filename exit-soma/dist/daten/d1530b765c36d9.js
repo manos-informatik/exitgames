@@ -1,0 +1,1 @@
+Bord.content["d1530b765c36d9"]={"id":1,"text":"Der Tiefenmesser zeigt 76 m. Jona hält die Höhe. „Merkwürdig. Selbst bei abgezogenem Tiefenmesser funkt da noch etwas die 76.“ Kamera und Speicher sind erreichbar."}
