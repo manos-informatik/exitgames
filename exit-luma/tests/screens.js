@@ -36,7 +36,7 @@ await localTest(async(browser, url)=>{
   await command('ls')
   await command('cat auftrag.txt')
   await shot('one')
-  await command('solve 08:16:54')
+  await command('solve 08:16:54 9')
   await shot('two')
   await command('cd funk')
   await command('cat auftrag.txt')

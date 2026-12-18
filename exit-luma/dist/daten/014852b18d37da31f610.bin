@@ -1,0 +1,7 @@
+WERKSTATT WEST  /  Schichtübergabe  12.11.2026
+Gesucht   FB-1211-0640  |  Übernahme 08:16:40  |  Frühschicht
+Gerät     Ersatz aus dem Schulungsraum / Steuerung West
+Die Exportdatei enthält ein Vorschaubild und dahinter die Belege.
+Beim Archivieren hat sie die Endung des Vorschaubilds bekommen.
+Für den Import brauchen wir die Startadresse des Anhangs.
+Das erste Byte der Datei hat die Adresse 0.

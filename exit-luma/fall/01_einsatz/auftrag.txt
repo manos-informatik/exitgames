@@ -1,8 +1,10 @@
 LEITSTELLE WEST    /    NELE VOGT    /    01    Der Anruf
 
-Ben hat vorhin noch mal gefragt, wann der Alarm losging. Im Protokoll stehen
-zwei Warnungen. Ich brauche die Uhrzeit der ersten, auf die Sekunde genau.
+Ben braucht die erste Lastwarnung auf die Sekunde genau. Im Protokoll stehen
+auch Warnungen von anderen Stationen. Wann kam der Alarm fürs Stromnetz und
+wie viele Sekunden später ging das Licht aus?
+
+In systeminfo.txt steht, was LUMA bei uns macht.
 
 Antwortformat und freiwillige Notizen
-Uhrzeit mit Sekunden. Wenn ihr mögt, haltet auch fest, wie lange danach das
-Licht ausging.
+Erste Lastwarnung mit Sekunden und Abstand bis Licht aus in Sekunden.

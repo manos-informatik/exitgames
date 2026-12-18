@@ -31,9 +31,9 @@ Nele hat den Hörer zwischen Schulter und Ohr geklemmt. Ben vom Lokalradio will 
 
 Da piept es hinter ihr.
 
-Auf dem Stadtplan an der Wand läuft ein schmaler gelber Balken nach rechts. Nele greift nach der Maus. Das Spiralkabel des Hörers spannt sich quer über den Schreibtisch. Draußen geht die erste Laterne aus, gleich darauf die zweite. Für einen Augenblick sieht sie noch den roten Schirm im Schein eines Busses.
+Auf dem Stadtplan läuft ein gelber Balken nach rechts. LUMA, die Stadt-KI, berechnet aus Messwerten, wie stark das Netz gleich belastet sein wird. Bei Gefahr trennt eine feste Schutzschaltung zuerst die Straßenbeleuchtung. Nele greift nach der Maus. Das Spiralkabel des Hörers spannt sich quer über den Schreibtisch.
 
-Dann spiegelt sich im Fenster nur noch der helle Schriftzug über ihrem eigenen Kopf.
+Im selben Moment fährt ein Bus durchs Bild. Der rote Schirm leuchtet kurz auf. Als der Bus weg ist, sind die Laternen dunkel. Im Fenster spiegelt sich der helle Schriftzug über Neles Kopf.
 
 **LUMA · STADTWERKE FALKENBRÜCK**
 
@@ -44,10 +44,10 @@ Etwas fällt mit einem dumpfen Klack unter den Tisch.
 Nele schaut zum Meldungsfenster. Seit LUMA im Einsatz ist, liest sie dort jeden Morgen die Meldungen der Stadt-KI. Früher kamen über dasselbe Fenster auch Nachrichten von den Einsatzkräften und der Übungsleitung. Jetzt steht da eine einzige Zeile.
 
 ```text
-08:17:06    Nele, du hast die Küche mitgezählt.
+08:17       Nele, du hast die Küche mitgezählt.
 ```
 
-Nele beugt sich vor. Gerade als sie die Zeile markieren will, springt die Anzeige um.
+Wie lange steht das da schon? Die Textuhr zeigt nur Minuten. Bevor Nele die Zeile markieren kann, springt die Anzeige um.
 
 ```text
 08:17:07    VERBINDUNG ZU LUMA GETRENNT
@@ -61,18 +61,20 @@ Am anderen Ende der Leitung hört sie die ersten Takte der Morgennachrichten.
 
 **08:31 Uhr · Radio Falkenbrück, Sondermeldung**
 
-> „In weiten Teilen von Falkenbrück ist heute Morgen die Straßenbeleuchtung ausgefallen. Nach Angaben einer Mitarbeiterin der Leitstelle hat die städtische KI LUMA unmittelbar davor eine persönliche Nachricht an sie gerichtet. Ob LUMA gezielt in die Stromversorgung eingegriffen hat, ist noch unklar.“
+> „In weiten Teilen von Falkenbrück ist heute Morgen die Straßenbeleuchtung ausgefallen. Nach ersten Informationen unserer Redaktion hat die städtische KI LUMA unmittelbar davor eine persönliche Nachricht an eine Mitarbeiterin der Leitstelle gerichtet. Ob LUMA gezielt in die Stromversorgung eingegriffen hat, ist noch unklar.“
 
 **08:33 Uhr · Eingang im Stadtarchiv**
 
 ```text
 Absender    Nele Vogt, Leitstelle West
 An          Digitale Spurensicherung
-Betreff     Die Reihenfolge stimmt nicht
+Betreff     Was kam zuerst?
 Anlage      Sicherung der Frühschicht [schreibgeschützt]
 ```
 
-> Die Laternen waren schon aus, als der Satz kam. Da bin ich mir ziemlich sicher. Ich hab Ben eben zurückgerufen. Er will das in der nächsten Sendung richtigstellen, wenn ich ihm sagen kann, was wann passiert ist.
+> Ich hätte schwören können, dass die Laternen schon aus waren, als der Satz kam. Aber ich hab erst zum Fenster geguckt und dann zum Bildschirm. Ben hat am Telefon nur den Schlag und meine Stimme gehört. Die ersten Anrufe über das Licht kamen danach. Seine Redaktion hat daraus die Reihenfolge gemacht.
+>
+> Für die nächste Sendung braucht er zwei Belege. Was kam wirklich zuerst? Und woher hatte jemand meinen Namen?
 >
 > Bei uns läuft inzwischen alles über den Ersatzplatz. Da kann ich euch die alten Aufzeichnungen raussuchen. Könnt ihr sie für mich durchgehen? Mir geht dieser blöde Satz nicht mehr aus dem Kopf.
 
@@ -80,13 +82,15 @@ Anlage      Sicherung der Frühschicht [schreibgeschützt]
 
 ## Was in dieser Frühschicht passiert ist
 
-**Nur für die Lehrkraft.** Die folgenden Abschnitte enthalten die Auflösung und die Vorlagen für die spätere Spielentwicklung. Die [Beweisdateien](fall/) liegen nach Spuren sortiert vor. Die [Fallakte für die Teams](LUMA-Fallakte.zip) enthält zusätzlich zu den Spuren das Logbuch, eine Beispieldatei und ein aufklappbares Hilfenblatt. Die Webanwendung liegt in `dist/`. Für einen Probelauf ohne Terminal gibt es [eine kurze Anleitung](lehrkraft/README.md). Bei der Veröffentlichung bleibt diese Datei außerhalb des Spielverzeichnisses.
+**Nur für die Lehrkraft.** Die folgenden Abschnitte enthalten die Auflösung und das Drehbuch für die Webanwendung. Die [Beweisdateien](fall/) liegen nach Spuren sortiert vor. Für den Probelauf die [sieben Etappen](lehrkraft/etappen/) nacheinander ausgeben. Die [Gesamtakte](LUMA-Fallakte.zip) enthält alle Spuren, das Logbuch, eine Beispieldatei und ein aufklappbares Hilfenblatt. Die Webanwendung liegt in `dist/`. Für einen Probelauf ohne Terminal gibt es [eine kurze Anleitung](lehrkraft/README.md). Bei der Veröffentlichung bleibt diese Datei außerhalb des Spielverzeichnisses.
 
-In Falkenbrück überwacht LUMA das Stromnetz. Bei einer drohenden Überlast kann sie vorübergehend die Straßenbeleuchtung abschalten, um Strom für die Klinik am Westufer freizuhalten. Die Klinik liegt gleich hinter der Brücke. Im dritten Stock gehen sechs Fenster des Aufwachraums zum Fluss hinaus. Daneben sitzt ein einzelnes, kleineres Fenster. Dahinter kocht die Frühschicht Kaffee.
+In Falkenbrück sagt LUMA die Netzlast voraus. Der Netzwächter prüft Messwert und Prognose. Meldet er eine Überlast, kann die Schutzsteuerung vorübergehend die Straßenbeleuchtung abschalten, um Strom für die Klinik am Westufer freizuhalten. Die Klinik liegt gleich hinter der Brücke. Im dritten Stock gehen sechs Fenster des Aufwachraums zum Fluss hinaus. Daneben sitzt ein einzelnes, kleineres Fenster. Dahinter kocht die Frühschicht Kaffee.
 
 An Neles erstem Ausbildungstag fiel die Anzeige für die Klinik aus. Ruth Hansen, ihre Ausbilderin, ließ sie die hellen Fenster des Aufwachraums zählen. Nele zählte auf dem Kamerabild nach und meldete sieben. Ruths Antwort landete zusammen mit dem übrigen Funkverkehr in der Aufzeichnung. Später verwendeten die Stadtwerke die Aufzeichnung für weitere Jahrgänge. Auch der alte Textkanal lief beim Abspielen mit.
 
-Jahre später liegen nach einem Austausch am Wartungsplatz zwei Konfigurationsdateien im selben Ordner bereit. Um 08:16:40 lädt die Frühschicht versehentlich das Übungsprofil in die laufende Anlage. Vierzehn Sekunden darauf beginnt die Aufzeichnung. Die simulierte Lastwarnung erreicht LUMA wie eine echte Messung. Die Straßenlaternen gehen aus. Zwölf Sekunden nach Beginn der Übung erscheint Ruths Satz im gemeinsamen Meldungsfenster. Eine Sekunde später wechselt LUMA planmäßig in den Ruhemodus. Die Anzeige trennt die Verbindung.
+Die zwanzigminütige Übung von 2018 blieb auf Band. Für Schulungsgeräte wurde ihr Schluss als 13-sekündiger Systemtest digitalisiert, einschließlich Funkverkehr und letzter Textzeile. Die alten Ausbildungsrätsel liefen dabei als Test des Bild- und Textempfangs mit. Die Abschrift auf dem Original nennt die Beteiligten.
+
+2026 ersetzt die Werkstatt den defekten Steuerrechner durch ein Gerät aus dem Schulungsraum. Die Werkstatt spielt eine Sicherung mit sechs Profilen in denselben Ordner ein. Die Dateinamen lassen offen, welche davon zum Schulungsbetrieb gehören. Der Schulungsplatz war physisch getrennt. Das Profil ersetzt nur die Eingaben, die Schutzschaltung bleibt am neuen Standort mit dem Stadtnetz verbunden. Eine separate Messung des Netzbetreibers erreicht die Leitstelle erst später. Um 08:16:40 wird versehentlich das Übungsprofil geladen. Um 08:16:54 löst der eingespielte Messwert den Alarm aus. Die feste Schutzschaltung trennt die Laternen. Erst bei +00:12 öffnet sich die Anzeige mit der jüngsten Zeile. Der folgende Ruhemodus trennt die Verbindung. Der Ersatzplatz übernimmt per Hand.
 
 Die Teams klären im **Hauptfall**, warum die Stadt im Dunkeln lag. Am Ende können sie auch erklären, wie eine alte Textzeile auf den Bildschirm gelangt sein könnte. Im **Epilog** finden sie die Originalaufzeichnung mit dem Namen der Absenderin. Erst jetzt lässt sich die Vermutung belegen.
 
@@ -96,12 +100,12 @@ Die Teams klären im **Hauptfall**, warum die Stadt im Dunkeln lag. Am Ende kön
 |---|---|---|
 | 08:16:40 | Wartungsende und Übernahme des Profils | Einsatzprotokoll, Foto und Prüfsumme |
 | 08:16:54 | Beginn der Übung, erste Lastwarnung | Einsatzprotokoll und Speicher |
-| 08:17:03 | Straßenlicht aus, Klinik bleibt versorgt | Protokoll, Kontrollbild und Speicher |
+| 08:17:03 | Straßenlicht aus, Klinik bleibt versorgt | Protokoll, Kontrollbild, Speicher und versorgung.csv |
 | 08:17:04 | Verbindung instabil | Einsatzprotokoll |
-| 08:17:06 | Textzeile aus der alten Übung | Protokoll, Neles Erinnerung, später der Textkanal |
+| 08:17:06 | Textzeile aus der alten Übung | Rechnung aus Profil und Handbuch, später die Abschrift |
 | 08:17:07 | Ruhemodus, Ende der Verbindung | Speicher und Einsatzprotokoll |
 
-Alle Zeiten im aktuellen Einsatz stammen von derselben Stationsuhr. In der alten Aufzeichnung läuft eine zweite Uhr ab Übungsbeginn. Beim Abspielen zeigt die Leitstelle nur die jeweils jüngste Zeile an. Erst bei +00:12 wird das Textfenster sichtbar. Bei der Auswertung zunächst die Spalte mit den Quellen verdecken und die Teams die passenden Funde zuordnen lassen.
+Alle Zeiten im aktuellen Einsatz stammen von derselben Stationsuhr. Die zweite Uhr zählt ab Beginn des digitalisierten Schlussausschnitts. Negative Zeiten in der Abschrift liegen davor. Beim Abspielen zeigt die Leitstelle nur die jeweils jüngste Zeile an. Erst bei +00:12 wird das Textfenster sichtbar. Bei der Auswertung zunächst die Spalte mit den Quellen verdecken und die Teams die passenden Funde zuordnen lassen.
 
 ## Was die Klasse am Ende können soll
 
@@ -119,16 +123,16 @@ Die ersten drei Aufgaben führen jeweils ein Werkzeug ein. Bei der vierten Spur 
 
 | Spur | Was die Teams selbst herausfinden | Woran die Lehrkraft erkennt, dass der Weg verstanden wurde |
 |---|---|---|
-| 1 · Einstieg | Zwei Warnungen im Protokoll auseinanderhalten | Das Team zeigt die richtige Zeile und zählt neun Sekunden bis zum Ausfall. |
+| 1 · Einstieg | Lastalarm von anderen Warnungen trennen | Das Team zeigt die richtige Zeile und zählt neun Sekunden bis zum Ausfall. |
 | 2 · Einstieg | Aufnahme und späteren Export unterscheiden | Es ordnet die Aufnahme dem Wartungsende zu. |
 | 3 · Einstieg | Den Dateityp unabhängig vom Namen erkennen | Es belegt den Fund anhand der ersten acht Bytes, auch wenn ein Bildbetrachter die Datei sofort erkennt. |
 | 4 · Aufbau | Zwei Schritte rückgängig machen | Es kann das Zwischenergebnis vor der Caesar-Entschlüsselung nennen. |
 | 5 · Aufbau | Dunkle Grautöne trennen und die Fenster vergleichen | Es beschreibt, weshalb zwei Personen auf sechs bzw. sieben kommen könnten. |
 | 6 · Vertiefung | Einen Vorgang über mehrere Speicherstellen verfolgen | Es begründet die Wahl der ID mit Funkwort und Ziel und ordnet die Einträge zeitlich. |
-| 7 · Fallabschluss | Prüfsumme, Profil und Zeitverlauf abgleichen | Es erklärt, warum das zweite Übungsprofil zeitlich ausscheidet. |
+| 7 · Fallabschluss | Prüfsumme, Profil und Zeitverlauf abgleichen | Es erklärt, warum der Zeitvergleich allein zwei Kandidaten übrig lässt. |
 | 8 · Zusatz | Die passende Darstellung eines Tons finden | Es zeigt, wie die Frequenzen eine Kennung bilden. |
 | 9 · Zusatz | Eine Dateigrenze finden und den richtigen Beleg auswählen | Es nennt die passende Vorgangsnummer und Bandnummer. |
-| 10 · Zusatz | Aus zwei Funden den richtigen Farbkanal und die Zeile bestimmen | Es zeigt, wie aus 16 Farbwerten zwei Buchstaben werden. |
+| 10 · Zusatz | Aus zwei Funden den richtigen Farbkanal und die Zeile bestimmen | Es zeigt, wie aus 24 Farbwerten drei Buchstaben werden. |
 
 **Wenn ein Team festhängt.** Erst nach der bisherigen Beobachtung fragen. Fehlt nur ein Menü oder ein passender Dateifilter, direkt beim Bedienen helfen. Für die Denkaufgabe bleiben die zwei freiwilligen Hilfen. Wenn die Gruppe eine Antwort errät, kann sie die Fundstelle in der Datei zeigen oder ihren Weg mündlich erklären. Eine falsche Spur ist ein guter Eintrag, wenn klar wird, woran sie scheitert.
 
@@ -136,13 +140,13 @@ Die ersten drei Aufgaben führen jeweils ein Werkzeug ein. Bei der vierten Spur 
 
 | Minute | Ablauf |
 |---|---|
-| 0–3 | Prolog vorlesen. Zwei Vermutungen zur Küchenzeile an der Tafel festhalten. Noch offenlassen, wer sie geschrieben hat. |
-| 3–8 | Im Modus `tutorial` an der Beispieldatei `tutorial.txt` mit dem Text „Verbindung steht“ die Befehle `ls`, `cat`, `get` und den Downloadordner zeigen. Mit `solve steht` die Antwort bestätigen. Originale erhalten, nur Kopien bearbeiten. |
-| 8–12 | Ein freiwilliges Logbuchbeispiel gemeinsam formulieren. Dateiname, Beobachtung und Deutung trennen. Die Befehle `tools`, `hint 1` und `hint 2` an der Probe zeigen. |
-| 12–15 | Teams bilden, Rollen verteilen. Nach dem gemeinsam gelesenen Prolog wechseln die Teams mit `start` in den Einsatz. |
-| 15–65 | Sieben Kernrätsel mit Lesepausen und Zeit für freiwillige Notizen und den Radiobericht. Zeitansätze zusammen 50 Minuten. |
-| 65–85 | Puffer für das Finale oder drei Zusatzrätsel mit insgesamt 20 Minuten. Ab Minute 75 bei Bedarf die Belege im Plenum zusammentragen. |
-| 85–90 | Fall gemeinsam auswerten. Wer möchte, exportiert sein Logbuch. |
+| 0–10 | Prolog, Auftrag und zwei erste Hypothesen sammeln. |
+| 10–20 | Im `tutorial` Ordner wechseln, suchen, eine falsche Antwort testen und Download sowie Werkzeugwechsel üben. `hint 1`, `hilfe 2` und ein Beispiel für `log` zeigen. |
+| 20–70 | Sieben Hauptspuren. Planwert 50 Minuten, inklusive Werkzeugwechsel im Probelauf überprüfen. |
+| 70–80 | Für Ben schreiben oder mündlich rekonstruieren, mit `sendung` vergleichen. Schnellere Teams können den Nachtrag beginnen. |
+| 80–90 | Zwei Belege besprechen, über KI und Verantwortung diskutieren, exportieren und zurücksetzen. |
+
+Der Nachtrag ist für eine weitere Stunde geeignet. Bei zwei Doppelstunden zuerst den Hauptfall und die Grundlagen bearbeiten, dann die drei Zusatzspuren vertiefen, Radiotexte vergleichen und die Verantwortung diskutieren.
 
 Eine Person bedient das Terminal, eine prüft die Befunde und kann sie im Logbuch festhalten. Im Dreierteam übernimmt eine Person die Werkzeuge. Nach jeder abgeschlossenen Spur wechseln. Alle Zeitangaben sind Planwerte für die Lehrkraft. Kein Countdown, keine Punkte, keine Abzüge.
 
@@ -198,7 +202,7 @@ Beim Öffnen des Links steht der Cursor in der Eingabezeile. Die Startansicht em
 | Befehl | Wirkung |
 |---|---|
 | `prolog` | Vorlesemodus. Mit Enter abschnittsweise durch die Eröffnung bis zur Nachricht um 08:33 gehen, mit Esc zur vorherigen Ansicht. Eigene Schritte für Laternenausfall, Küchenzeile, Verbindungsabbruch und Radiomeldung. |
-| `tutorial` | Abgetrennter Übungsordner. Die Beispieldatei heißt im Spiel `tutorial.txt`. Mit `ls`, `cat tutorial.txt`, `get tutorial.txt` und `solve steht` den Ablauf üben. Esc beendet das Tutorial, `start` öffnet direkt den Fall. |
+| `tutorial` | Abgetrennter Übungsbereich mit `cd probe`, `ls`, `cat tutorial.txt`, `grep steht tutorial.txt`, `get tutorial.txt`, `tools`, `solve bereit` und `solve steht`. Esc beendet die Übung, `start` öffnet den Fall. |
 | `start` | Ohne bestehenden Spielstand Spur 1 starten und `ls`, `cat auftrag.txt` und `help` vorschlagen. Bei vorhandenem Spielstand wie `weiter` fortsetzen. |
 | `weiter` | Den gespeicherten Stand einschließlich noch ungelesener Szenen öffnen. Nur anbieten, wenn ein Spielstand existiert. |
 
@@ -210,9 +214,11 @@ Der linke Bereich enthält Verlauf und Eingabe. Rechts stehen die aktuelle Spur,
 
 ```text
 archiv@falkenbrueck:~$ ls
-einsatz.log   auftrag.txt
+einsatz.log   systeminfo.txt   auftrag.txt
 archiv@falkenbrueck:~$ grep WARN einsatz.log
-08:16:54 WARN LASTGRENZE
+08:15:18 WARN PARK BATTERIE SCHWACH
+08:15:54 WARN HAFEN FUNKPAKET UNVOLLSTAENDIG
+08:16:54 WARN NETZ LASTGRENZE
 08:17:04 WARN VERBINDUNG INSTABIL
 ```
 
@@ -221,7 +227,7 @@ archiv@falkenbrueck:~$ grep WARN einsatz.log
 | `pwd`, `ls` | Aktuellen virtuellen Pfad und Inhalt des aktuellen Ordners anzeigen. Freigeschaltete Ordner im Stammverzeichnis mit Status „offen“ oder „gelöst“ markieren. |
 | `cd kamera`, `cd kamera/`, `cd ..`, `cd ~` | In einen freigeschalteten Ordner bzw. zur Wurzel wechseln. Die flachen Ordner sind von überall mit ihrem Namen erreichbar. In der Wurzel bleibt `cd ..` dort. |
 | `cat DATEI`, `grep WORT DATEI` | UTF-8-Text mit Zeilenumbrüchen anzeigen bzw. alle passenden Zeilen in Dateireihenfolge suchen. Suche als einfache Zeichenfolge ohne Unterscheidung der Großschreibung. Null Treffer ausdrücklich melden. |
-| `get DATEI` | Eine unveränderte Kopie aus dem aktuellen Ordner mit ursprünglichem Dateinamen herunterladen. Bei Fehlschlag Wiederholung anbieten. |
+| `get DATEI` | Eine unveränderte Kopie aus dem aktuellen Ordner mit Spurnummer vor mehrfach vorkommenden Namen herunterladen. Bei Fehlschlag Wiederholung anbieten. |
 | `clear`, `help`, `help BEFEHL` | Sichtbaren Verlauf leeren bzw. Bedienhilfe und neutrale Beispiele zeigen. Linux-Befehle und Spielbefehle getrennt auflisten. |
 | `status`, `prolog` | Aktuelle Aufgabe, offene und gelöste Spuren sowie bereits erschienene Funksprüche und Szenen nachlesen bzw. den Prolog erneut öffnen. Keine künftigen Titel oder Lösungen anzeigen. |
 | `hint 1`, `hint 2` | Nur den gewünschten Hinweis der aktuellen Spur zeigen, unabhängig voneinander und beliebig oft. |
@@ -248,16 +254,16 @@ Die Formate der dritten Spalte stehen im Spiel neben `solve`. Die letzten beiden
 
 | Spur | Ort | Angezeigtes Format | Richtige Eingabe nach `solve` | Ebenfalls gültig |
 |---|---|---|---|---|
-| 1 | `~` | HH:MM:SS | `08:16:54` | `8:16:54` |
-| 2 | `kamera` | KENNUNG HH:MM:SS | `WEST-04 08:16:40` | `WEST04 08:16:40` |
-| 3 | `funk` | DATEITYP WORT | `PNG DREI` | `PNG 3` |
-| 4 | `telegramm` | KLARTEXT | `NOTSTROM` | — |
-| 5 | `westufer` | GEBÄUDE ANZAHL | `KLINIK 6` | `KRANKENHAUS 6`, auch `sechs` für die Zahl |
-| 6 | `speicher` | ID STATUS | `K8 RUHEMODUS` | — |
-| 7 | `empfang` | DATEINAME HH:MM:SS | `sued.cfg 08:17:06` | `süd.cfg 08:17:06` |
+| 1 | `~` | HH:MM:SS SEKUNDEN | `08:16:54 9` | `8:16:54 9` |
+| 2 | `kamera` | KENNUNG AUFNAHME EXPORT | `WEST-04 08:16:40 08:31:22` | auch WEST04 |
+| 3 | `funk` | TYP HEX WORT | `PNG C7C0 DREI` | auch 3 |
+| 4 | `telegramm` | PLAN GRUPPE | `NOTSTROM FALKE` | — |
+| 5 | `westufer` | GEBÄUDE ANZAHL FELD | `KLINIK 6 R42` | auch KRANKENHAUS und sechs |
+| 6 | `speicher` | ID STATUS HH:MM:SS | `K8 RUHEMODUS 08:17:07` | — |
+| 7 | `empfang` | DATEI HASHENDE HH:MM:SS | `sued.cfg 8cea220b 08:17:06` | auch süd.cfg |
 | 8 | `rueckkanal` | FUNKKENNUNG | `M7` | — |
-| 9 | `belege` | FEHLER BANDNUMMER | `PROFIL VERWECHSELT 17` | `PROFIL VERWECHSELT BAND 17` |
-| 10 | `huelle` | KÜRZEL | `RH` | — |
+| 9 | `belege` | ADRESSE FEHLER BAND | `173068 PROFIL VERWECHSELT 17` | auch 0x2A40C und BAND 17 |
+| 10 | `huelle` | KÜRZEL KONTROLLE | `RH Q` | — |
 
 Großschreibung ignorieren, äußere Leerzeichen entfernen und mehrere Leerzeichen zusammenfassen. Die Stunde darf überall ein- oder zweistellig sein. Reihenfolge und übrige Bestandteile vollständig prüfen. Keine Teiltreffer. Bei Formatfehlern das Schema wiederholen, bei inhaltlich falschen Antworten zum Prüfen der Belege ermutigen. Keine automatische Auflösung und keine Strafe. Bei unbekannten Befehlen `help` vorschlagen.
 
@@ -266,7 +272,7 @@ Großschreibung ignorieren, äußere Leerzeichen entfernen und mehrere Leerzeich
 1. Nach `solve` für Spur 1 erscheinen Neles Antwort und zwei Ordner, `kamera` und `funk`. Mit `cd` entscheidet das Team, wo es beginnt.
 2. Nach dem ersten Treffer eines Paares nur die zugehörige Einzelantwort ausgeben und auf den offenen Partnerordner hinweisen. Nach dem zweiten Treffer zuerst die Einzelantwort, dann die gemeinsame Szene zeigen. Die Spielreihenfolge darf die Texte der anderen Spur nicht verändern.
 3. Nach 2 und 3 folgt die Szene mit der Keksdose und die Freigabe von `telegramm` und `westufer`. Nach 4 und 5 folgen Neles Erinnerung, die Sicherungsmeldung und `speicher`. Nach 6 folgen die Messkurve, Neles Rückfrage und `empfang`.
-4. Die richtige Antwort für 7 schließt den Hauptfall ab. Neles Rechnung, Bens Korrektur und die Fensterszene laufen bei allen Teams. Danach sind `bericht`, `nachtrag`, `log` und `export` unabhängig voneinander verfügbar. Der Hauptfall bleibt auch ohne Nachtrag abgeschlossen.
+4. Nach Spur 7 ist eine Redaktionspause vorgesehen. Mit `bericht` schreiben oder gleich `sendung` aufrufen. Erst danach erscheinen Rechnung, Korrektur und Fensterszene. Jetzt sind `bilanz` und `nachtrag` verfügbar. `zeitlinie` zeigt nur gesicherte Funde. `hilfe 1` und `hilfe 2` sind gleichwertig mit `hint`.
 5. Erst `nachtrag` zeigt die Rückkehr des Wagens und öffnet `rueckkanal` und `belege`. Nach 8 und 9 folgen die gemeinsame Kellerszene und `huelle`. Nach 10 folgen die Abschrift und der vollständige Abspann. Das Archiv bleibt zugänglich.
 
 Nach einem Treffer den aktuellen Ordner beibehalten und die nächsten zulässigen `cd`-Befehle anzeigen. Höchstens zwei ungelöste Spuren sind gleichzeitig zugänglich. Bereits gelöste Spuren bleiben lesbar. Erneutes `solve` dort meldet „Bereits gelöst“ und löst keine Szene aus. Mehrteilige Szenen mit Enter weiterblättern. Lösungsstand und noch ausstehende Szenen gemeinsam speichern, damit ein Neuladen weder einen Text verliert noch Freischaltungen verdoppelt.
@@ -281,23 +287,16 @@ Bei `hint 1` gibt Nele einen Denkanstoß. Mit `hint 2` öffnet sich die passende
 
 ### 1 · Der Anruf · 3 min
 
-> Ben hat vorhin noch mal gefragt, wann der Alarm losging. Im Protokoll stehen zwei Warnungen. Ich brauche die Uhrzeit der ersten, auf die Sekunde genau.
+> Ben braucht die erste Lastwarnung auf die Sekunde genau. Im Protokoll stehen auch Warnungen von anderen Stationen. Wann kam der Alarm fürs Stromnetz und wie viele Sekunden später ging das Licht aus?
+>
+> In systeminfo.txt steht, was LUMA bei uns macht.
 
-**Material.** `einsatz.log` enthält 281 Ereignisse. Zwischen den Routineeinträgen der Messstationen lassen sich die beiden Warnungen mit einer gezielten Suche finden. Hier sind die wichtigsten Zeilen. Alle Zeiten gehören zum selben Tag und derselben Ortszeit.
+**Material.** `einsatz.log` enthält 423 Ereignisse einschließlich vier Warnungen. Alle Zeiten gehören zum selben Tag und derselben Stationsuhr.
 
-```text
-08:16:40 INFO WARTUNG ENDE
-08:16:54 WARN LASTGRENZE
-08:17:03 INFO LICHT AUS
-08:17:04 WARN VERBINDUNG INSTABIL
-08:17:06 INFO TEXTFENSTER AKTIV
-08:17:07 INFO LUMA OFFLINE
-```
+- **Denkanstoß** – Welcher Eintrag warnt vor zu viel Last? Eine schwache Batterie am Park ist ein anderes Problem.
+- **Methodenhinweis** – Sucht mit grep WARN einsatz.log und grep LICHT einsatz.log. Vergleicht beide Uhrzeiten. Denkt beim Minutenwechsel an die 60 Sekunden.
 
-- **Denkanstoß** – Ich erinnere mich an zwei verschiedene Töne. Einer kam vom Netz, der andere von der Verbindung. Welcher kam zuerst?
-- **Methodenhinweis** – Sucht mit `grep` nach WARN oder nutzt die Textsuche im Editor. Vergleicht beide Uhrzeiten.
-
-**Lösung.** Im Terminal liefert `grep WARN einsatz.log` zwei Treffer. Der frühere ist `08:16:54`. Die Warnung kam neun Sekunden vor dem Lichtausfall. Als freiwillige Notiz eignet sich die Reihenfolge von Warnung und Abschaltung.
+**Lösung.** `08:16:54 9`. Das Licht ging um 08:17:03 aus. Der Textkanal speichert in diesem Auszug keine sekundengenaue Meldung.
 
 **Nele**
 
@@ -309,41 +308,41 @@ Bei `hint 1` gibt Nele einen Denkanstoß. Mit `hint 2` öffnet sich die passende
 
 ### 2 · Der Wagen an der Schranke · 5 min
 
-> Das ist der Wartungswagen. Seht ihr den Spanngurt hinten? Die Schranke macht bei jeder Ausfahrt ein Foto. Leider haben wir drei von den Dingern, und auf dem Ausdruck steht bloß „Zufahrt“.
+> Zwei weiße Wagen sind kurz hintereinander raus. Bei unserem hält ein orangefarbener Spanngurt die Hecktüren zusammen. Die Schranken fotografieren jede Ausfahrt. Ich hab beide Aufnahmen und die Liste der Standorte.
 >
-> Ich hab euch das Original rausgesucht. Ich brauche die Kamerakennung und die Uhrzeit der Aufnahme. Das Archiv hat das Foto später noch mal gespeichert. Schaut mal, welche Zeit zur Wartung passt.
+> Welche Kamera hat unseren Wagen gesehen? Schickt mir die ursprüngliche Aufnahmezeit und die spätere Exportzeit, beide mit Sekunden. Welche Aufnahme passt zum Wartungsende?
 
-**Material.** Das fiktive Foto `zufahrt.jpg` zeigt den weißen Wagen mit dem Spanngurt. Die Schrankenanlage schreibt ihre Stationskennung in das Feld „Kameramodell“. Der Archivexport hat das Änderungsdatum auf 08:31:22 gesetzt. Die Aufnahmezeit blieb erhalten.
+**Material.** `zufahrt_147.jpg` und `zufahrt_148.jpg` tragen verschiedene EXIF-Zeiten. `standorte.txt` ordnet jeder Schranke eine zweite Kamera zu.
 
-- **Denkanstoß** – Wenn ich die Fotos auf meinem Handy aufrufe, kann ich sogar nachsehen, womit ich sie aufgenommen hab. Geht das hier auch?
-- **Methodenhinweis** – Vergleicht in den EXIF-Daten Kameramodell, Aufnahmedatum (DateTimeOriginal) und Änderungsdatum. Die Dateiuhr auf eurem PC kann sogar den Download anzeigen.
+- **Denkanstoß** – Auf meinem Handy sehe ich sogar, womit ein Foto aufgenommen wurde. Welcher Wagen hat den Gurt?
+- **Methodenhinweis** – Vergleicht in den EXIF-Daten Kameramodell, DateTimeOriginal und ModifyDate. Bei fehlenden Sekunden in Windows mit tools jimpl nur das fiktive Foto hochladen. Das Download-Datum zählt nicht.
 
-**Lösung.** [Jimpl](https://jimpl.com/) oder die Windows-Dateieigenschaften unter Details liefern das Modell und das Aufnahmedatum. Antwort `WEST-04 08:16:40`. Falls die Sekunden im Explorer fehlen, die vollständigen EXIF-Daten ansehen. Die Aufnahmezeit stimmt mit „Wartung Ende“ überein. Änderbare Metadaten allein beweisen weder Ort noch Urheberschaft.
+**Lösung.** Bild 148, `WEST-04 08:16:40 08:31:22`. Die Aufnahme passt zum Wartungsende. Der andere Wagen verlässt WEST-03 um 08:15:49. Änderbare Metadaten allein beweisen weder Ort noch Urheberschaft.
 
 **Nele**
 
-> WEST-04 ist die Schranke am Brückenkopf. Die Kamera schaut direkt auf die Ausfahrt. Am selben Platz hängt noch eine zweite, die über den Fluss filmt. Ich hol euch das letzte Bild vor dem Verbindungsabbruch.
+> WEST-04, alles klar. Ich hol euch die Kontrollbilder von beiden Standorten. In standorte.txt seht ihr, welche Kamera zu eurer Schranke gehört. Merkt euch das Paar.
 
 ### 3 · Die Aufnahme, die sich nicht abspielen lässt · 5 min
 
-> Gleich nach der Wartung ist auf dem alten Funkkanal was reingekommen. Ich dachte, die hätten das Gerät längst ausgebaut. Kennt ihr die mit dem kleinen grünen Display? Darüber konnte man sogar Bilder schicken.
+> Gleich nach der Wartung kam auf dem alten Funkkanal eine zweiteilige Übertragung an. Das Archiv hat früher jeden Eingang als Tonaufnahme abgelegt, sogar die Bilder vom grünen Display.
 >
-> Wenn ich im Archiv auf Wiedergabe drücke, kommt „Unbekanntes Format“. Laut Empfangsprotokoll ist da ein einziges Wort angekommen. Könnt ihr mir sagen, was das für eine Datei ist und welches Wort drinsteht?
+> Der erste Teil lässt sich nicht abspielen. Welcher Dateityp steckt drin? Zum Abgleich brauche ich den Kontrollwert aus dem Dateikopf laut formate.txt und das Wort auf dem Display. Merkt euch auch RX und Kanal.
 
-**Material.** Das alte Archiv vergibt für jeden Funkeingang die Endung `.wav`. In `funk.wav` steckt ein PNG mit einem grünen Funkdisplay. Die Tabelle in `formate.txt` hilft beim Identifizieren. PNG beginnt mit `89 50 4E 47 0D 0A 1A 0A`, JPEG mit `FF D8 FF`, WAV üblicherweise mit `52 49 46 46` und `WAVE` ab Byteposition 8, gezählt ab 0. Im Explorer Dateinamenerweiterungen einblenden.
+**Material.** `funk.wav` ist ein PNG. Die vier Hexziffern entstammen dem Prüffeld des IHDR-Blocks und sind nicht aus der Signaturtabelle ablesbar.
 
-- **Denkanstoß** – Das alte Archiv hat sogar den Bildern vom letzten Kameratest die Endung .wav verpasst. Könnt ihr euch auf den Namen verlassen?
-- **Methodenhinweis** – Vergleicht die ersten Bytes im Hex-Editor mit der Tabelle. Benennt eine Kopie passend zum gefundenen Dateityp um.
+- **Denkanstoß** – Selbst wenn ihr das Bild schon sehen könnt, fehlt noch der Kontrollwert. Wo steht der?
+- **Methodenhinweis** – Öffnet die Kopie in HexEd.it. Vergleicht die ersten Bytes mit formate.txt und lest dort nach, welche zwei Bytes ihr zusätzlich braucht. Benennt die Kopie passend um und öffnet sie als Bild.
 
-**Lösung.** In [HexEd.it](https://hexed.it/) PNG erkennen, eine Kopie in `funk.png` umbenennen und öffnen. Antwort `PNG DREI` oder `PNG 3`. Die Signatur kann ins Logbuch übernommen werden. Diese Zahl wird für die Funknachricht gebraucht.
+**Lösung.** `PNG C7C0 DREI`. Offset 0x1D und 0x1E. Kanal B, RX 41, Teil 01/02.
 
 **Nele**
 
-> DREI, ausgeschrieben. So fingen früher die Rätsel auf unseren Funkkarten an. Die mussten wir in der Ausbildung lösen, wenn wir Frühdienst hatten und noch nichts los war.
+> DREI, ausgeschrieben. Kanal B und RX 41 hab ich notiert. So fingen früher die Rätsel auf unseren Funkkarten an. Die mussten wir in der Ausbildung lösen, wenn wir Frühdienst hatten und noch nichts los war.
 
 **Sobald Foto und Funkeingang untersucht sind**
 
-> Ich hab das Bild vom Westufer und den Rest der Funkübertragung. Beides von heute Morgen. Ich geh kurz rüber in den Schulungsraum. Wenn ich mich recht erinnere, liegen die Karten da noch in einer alten Keksdose.
+> Ich hab beide Kontrollbilder und den Rest der Funkübertragung. Alles heute Morgen eingegangen. Ich geh kurz rüber in den Schulungsraum. Wenn ich mich recht erinnere, liegen die Karten da noch in einer alten Keksdose.
 
 Im Archiv erscheinen `telegramm/` und `westufer/`.
 
@@ -353,31 +352,31 @@ Im Archiv erscheinen `telegramm/` und `westufer/`.
 
 > Ich hab die Funkkarte gefunden. Der Kaffeefleck von damals ist immer noch da.
 >
-> Laut der Rückseite haben wir erst die Buchstaben verschoben und dann alles für den Versand codiert. Die Zahl von vorhin gibt an, um wie viele Stellen. Ich schick euch die Karte mit. Welches Wort haben die da gefunkt?
+> Auf der Rückseite steht, wie wir früher die Sprüche verschickt haben. Im Funkprotokoll stehen zwanzig Textteile. Welcher gehört zum Display? Nutzt Empfangszeit, Kanal und RX-Nummer. Entschlüsselt den Plan und den Namen der Gruppe. Die Zahl vom Display braucht ihr dafür.
 
-**Material.** `telegramm.txt` enthält `UVJXVldVUlA=`. Die Notiz in `funkkarte.txt` erklärt den Versand und zeigt an einem anderen Beispiel, wie es nach Z weitergeht. Die Zahl muss das Team aus Spur 3 übernehmen.
+**Material.** `telegramm.txt` und `funkkarte.txt`. Der Funkspruch ist Teil des alten Empfangstests.
 
-- **Denkanstoß** – Wenn ich die Schritte beim Senden aufschreibe, welcher davon muss beim Empfang als Erstes wieder rückgängig gemacht werden?
-- **Methodenhinweis** – Versucht in CyberChef zuerst „From Base64“. Verschiebt dann jeden Buchstaben um die gefundene Zahl zurück.
+- **Denkanstoß** – Welcher Schritt kam beim Senden ganz zuletzt? Beginnt beim Empfang damit.
+- **Methodenhinweis** – Sucht mit grep nach der Empfangszeit in telegramm.txt. Vergleicht RX und Kanal. Nur die letzte Spalte in CyberChef mit „From Base64“ decodieren. Verschiebt danach jeden Buchstaben um die Displayzahl zurück. Leerzeichen bleiben stehen.
 
-**Lösung.** [CyberChef](https://gchq.github.io/CyberChef/) liefert `QRWVWURP`. Caesar um drei zurück ergibt `NOTSTROM`. Base64 benötigt keinen geheimen Schlüssel. Caesar ist eine leicht zu brechende Verschlüsselung.
+**Lösung.** Kanal B, RX 41, 02/02. `UVJXVldVUlAgSURPTkg=` ergibt `QRWVWURP IDONH`. Drei zurück ergibt `NOTSTROM FALKE`. Base64 ist eine Codierung, Caesar eine einfache Verschlüsselung.
 
 **Nele**
 
-> NOTSTROM war bei uns das Stichwort für die große Übung am Westufer. Da musste jeder Handgriff sitzen. Ich hatte mir vor lauter Aufregung alle Durchwahlen auf die Hand geschrieben. Nach dem Händewaschen waren sie weg.
+> Falke! So hieß meine Gruppe. NOTSTROM war bei uns das Stichwort für die große Übung am Westufer. Da musste jeder Handgriff sitzen. Ich hatte mir vor lauter Aufregung alle Durchwahlen auf die Hand geschrieben. Nach dem Händewaschen waren sie weg.
 
 ### 5 · Am anderen Ufer · 7 min
 
-> Das ist der Blick vom Brückenkopf um 08:17:03. Rechts oben seht ihr den weißen Punkt. Solange der leuchtet, liefert die Kamera ein Bild. Wenn ich hier am Bildschirm die Helligkeit hochdrehe, seh ich bloß meinen eigenen Pulli.
+> Zwei Kontrollbilder von 08:17:03. Findet in standorte.txt bei der Schranke die Partnerkamera und hier in kameraring.txt die zugehörige Datei. Das sind schematische Nachtbilder. Der weiße Punkt heißt, dass die Kamera noch Daten liefert.
 >
-> Unten am Bildrand blendet die Leitstelle den Namen des Gebäudes ein, das gerade Vorrang hat. Kriegt ihr den Namen lesbar? Ich brauch noch die Zahl der großen, hellen Fenster in der obersten Reihe. Ist da eins dabei, das anders aussieht?
+> Welches Gebäude hat Vorrang? Wie viele große, helle Fenster sind in der obersten Reihe? Gebt auch die Feldkennung oben im Bild an. Was fällt euch an der Reihe auf?
 
-**Material.** `monitor.png` ist ein simuliertes Kamerabild mit 960 × 540 Pixeln und 16 Bit Graustufen. Die Szene nutzt die Werte 0, 7, 14, 21 und 28 von 65535. Nur die Kontrolllampe erreicht 65535. Die heruntergeladene PNG direkt öffnen, denn bei einem Screenshot oder einer Umwandlung in 8 Bit gehen die Unterschiede verloren. Die Messdaten enthalten Fassaden, Fenster, Reflexionen und eine Statuszeile. [Kontrollansicht für die Lehrkraft](lehrkraft/tonwerte.png).
+**Material.** `monitor.png` und `display.png` sind 16-Bit-Graustufenbilder. Die Szene belegt nur Werte von 0 bis 28, die Kontrolllampe 65535. Screenshots zerstören die Information. [Kontrollansicht](lehrkraft/tonwerte.png).
 
-- **Denkanstoß** – Der Punkt rechts oben ist weiß. Seid ihr sicher, dass der Rest überall gleich schwarz ist?
-- **Methodenhinweis** – Öffnet die Originaldatei in GIMP und behaltet 16 Bit bei. Setzt unter „Farben → Werte“ den weißen Eingabewert von 255 auf 1. Bestätigt mit OK und wiederholt den Schritt mit einem Weißwert um 28.
+- **Denkanstoß** – Der Punkt rechts oben ist weiß. Ist der Rest wirklich überall gleich schwarz? Holt das Original.
+- **Methodenhinweis** – Öffnet die PNG in GIMP, behaltet 16 Bit. Farben → Werte, nichtlinear, Gamma 1. Auf der Skala 0–255 den weißen Eingabewert von 255 auf 1 setzen, OK. Erneut öffnen und jetzt auf 28 setzen. Bei einer anderen Skala die Hilfekarte holen.
 
-**Lösung.** In [GIMP](https://docs.gimp.org/3.0/de/gimp-tool-levels.html) unter „Farben → Werte“ mit nichtlinearen Werten arbeiten. Auf der Skala von 0 bis 255 zunächst die Eingabegrenzen 0 und 1 einstellen, mit OK bestätigen und den Dialog erneut öffnen. Nun die Grenzen 0 und 28 wählen. Gamma jeweils bei 1 belassen. Die Antwort lautet `KLINIK 6`. Auch `Krankenhaus 6` annehmen. Den Teams kurz Zeit lassen, das kleinere Fenster zu entdecken. Die sichtbaren Fenster belegen, dass dort Licht brannte. Die Herkunft des Stroms lässt sich am Bild allein nicht ablesen.
+**Lösung.** WEST-04 gehört zu WEST-02. `monitor.png` zeigt `KLINIK 6 R42` und ein kleines Fenster. Das Licht belegt keine bestimmte Stromquelle.
 
 **Nele**
 
@@ -397,7 +396,7 @@ Im Archiv erscheinen `telegramm/` und `westufer/`.
 
 ```text
 STADTARCHIV    Sicherung abgeschlossen
-               speicher.bin    4 096 Byte
+               speicher.bin    131 072 Byte
 ```
 
 ### 6 · Was nach dem Abschalten blieb · 8 min
@@ -406,29 +405,20 @@ STADTARCHIV    Sicherung abgeschlossen
 >
 > Zum Glück hat der Ersatzrechner noch eine Kopie gesichert. Ich hab mir speicher.bin als Hexdump angesehen. Erst dachte ich, da stehen nur Zahlen. Dann hab ich mitten zwischen den Punkten ein paar Buchstaben entdeckt. Die IT hat mir noch handbuch.txt dazugelegt.
 >
-> Welcher Vorgang passt zu unserem Funkspruch und dem Bild vom Westufer? Schickt mir seine ID und den letzten Status, den ihr für ihn belegen könnt.
+> Welche ID verbindet den Plan aus dem Funkspruch mit dem Ziel auf dem Kontrollbild? Schickt mir den letzten belegten Status dieser ID samt Uhrzeit. Was können wir Ben über eine spätere Löschung sagen?
 
-**Material.** In der Hexdump-Ansicht der 4 KiB großen Datei `speicher.bin` sind zehn ASCII-Zeichenfolgen zu finden. Die Reihenfolge im Speicher entspricht der Belegung freier Plätze. Zeitstempel innerhalb der Meldungen geben die tatsächliche Reihenfolge an. Zwei Vorgänge haben denselben Plan, zwei dasselbe Ziel. `handbuch.txt` zeigt an einem neutralen Beispiel, wie sich Bytes und Zeichen im Hexdump entsprechen.
+**Material.** `speicher.bin` hat 128 KiB mit 89 lesbaren Blöcken aus zwölf Vorgängen und Systemmeldungen. `handbuch.txt` erklärt Hexdump und die Herkunft der Daten.
 
-- **Denkanstoß** – In der Textspalte sind mir ein paar Buchstaben aufgefallen. Wie nennt man eine ganze Folge von Zeichen auf Englisch? Schaut euch auch das Beispiel in handbuch.txt an.
-- **Methodenhinweis** – Holt die Originaldatei mit get speicher.bin und öffnet tools cyberchef. Zieht die Datei in Input. Sucht unter Operations nach „Strings“ und zieht die Operation ins Rezept. Vergleicht PLAN und ZIEL mit euren beiden Funden. Welche STATUS-Meldung derselben ID hat die späteste Uhrzeit?
+- **Denkanstoß** – Wie nennt man eine Zeichenfolge auf Englisch? Sucht die IDs zu euren beiden Funden getrennt. Wo überschneiden sich die Listen?
+- **Methodenhinweis** – Holt mit get speicher.bin die Kopie und öffnet tools cyberchef. Datei in Input ziehen, „Strings“ ins Rezept ziehen. Sucht nach PLAN und ZIEL und dann nach der gemeinsamen ID. Vergleicht die Uhrzeiten aller STATUS-Zeilen dieser ID.
 
-**Lösung.** [CyberChef](https://gchq.github.io/CyberChef/) mit „Strings“ direkt auf die Binärdatei anwenden oder die Textspalte in HexEd.it lesen. Nur `K8` verbindet das Wort aus Spur 4 mit dem Ziel aus Spur 5. Für K8 ergibt sich zeitlich sortiert folgende Folge (Abstände gekürzt).
-
-```text
-08:16:54 | ID: K8 | INPUT: LASTGRENZE
-08:17:02 | ID: K8 | STATUS: AKTIV
-08:17:03 | ID: K8 | PLAN: NOTSTROM | ZIEL: KLINIK | LICHT: AUS
-08:17:07 | ID: K8 | STATUS: RUHEMODUS
-```
-
-Antwort `K8 RUHEMODUS`. B4 betrifft das Depot, L2 eine frühere Prüfung der Klinik. Die letzte gespeicherte Zeile gehört zu B4. Der Auszug belegt den gemeldeten Zustand von K8 um 08:17:07. Über spätere Vorgänge sagt er nichts aus.
+**Lösung.** Nur K8 hat um 08:16:55 den Plan NOTSTROM und um 08:16:58 das Ziel KLINIK. Nach BEREIT und AKTIV lautet der letzte Eintrag `K8 RUHEMODUS 08:17:07`. Die Kopie belegt weder Vollständigkeit noch spätere Vorgänge.
 
 **Nele**
 
-> Ruhemodus. Gut. Damit kann ich Ben schon mal zurückrufen.
+> Ruhemodus. Das ist der letzte Eintrag für K8. Was danach mit dem Speicher passiert ist, können wir Ben damit noch nicht sagen.
 >
-> Die Haustechnik von der Klinik hat sich auch gemeldet. Die haben den ganzen Morgen über Strom gehabt. Ich wollte gerade fragen, wie knapp es war, da kam die Messkurve vom Netzbetreiber. Schaut mal.
+> Die Haustechnik der Klinik fragt, wie knapp es war. Jetzt kommt die Messung des Netzbetreibers. Die hatte die Steuerung heute Morgen nicht. Was fällt euch auf?
 
 ```text
 NETZBETREIBER FALKENBRÜCK   Messstelle West / eigener Messkreis
@@ -438,9 +428,9 @@ NETZBETREIBER FALKENBRÜCK   Messstelle West / eigener Messkreis
 Grenzwert  95 %
 ```
 
-> Moment mal. Um 08:16:54 hat K8 die Warnung „Lastgrenze“ bekommen. Da lag die Last bei 61 Prozent. Die Grenze ist 95. Woher kam dann der Alarm?
+> Welchen Wert hat der Netzbetreiber um 08:16:54 gemessen? Schaut im Speicher nach QUELLE. Kam die Warnung von einem Messwert oder von der Vorhersage?
 >
-> Wartet. Auf eurem Foto fährt doch kurz vorher der Wartungswagen vom Hof. Ich seh mal nach, was die uns da aufgespielt haben.
+> Auf eurem Foto fährt kurz davor der Wartungswagen vom Hof. Ich frag die Werkstatt. Ben hat schon den Stift in der Hand.
 
 ## Dritter Akt · Die zweite Uhr
 
@@ -448,38 +438,33 @@ Grenzwert  95 %
 
 > Die Werkstatt hat angerufen. Bei der Wartung hat LUMA eine Konfigurationsdatei (.cfg) geladen. Sie legt fest, woher LUMA die Messwerte bekommt.
 >
-> Zwei Dateien lagen auf dem Wagen, eine auf dem Reservegerät. Auf dem Empfangsbeleg in leitstelle.txt steht statt des Dateinamens die Prüfsumme.
+> Der Steuerrechner war hin. Die Werkstatt hat einen Rechner aus dem Schulungsraum eingebaut. Dort waren die Ausgänge vom Netz getrennt. Hier hängen sie am Stadtnetz! Die Sicherung hat alle sechs Profile in denselben Ordner gepackt. Auf dem Empfangsbeleg in leitstelle.txt fehlt das Ende der Prüfsumme.
 >
-> In allen drei Dateien steht WESTUFER. So hieß unsere Übung! Über den Textkanal der Übung schickten uns die Ausbilder Nachrichten. Die erschienen im selben Meldungsfenster wie heute „Nele, du hast die Küche mitgezählt.“
+> WESTUFER, so hieß unsere Übung. Über den Textkanal der Übung schrieben uns die Ausbilder ins selbe Meldungsfenster, in dem heute „Nele, du hast die Küche mitgezählt.“ stand. Für spätere Kurse haben sie den Schluss als kurzen Systemtest digitalisiert, mit Funkrätseln und Text.
 >
-> Könnte der Satz von damals sein? In handbuch.txt steht der Ablauf. Welche Datei hat LUMA geladen? Wann müsste die Übungsnachricht laut eurer Rechnung erscheinen?
+> Welche Datei wurde geladen? Ergänzt die acht fehlenden Hexziffern und berechnet die Uhrzeit des Satzes mit Sekunden. In handbuch.txt steht der Ablauf. Die Klinik hat versorgung.csv geschickt. Was können wir davon auf Sendung sagen?
 
-**Material.** `leitstelle.txt` enthält den Empfangsbeleg und die Messwerte des Netzbetreibers. `handbuch.txt` erklärt Konfigurationsdateien, SHA-256 und den Textkanal der Übung WESTUFER. Die Beispielwerte gehören zu einem Bildschirm. Die beiden Übungsprofile unterscheiden sich nur bei der Wartezeit. Für den Hashvergleich die unveränderten Dateien verwenden. Beim Kopieren aus einem Textfenster kann das letzte Zeilenende verloren gehen.
+**Material.** `leitstelle.txt`, `versorgung.csv`, `handbuch.txt` und sechs Profile. Nur Kopien mit unveränderten Zeilenenden verwenden. Die 56 sichtbaren Stellen reichen zur eindeutigen Zuordnung innerhalb dieser sechs Kandidaten. Das ist kein vollständiger Integritätsnachweis.
 
 | Datei | TEST | Wartezeit | Bedeutung |
-|---|---|---|---|
-| `nord.cfg` | 0 | 14 s | Livebetrieb, Wartezeit ohne Wirkung |
-| `sued.cfg` | 1 | 14 s | Übung beginnt um 08:16:54 |
-| `reserve.cfg` | 1 | 30 s | Übung würde erst um 08:17:10 beginnen |
+|---|---:|---:|---|
+| `nord.cfg` und `park.cfg` | 0 | 14 bzw. 30 s | Livebetrieb, Wartezeit ohne Wirkung |
+| `sued.cfg` und `ost.cfg` | 1 | 14 s | Beide würden um 08:16:54 starten |
+| `hafen.cfg` | 1 | 20 s | Beginn um 08:17:00 |
+| `reserve.cfg` | 1 | 30 s | Beginn um 08:17:10 |
 
-- **Denkanstoß** – Auf dem Beleg steht die Uhrzeit der Leitstelle. Im Ablauf der Übung steht am Anfang eine Null. Was muss passieren, bevor diese zweite Uhr losläuft?
-- **Methodenhinweis** – Holt die .cfg-Dateien einzeln mit get DATEINAME. Öffnet tools cyberchef und zieht jeweils die Datei in Input. Wählt „SHA2“ mit 256 Bit und vergleicht alle 64 Zeichen mit dem Beleg. Lest im passenden Profil TEST und START_NACH_SEKUNDEN. Rechnet ab dem Empfang erst bis zum Übungsstart und dann bis zur Anzeige der Übungsnachricht.
+- **Denkanstoß** – Welche Profile passen zeitlich? Wie erkennt ihr bei gleicher Startzeit die tatsächlich empfangene Datei? Die zweite Uhr zählt erst ab Beginn des Ausschnitts.
+- **Methodenhinweis** – Mit get DATEINAME die passenden .cfg-Dateien einzeln holen. In tools cyberchef jede Originaldatei in Input ziehen, „SHA2“ mit 256 Bit. Vergleicht alle 56 lesbaren Zeichen und übernehmt die letzten acht vom passenden Ergebnis. Rechnet Empfang plus Wartezeit plus Zeit bis zum Öffnen des Textkanals.
 
 **Lösung in drei Schritten**
 
-1. `sued.cfg` stimmt mit dem unabhängig gesicherten SHA-256-Wert überein. Das Team kann zur Dokumentation die ersten und letzten vier Zeichen festhalten. Zum Vergleichen sind alle 64 Stellen nötig.
-2. Zu 08:16:40 kommen 14 Sekunden aus dem Profil und 12 Sekunden aus dem Handbuch. Ergebnis `sued.cfg 08:17:06`. Für die Reserve ergäbe sich 08:17:22. Der bereits bekannte Zeitpunkt dient als Gegenprobe. Die Rechnung kann im Logbuch festgehalten werden.
-3. Der Netzbetreiber meldet 61 Prozent statt der kritischen 95 Prozent. Der Speicher zeigt die Reaktion auf die eingespielte Warnung. Damit lässt sich der Ablauf erklären. Der Vergleich der Dateien allein verrät noch nicht, wer das Profil ausgewählt hat.
-
-```text
-9ac3852fce9309d87023031a5f705a6e4bd6e91eb5fcd5ae1d36575df05104a9
-```
+1. `sued.cfg` passt als einzige Datei zum lesbaren Teil. SHA-256 ergibt `f32e9174e9fe85edf8613e5ed6b539865fbacd3fe83624773b8de3ed8cea220b`.
+2. 08:16:40 + 14 s + 12 s ergibt `sued.cfg 8cea220b 08:17:06`. Für die Reserve ergäbe sich 08:17:22.
+3. Der Netzbetreiber meldet 61 Prozent statt 95. Der Netzwächter nennt als Quelle den Messwert. Die Übung ersetzte die Messdaten. Die feste Schutzschaltung reagierte auf die eingespielte Last. Die Prüfsumme allein verrät nicht, wer die Datei ausgewählt hat.
 
 **Nele**
 
-> Ich hab die Prüfsumme noch mal verglichen. Es war sued.cfg. Damit hat LUMA die Lastwarnung aus der Übung bekommen. Und weil die Anlage am Stadtnetz hing, gingen draußen die echten Laternen aus.
->
-> Ich hab die beiden Uhren auf der Rückseite vom Dienstplan nebeneinandergeschrieben. Um 08:16:40 kam die Datei an. Vierzehn Sekunden später fing die Übung an. Schaut mal, wie genau das passt.
+> Der Beleg ist wieder vollständig. Ben wartet. Was erklärt den Alarm und welche Meldung kam zuerst? Sammelt zwei Belege und eine offene Frage. Mit bericht könnt ihr schreiben. Mit sendung hört ihr anschließend Bens Fassung, auch ohne Entwurf.
 
 *Auf dem Bildschirm stehen die beiden Zeitreihen nebeneinander.*
 
@@ -491,23 +476,23 @@ Grenzwert  95 %
 +00:13     08:17:07    K8 wechselt in den Ruhemodus
 ```
 
-> Sogar der Ruhemodus stimmt auf die Sekunde. Der Satz könnte also von damals sein. Aber wer hat ihn geschrieben? Ich würd zu gern wissen, ob die meinen ersten Dienst noch irgendwo auf Band haben.
+> Ich habe die Uhrzeiten verglichen. Das Übungsprofil lief auf dem Ersatzgerät am echten Netz. Es lieferte dem Netzwächter die alte Lastwarnung. Die Schutzschaltung reagierte darauf und trennte die Laternen.
 >
-> Ben ist dran. Er hat mich gerade gefragt, ob er wieder „nach Angaben einer Mitarbeiterin“ sagen soll. Ich hab ihm erst mal die Uhrzeiten durchgegeben. Wenn ihr mögt, könnt ihr ihm für die nächste Sendung noch ein paar Zeilen schreiben.
+> Mit dem Textkanal passt es auf die Sekunde. Aber wer hat den Satz geschrieben? Ich würd zu gern wissen, ob die meinen ersten Dienst noch irgendwo auf Band haben.
 
 #### Die Meldung für Radio Falkenbrück
 
-Nach Bens Korrektur können die Teams mit `bericht` einen freiwilligen Beitrag für die nächste Sendung entwerfen. Drei bis vier Sätze, zwei Belege aus verschiedenen Quellen und eine offene Frage dienen als Anregung. Dafür sind bis zu vier der vierzehn Minuten vorgesehen. Der Text bleibt lokal. Auch ein leerer Entwurf blockiert keine Funktion. Bens Korrektur folgt unabhängig vom Entwurf immer auf die Rechnung.
+Vor Bens Korrektur können die Teams mit `bericht` drei bis vier Sätze mit zwei Belegen und einer offenen Frage entwerfen. Mit Esc zurück, dann `sendung`. Auch ohne Entwurf geht es mit `sendung` direkt weiter. Der Text bleibt lokal und lässt sich später ändern.
 
 **Mögliche Fassung für die Lehrkraft**
 
-> „In Falkenbrück ist heute Morgen eine Übung im laufenden Stromnetz gestartet. Die Prüfsumme der Leitstelle bestätigt, dass das Übungsprofil geladen war. Obwohl der Netzbetreiber nur 61 Prozent Auslastung gemessen hat, bekam LUMA eine Warnung und schaltete die Straßenbeleuchtung ab, um die Klinik zu versorgen. Wie die Übungsdatei ins Stadtnetz gelangt ist, wissen wir noch nicht.“
+> „In Falkenbrück ist heute Morgen eine Übung im laufenden Stromnetz gestartet. Zum lesbaren Teil der Prüfsumme passt von den sechs Dateien nur ein Übungsprofil. Obwohl der Netzbetreiber nur 61 Prozent Last maß, löste der eingespielte Messwert die Schutzschaltung aus. Die Küchenzeile erschien drei Sekunden nach dem Lichtausfall. Wer sie schrieb, ist noch offen.“
 
 **Zurück in der Leitstelle**
 
-> **Ben, auf Sendung** — „Und noch eine Korrektur in eigener Sache. Wir haben vorhin berichtet, LUMA habe sich vor dem Ausfall an eine Mitarbeiterin gewandt. Die Nachricht erschien drei Sekunden danach. Eine Übung im laufenden Stadtnetz hatte den Alarm ausgelöst. Wer den Satz geschrieben hat, wissen wir bisher nicht.“
+> **Ben, auf Sendung** — „Und noch eine Korrektur in eigener Sache. Wir haben vorhin berichtet, LUMA habe sich vor dem Ausfall an eine Mitarbeiterin gewandt. Die Nachricht erschien drei Sekunden danach. Die Schutzschaltung reagierte auf einen Messwert aus einer Übung. Für eine persönliche Nachricht der KI haben wir keinen Beleg. Wer den Satz geschrieben hat, wissen wir bisher nicht.“
 >
-> **Nele** — „Da hört ihr's. Drei Sekunden. Und wisst ihr, was Ben noch gehört hat? Diesen dumpfen Schlag, kurz bevor ich was gesagt hab. Ich hab eben unter den Tisch geschaut. Da liegt meine Maus.“
+> **Nele** — „Wir haben am Ersatzplatz die Laternen von Hand wieder eingeschaltet. Die Klinik hatte durchgehend Strom. LUMA bleibt offline, das Profil ist gesperrt. Vor dem Neustart prüfen zwei Leute gemeinsam die Datenquelle und die Ausgänge. Und wisst ihr, was Ben noch gehört hat? Diesen dumpfen Schlag, kurz bevor ich was gesagt hab. Ich hab eben unter den Tisch geschaut. Da liegt meine Maus.“
 
 Nele öffnet das Fenster einen Spalt. Der Nebel hat sich vom Fluss zurückgezogen. Auf der anderen Seite der Brücke erkennt sie jetzt mit bloßem Auge die sechs hohen Fenster der Klinik. Am kleinen Fenster daneben steht jemand mit einer Tasse in der Hand.
 
@@ -529,16 +514,16 @@ Die Teams erhalten `rueckkanal/` und `belege/`. In beiden Ordnern steht auf dem 
 
 ### 8 · Die Spur im Pfeifen · 5 min, optional
 
-> Hört sich an, als würde jemand mit einer Gabel über einen Teller fahren. Ihr könnt die Lautsprecher ruhig auslassen.
+> Hört sich an, als würde jemand mit einer Gabel über einen Teller fahren. Lasst die Lautsprecher ruhig aus. Die alten Geräte zeigten die Töne auf einem kleinen Bildschirm.
 >
-> Früher hatten wir für diese Töne ein kleines Gerät mit einem Bildschirm. Wenn der Wagen sich angemeldet hat, konnte man darauf die Kennung ablesen. Ein Buchstabe und eine Ziffer. Welche Funkkennung gehört zu unserem Wagen?
+> Auf der Karte sind drei Anmeldungen hintereinander. Welche Funkkennung gehört laut vorgang.txt zu unserem Wartungswagen? Ein Buchstabe und eine Ziffer.
 
-**Material.** `vorgang.txt` ordnet den Mitschnitt dem aktuellen Vorgang zu. `rueckkanal.wav` enthält 3,25 Sekunden Mono-PCM mit 44,1 kHz und 16 Bit. Je 0,25 Sekunden bilden eine Spalte. Schmale Tonbänder um 600 bis 3000 Hz ergeben zwei Zeichen. Eine Viertelsekunde Abstand trennt die Zeichen. [Spektrogramm als Reserve](lehrkraft/spektrum.png).
+**Material.** `rueckkanal.wav` enthält 20 Sekunden Mono-PCM mit 44,1 kHz. Die Positionen in `vorgang.txt` zählen ab Dateibeginn. [Kontrollansicht](lehrkraft/spektrum.png).
 
-- **Denkanstoß** – Auf dem Bildschirm liefen die hohen Töne oben durch und die tiefen unten. Wie sähe das bei unserem Pfeifen aus?
-- **Methodenhinweis** – Wechselt in Audacity im Spurmenü zum Spektrogramm. Wählt eine lineare Frequenzskala bis 4000 Hz, zieht die Spur höher und zeigt die ganze Aufnahme auf einmal an.
+- **Denkanstoß** – Auf dem Bildschirm liefen hohe Töne oben, tiefe unten. Wo müsste die Anmeldung unseres Wagens stehen?
+- **Methodenhinweis** – In Audacity im Spurmenü Spektrogramm wählen. Lineare Frequenzskala bis 4000 Hz. Die Spur höher ziehen. Den Abschnitt aus vorgang.txt markieren und auf die Auswahl zoomen.
 
-**Lösung.** Im [Audacity-Spektrogramm](https://manual.audacityteam.org/man/spectrogram_view.html) wird `M7` lesbar. Die Position eines Tons in der Zeit bildet die waagerechte Achse, seine Frequenz die senkrechte. Abspielen ist überflüssig.
+**Lösung.** M9, M7, M2. Für FB-1211-0640 ist nur der Abschnitt 8,50 bis 11,75 s relevant, also `M7`. Waagerecht läuft die Zeit, senkrecht die Frequenz.
 
 **Nele**
 
@@ -546,18 +531,16 @@ Die Teams erhalten `rueckkanal/` und `belege/`. In beiden Ordnern steht auf dem 
 
 ### 9 · Die Rückseite der Quittung · 7 min, optional
 
-> Die Wartung meint, sie hätte den Fehler schon heute früh auf der Quittung vermerkt. Bei mir geht bloß ein Bild von einem Schraubenschlüssel auf. Ausgedruckt ist er ungefähr so groß wie mein Daumennagel.
+> Auf der Werkstattkarte geht bei mir bloß ein Schraubenschlüssel auf. Das alte Programm hat die Belege direkt ans Vorschaubild gehängt. Laut Werkstatt steht unser Fehler schon seit heute früh auf einer der fünf Quittungen.
 >
-> Heute waren zwei Einsätze. Die Nummer von unserem steht auf dem Deckblatt. Könnt ihr mir den Fehler und die Bandnummer vom passenden Beleg durchgeben?
+> Für den Import brauche ich die Startadresse des ZIP-Archivs, gezählt ab null. Gebt sie dezimal oder als Hexzahl mit 0x an. Welcher Fehler und welche Bandnummer gehören zum Vorgang auf dem Deckblatt vorgang.txt?
 
-**Material.** `beleg.png` enthält ein 128 × 128 Pixel großes Symbol und dahinter ein vollständiges ZIP mit zwei komprimierten Belegen. `formate.txt` ergänzt die Tabelle aus Spur 3 um das PNG-Ende und den ZIP-Anfang. `vorgang.txt` enthält die gesuchte Nummer.
+**Material.** `beleg.png` enthält eine 512 × 512 Pixel große Vorschau und ein ZIP mit fünf komprimierten Belegen. `formate.txt` ergänzt die Signaturen um PNG-Ende und ZIP-Anfang.
 
-- **Denkanstoß** – Vorhin habt ihr nachgesehen, wie ein Bild anfängt. Woran erkennt man eigentlich, wo es aufhört?
-- **Methodenhinweis** – Sucht in HexEd.it nach den letzten acht PNG-Bytes. Vergleicht die nächsten vier mit der Tabelle. Speichert den Teil ab dem ersten ZIP-Eintrag bis zum Dateiende als `fund.zip`.
+- **Denkanstoß** – Woran erkennt ihr, wo ein Bild aufhört? Zwei Belege können denselben Fehler haben.
+- **Methodenhinweis** – In HexEd.it nach den letzten acht PNG-Bytes aus formate.txt suchen. Adresse des direkt folgenden ersten ZIP-Bytes ablesen, etwa 0x1F für 31. Ab diesem Byte bis zum Dateiende als fund.zip speichern und entpacken. Vergleicht die vollständige Vorgangsnummer.
 
-**Lösung.** Direkt hinter `49 45 4E 44 AE 42 60 82` beginnt `50 4B 03 04`. In [HexEd.it](https://hexed.it/) den Vorspann in einer Arbeitskopie entfernen und das ZIP entpacken. Falls die Bedienung stockt, eine Kopie in `fund.zip` umbenennen und mit [7-Zip](https://www.7-zip.org/) öffnen. Das Archivprogramm kann den PNG-Vorspann überspringen. Die Grenze kann im Logbuch belegt werden.
-
-`beleg_51.txt` betrifft eine andere Prüfung. Nur `beleg_52.txt` gehört zu `FB-1211-0640` um 08:16:40. Antwort `PROFIL VERWECHSELT 17`. Die Bestätigung von 08:16:40 und der nachträgliche Fehlervermerk um 08:23:11 sind zeitlich zu unterscheiden.
+**Lösung.** Bei 173068 (0x2A40C) beginnt `50 4B 03 04`. Falls der Zuschnitt stockt, eine Kopie als ZIP mit 7-Zip öffnen. Die Adresse bleibt erforderlich. Nur Beleg 52 gehört zu FB-1211-0640. Übernahme 08:16:40, Fehlervermerk 08:23:11. Antwort `173068 PROFIL VERWECHSELT 17`.
 
 **Nele**
 
@@ -565,7 +548,7 @@ Die Teams erhalten `rueckkanal/` und `belege/`. In beiden Ordnern steht auf dem 
 
 **Sobald Kennung und Beleg vorliegen**
 
-> M7, Band 17. Gefunden. Da steht der 12. November 2018 drauf. Mein erster Montag in der Leitstelle.
+> M7, Band 17. Gefunden. Das ist das Original der zwanzigminütigen Übung. Auf dem Rechner sind nur die letzten dreizehn Sekunden als Test gelandet. Hier auf dem Band steht auch, wer damals geschrieben hat. Da steht der 12. November 2018 drauf. Mein erster Montag in der Leitstelle.
 >
 > An dem Morgen hat's in Strömen geregnet. Ich hatte die Schuhe auf die Heizung gestellt und bin auf Socken in den Schulungsraum. Auf einem von den Stühlen lag schon ein trockenes Paar. Meine Ausbilderin kam bei jedem Wetter mit dem Fahrrad. Die hatte für alles Ersatz dabei.
 >
@@ -579,25 +562,16 @@ Die Teams erhalten `rueckkanal/` und `belege/`. In beiden Ordnern steht auf dem 
 >
 > Ich schick euch brueckenbild.png und die Farbwerte der Bildpunkte in farbwerte.csv. In archivkarte.txt steht, wo ihr suchen müsst. In kursheft.txt erkennt ihr sogar noch meine Randnotiz.
 >
-> Mit welchen zwei Buchstaben hat die Kursleitung bei uns unterschrieben?
+> Welches Kürzel und welcher Kontrollbuchstabe gehören zu unserer Aufnahme? Schickt sie mit einem Leerzeichen dazwischen.
 
-**Material.** `brueckenbild.png` ist ein verlustfreies RGB-Bild mit 16 × 24 Pixeln. `archivkarte.txt` erklärt die Zählrichtung und ordnet den Funkplätzen Farben zu. `farbwerte.csv` enthält für jede Bildzeile alle drei Farbkanäle. In einem Texteditor öffnen oder mit Semikolon als Trennzeichen importieren. `kursheft.txt` zeigt an vier Beispielen den Zusammenhang zwischen geraden und ungeraden Farbwerten und dem letzten Bit. Darunter steht die ASCII-Tabelle für Großbuchstaben.
+**Material.** `brueckenbild.png` hat 24 × 24 Pixel. Die CSV enthält alle Kanäle als barrierearme Alternative. Jeder der acht Kursleitercodes steht neunmal im Bild. Mit der Pipette ohne Mittelung kann das Team einzelne Werte nachprüfen.
 
-- **Denkanstoß** – Schaut euch archivkarte.txt an. Wir haben die Funkkennung aus Spur 08 und die Bandnummer vom Beleg aus Spur 09. Welche davon verrät uns die Farbe und welche die Bildzeile?
-- **Methodenhinweis** – Sucht in farbwerte.csv die Zeile, die zu Bandnummer und Farbe passt. Nehmt von jedem der 16 Farbwerte nur das letzte Bit. Gerade Werte ergeben 0, ungerade 1. Lest von links nach rechts und vergleicht jeweils acht Bits mit der ASCII-Tabelle in kursheft.txt.
+- **Denkanstoß** – Schaut in archivkarte.txt. Was verrät die Funkkennung aus Spur 08 und was die Bandnummer aus Spur 09?
+- **Methodenhinweis** – Sucht in farbwerte.csv die Zeile für Band und Farbe. Gerade Werte ergeben 0, ungerade 1. Lest von links nach rechts und übersetzt drei Achtergruppen mit der ASCII-Tabelle in kursheft.txt.
 
-**Lösung.** M7 aus Spur 8 steht für Rot. Band 17 aus Spur 9 bezeichnet die siebzehnte Zeile, in einem Bildeditor mit Zählung ab null also y = 16. In der CSV die Zeile `17;Rot` suchen. Wer Zeit hat, prüft einzelne Pixel direkt mit der GIMP-Farbpipette ohne Mittelwertbildung.
+**Lösung.** M7 → Rot. Band 17 → Bildzeile 17 (y = 16 ab null). `grep 17;Rot farbwerte.csv` ergibt für die letzten Bits `01010010 01001000 01010001`. Antwort `RH Q`. Das Kürzel reicht nicht als Beleg. Erst Wortlaut und Zeitpunkt in der Abschrift bestätigen die Herkunft.
 
-```text
-34 35 34 35 34 34 35 34    34 35 34 34 35 34 34 34
- 0  1  0  1  0  0  1  0     0  1  0  0  1  0  0  0
-       01010010                    01001000
-          R                           H
-```
-
-Antwort `RH`. Das jeweils letzte Bit enthält die Botschaft. Diese Methode heißt LSB-Steganografie. Eine einzelne ungerade Zahl wäre kein Beweis für eine Botschaft. In der Abschrift prüfen, zu wem das Kürzel gehört.
-
-**Nach der Eingabe von `RH`**
+**Nach der Eingabe von `RH Q`**
 
 > **Nele** — „Ruth Hansen. Ich hab ihre Nummer noch im Telefon. Einen Moment, das Band läuft.“
 
@@ -605,11 +579,11 @@ Antwort `RH`. Das jeweils letzte Bit enthält die Botschaft. Diese Methode heiß
 STADTWERKE FALKENBRÜCK      FUNKPLATZ M7    BAND 17
 12.11.2018                  Übung Westufer
 Leitung                     RH / Ruth Hansen
-Textkanal                   Abschrift
+Textkanal                   Abschrift / Schlussausschnitt
 
-+00:00   SYSTEM    LASTGRENZE
-+00:04   RH        Nele, wie viele Fenster im Aufwachraum sind hell?
-+00:08   NV        Sieben.
+−00:35   RH        Nele, wie viele Fenster im Aufwachraum sind hell?
+−00:09   NV        Sieben.
++00:00   SYSTEM    LASTGRENZE / Beginn Systemtest
 +00:09   SYSTEM    STRASSENLICHT AUS
 +00:12   RH        Nele, du hast die Küche mitgezählt.
 +00:13   SYSTEM    RUHEMODUS
@@ -645,7 +619,7 @@ Nele schaut über den Fluss. In der Scheibe der Stationsküche kippt gerade der 
 
 Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuellen Spur. Spurnummer und die zugehörigen Beweisdateien ohne `auftrag.txt` stehen bereits darüber. Ein optionales Teamkürzel ersetzt Klarnamen. Drei freie Textfelder nehmen Methode, Beobachtung und Deutung auf. Mit Tab und Umschalt+Tab zwischen Feldern wechseln. Enter fügt einen Zeilenumbruch ein. Änderungen laufend zwischenspeichern. Esc kehrt zur Befehlszeile zurück. Die Leseansicht bleibt nach Esc in der Seitenleiste sichtbar und wechselt beim Ordnerwechsel zur aktuellen Spur. Alle bisherigen Einträge bleiben über den betreffenden Ordner erreichbar.
 
-`bericht` öffnet ab dem Hauptfallabschluss ein eigenes Textfeld mit Bens Notizzettel und denselben Tasten. Keine automatische Bewertung, keine Übermittlung. `export` lädt jederzeit eine UTF-8-Textdatei `LUMA-Logbuch.txt` mit optionalem Kürzel, den schon zugänglichen Spuren und ihrem Status, eigenen Notizen und einem gegebenenfalls vorhandenen Radiotext herunter. Keine Musterlösungen, Befehlsverläufe oder noch gesperrten Spuren exportieren.
+`bericht` öffnet ab der Redaktionspause ein eigenes Textfeld mit Bens Notizzettel und denselben Tasten. Keine automatische Bewertung, keine Übermittlung. `export` lädt jederzeit eine UTF-8-Textdatei `LUMA-Logbuch.txt` mit optionalem Kürzel, den schon zugänglichen Spuren und ihrem Status, eigenen Notizen und einem gegebenenfalls vorhandenen Radiotext herunter. Keine Musterlösungen, Befehlsverläufe oder noch gesperrten Spuren exportieren.
 
 | Spur / Datei | Methode | Beobachtung | Schlussfolgerung oder offene Frage |
 |---|---|---|---|
@@ -658,11 +632,12 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 > Welche beiden Funde überzeugen euch davon?  
 > Was würdet ihr noch nicht auf Sendung sagen?
 
-### Die letzten fünf Minuten
+### Die letzten zehn Minuten
 
-- **Zwei Minuten** für zwei kurze mündliche Befunde oder freiwillige Radiomeldungen. Danach die Vermutungen vom Stundenanfang ansehen. Welchen Satz von damals würden die Teams heute anders formulieren?
-- **Zwei Minuten** für einen Vergleich von Funkkarte und Bild vom Westufer. „Was musstet ihr beim Funk rückgängig machen? Was war im Bild schon die ganze Zeit da?“ Bei Bedarf die Begriffe Codierung, Verschlüsselung und Steganografie zuordnen. Das dunkle Bild veranschaulicht, wie man schwache Unterschiede aufspürt. Ob jemand sie absichtlich versteckt hat, bleibt offen.
-- **Eine Minute** für die mündliche Frage „Könnt ihr an der Prüfsumme erkennen, wer das Profil ausgewählt hat?“ Bei Bedarf mit `export` sichern und danach an gemeinsam genutzten PCs den lokalen Spielstand mit `reset` löschen.
+- Drei Minuten für zwei Radiotexte und den Vergleich mit Bens Korrektur. Was war zu welchem Zeitpunkt belegbar?
+- Zwei Minuten für Codierung, Verschlüsselung, Dateisignatur, Metadaten und versteckte Informationen. Als Gesprächskarten dienen die Beispiele in der [Lehrkraftanleitung](lehrkraft/README.md).
+- Vier Minuten für die Verantwortung. Wo liegt der Unterschied zwischen KI-Prognose, Messwert und fester Regel? Was belegt die Prüfsumme über die handelnde Person? Welche Prüfung hätte den Fehler verhindert? Welche Absicht hat das Radio unterstellt?
+- Eine Minute für `export` und auf geteilten Rechnern `reset`.
 
 ### Befundkarte
 
@@ -672,7 +647,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 > 08:16:40 · Wartung beendet. Auf dem Foto von WEST-04 ist der Wagen an der Schranke zu sehen.  
 > 08:16:54 · Erste Lastwarnung. Der Funkspruch ergibt nach dem Decodieren und Verschieben um DREI das Wort NOTSTROM.  
 > 08:17:03 · Straßenlicht aus. Das Kontrollbild zeigt die KLINIK mit sechs großen Fenstern und einem kleinen Küchenfenster. Nele kennt diesen Blick aus ihrer Ausbildung.  
-> 08:17:06 · Auf Neles Bildschirm steht „Nele, du hast die Küche mitgezählt.“  
+> 08:17 Uhr · Zeitpunkt noch zu berechnen. Auf Neles Bildschirm steht „Nele, du hast die Küche mitgezählt.“<br>
 > 08:17:07 · Der Vorgang K8 im Speicher meldet RUHEMODUS. Beim Netzbetreiber lag die Last zur Zeit der Warnung bei 61 Prozent.  
 > **Offen bleibt, welches Profil um 08:16:40 geladen wurde.**
 
@@ -680,7 +655,7 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 
 **Auslieferung.** Eine statische Anwendung mit HTML, CSS und JavaScript. Der veröffentlichbare Ordner `dist/` enthält `index.html`, die benötigten lokalen Ressourcen und die vorgesehenen Downloads. Alle Ressourcen relativ zum Anwendungsordner adressieren, damit auch ein Link wie `https://schule.example/informatik/luma/` funktioniert. Die Schule benötigt weder Serverlogik noch eine installierte Laufzeit auf den Schülerrechnern. Referenz sind aktuelle Desktopbrowser unter Windows. Keine Accounts, zentrale Abgabe, Telemetrie oder externe Schrift- und Skriptdienste. Analysewerkzeuge sind die einzige vorgesehene Nutzung externer Angebote.
 
-**Inhalte und Dateien.** Auftrag, Dateiliste, zwei Hinweise, Lösung, Einzelantwort und Übergänge je Spur getrennt von der Darstellung pflegen. Die 33 Dateien der zehn Spuren sowie `fall/probe.txt` bytegetreu bereitstellen. Auf dem Webserver bei Bedarf eine neutrale Endung für den Transport verwenden und beim Download den ursprünglichen Namen setzen. Die Dateinamen im Terminal bleiben unverändert. Weder `KONZEPT.md`, `lehrkraft/`, die Gesamt-ZIP noch das alle Spuren verratende `Hilfen.html` ausliefern. `fall/Logbuch.txt` ist nur die Papieralternative. Das Spiel erzeugt seinen Export selbst. Die Oberfläche steuert die Freigaben. Wer gezielt die statischen Dateien oder den Quelltext untersucht, kann spätere Inhalte finden. Das Spiel ist für eine unbenotete Ermittlung gedacht.
+**Inhalte und Dateien.** Auftrag, Dateiliste, zwei Hinweise, Lösung, Einzelantwort und Übergänge je Spur getrennt von der Darstellung pflegen. Die 42 Dateien der zehn Spuren sowie `fall/probe.txt` bereitstellen. Bei den zehn Aufträgen entfallen im Web die Unterrichtsnotizen. Im Web erhalten mehrfach vorkommende Downloadnamen die Spurnummer. Der Server liefert die Kopien und komprimierten Abschnitte mit neutraler Dateiendung aus. Die Dateinamen im Terminal bleiben unverändert. Weder `KONZEPT.md`, `lehrkraft/`, die Gesamt-ZIP noch das alle Spuren verratende `Hilfen.html` ausliefern. `fall/Logbuch.txt` ist nur die Papieralternative. Das Spiel erzeugt seinen Export selbst. Die Oberfläche steuert die Freigaben. Wer gezielt die statischen Dateien oder den Quelltext untersucht, kann spätere Inhalte finden. Das Spiel ist für eine unbenotete Ermittlung gedacht.
 
 **Sitzung.** Je Browserprofil und Anwendungspfad einen versionierten lokalen Spielstand führen. Nach jeder Änderung gelöste Spuren, aktuellen Ordner, Nachtragsstatus, Leseposition, bisherige Nachrichten, Entwürfe und Einstellungen speichern. Nach Neuladen zunächst `weiter` und `reset` anbieten, ohne private Notizen anzuzeigen. Bei blockiertem Speicher im Arbeitsspeicher weiterspielen und auf den Verlust beim Neuladen sowie `export` hinweisen. Bei unbekanntem Speicherformat verständlich auf das Problem hinweisen und vor dem Zurücksetzen bestätigen lassen. Beim Zurücksetzen nur den eigenen Spielstand löschen, den angezeigten Verlauf und die Eingabehistorie leeren und zum Startbildschirm zurückkehren. Freitext, Dateiinhalte und Befehle immer als Text darstellen.
 
@@ -689,11 +664,11 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 ### Abnahme der Webanwendung
 
 - [ ] Über einen Unterpfad starten. Am Beamer Prolog und Tutorial ohne Fortschritt durchlaufen. Am Team-PC allein mit der Tastatur von `start` bis zum Abspann kommen. Bei 1366 × 768 und vergrößerter Schrift bleiben Eingabe und Hinweise erreichbar.
-- [ ] Für jede Spur richtige Eingaben, erlaubte Varianten, falsche Antworten und fehlende Bestandteile testen. `solve 08:17:04` muss in Spur 1 scheitern, `solve png 3` in Spur 3 gelingen. Weder Fehler noch Hinweise ändern den Fortschritt.
+- [ ] Für jede Spur richtige Eingaben, erlaubte Varianten, falsche Antworten und fehlende Bestandteile testen. `solve 08:17:04` muss in Spur 1 scheitern, `solve png c7c0 3` in Spur 3 gelingen. Weder Fehler noch Hinweise ändern den Fortschritt.
 - [ ] Alle acht Kombinationen der drei Reihenfolgeentscheidungen prüfen. Kein verfrühter Zugriff über `ls`, `cd`, Tab, `status`, `cat`, `get` oder `hint`. Bereits gelöste Spuren und Wiederholungen dürfen keinen Übergang verdoppeln.
 - [ ] Zwei komplette Durchläufe testen. Einer kommt ohne Logbuch, Bericht und Kürzel bis zum Abspann. Der andere enthält Umlaute und mehrzeilige Notizen. In beiden erscheint Bens Korrektur genau einmal. Der Nachtrag beginnt nur auf Eingabe.
 - [ ] Nach einer einzelnen gelösten Parallelspur, mitten in einer Szene, beim Bearbeiten eines Berichts und nach dem Hauptfall neu laden. Fortschritt und Texte prüfen. Fehlenden Browserspeicher, Abbruch von `reset` und bestätigtes Zurücksetzen testen.
-- [ ] `python3 lehrkraft/pruefen.py` überprüft das vorhandene Unterrichtsmaterial. Zusätzlich alle 34 über die Webanwendung heruntergeladenen Dateien mit ihren jeweiligen Originalen in `fall/` byteweise vergleichen. Die Materialprüfung allein bestätigt noch keine Browserfunktion.
+- [ ] `python3 lehrkraft/pruefen.py` überprüft das vorhandene Unterrichtsmaterial. Zusätzlich alle 43 Downloads mit ihren Vorlagen vergleichen, bei Aufträgen ohne Unterrichtsnotizen. Die Materialprüfung allein bestätigt noch keine Browserfunktion.
 
 ### Beim Probelauf auf die Geschichte achten
 
@@ -705,11 +680,11 @@ Alle Einträge sind freiwillig. `log` öffnet im Terminal die Notizen zur aktuel
 ### Vor dem ersten Unterrichtstest
 
 - [ ] Spiel unter einem Schülerkonto öffnen. Downloads, sichtbare Dateiendungen, Hilfen, Tastatursteuerung, Export, Neuladen und Löschen des Spielstands testen.
-- [ ] Alle Dateien über den tatsächlichen Downloadweg prüfen. EXIF, PNG-Anhang, Rotwerte und die SHA-256-Werte aller drei Profile dürfen sich nicht ändern. Für Rätsel 7 die Originaldateien direkt in CyberChef laden.
+- [ ] Alle Dateien über den tatsächlichen Downloadweg prüfen. EXIF, PNG-Anhang, Rotwerte und die SHA-256-Werte aller sechs Profile dürfen sich nicht ändern. Für Rätsel 7 die Originaldateien direkt in CyberChef laden.
 - [ ] GIMP und Audacity starten, Menübezeichnungen der installierten Version prüfen. Spektrogramm ohne Ton und auf dem Schulmonitor testen.
 - [ ] Links im Schulnetz prüfen. Nur die eigens erzeugten Spieldateien verwenden. Jimpl erfordert einen Upload. Für die lokale Variante Windows-Details vorab prüfen. [CyberChef](https://github.com/gchq/CyberChef) kann auch lokal bereitgestellt werden.
 - [ ] Papierlogbuch, Befundkarte für das Finale und Ausdrucke der Werkzeugansichten als Reserve vorbereiten. Bei Ausfall der Webtools die Ausdrucke zur Auswertung nutzen.
-- [ ] Ein unerfahrenes Testteam spielen lassen. Zeiten einschließlich Werkzeugwechsel und Protokoll messen. Falls die Gruppe bis Minute 51 noch nicht bei Spur 7 ist, das Bedienproblem notieren und die gemeinsame Auflösung vorbereiten. Beim nächsten Test zuerst die betroffenen Werkzeuge vorab öffnen.
+- [ ] Ein unerfahrenes Testteam spielen lassen. Zeiten einschließlich Werkzeugwechsel und Protokoll messen. Falls die Gruppe bis Minute 56 noch nicht bei Spur 7 ist, das Bedienproblem notieren und die gemeinsame Auflösung vorbereiten. Beim nächsten Test zuerst die betroffenen Werkzeuge vorab öffnen.
 
 
 ### Bedienung mit drei bis fünf Teams erproben

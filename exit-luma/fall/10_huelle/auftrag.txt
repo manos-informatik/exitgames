@@ -11,7 +11,8 @@ Ich schick euch brueckenbild.png und die Farbwerte der Bildpunkte in
 farbwerte.csv. In archivkarte.txt steht, wo ihr suchen müsst. In
 kursheft.txt erkennt ihr sogar noch meine Randnotiz.
 
-Mit welchen zwei Buchstaben hat die Kursleitung bei uns unterschrieben?
+Welches Kürzel und welcher Kontrollbuchstabe gehören zu unserer Aufnahme?
+Schickt sie mit einem Leerzeichen dazwischen.
 
 Antwortformat und freiwillige Notizen
-Zwei Buchstaben. Ihr könnt die beiden Bitfolgen ins Logbuch übernehmen.
+Kürzel und Kontrollbuchstabe, durch Leerzeichen getrennt.

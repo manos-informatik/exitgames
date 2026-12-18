@@ -4,18 +4,23 @@ Die Werkstatt hat angerufen. Bei der Wartung hat LUMA eine
 Konfigurationsdatei (.cfg) geladen. Sie legt fest, woher LUMA die Messwerte
 bekommt.
 
-Zwei Dateien lagen auf dem Wagen, eine auf dem Reservegerät. Auf dem
-Empfangsbeleg in leitstelle.txt steht statt des Dateinamens die Prüfsumme.
+Der Steuerrechner war hin. Die Werkstatt hat einen Rechner aus dem
+Schulungsraum eingebaut. Dort waren die Ausgänge vom Netz getrennt. Hier
+hängen sie am Stadtnetz! Die Sicherung hat alle sechs Profile in denselben
+Ordner gepackt. Auf dem Empfangsbeleg in leitstelle.txt fehlt das Ende der
+Prüfsumme.
 
-In allen drei Dateien steht WESTUFER. So hieß unsere Übung! Über den
-Textkanal der Übung schickten uns die Ausbilder Nachrichten. Die erschienen
-im selben Meldungsfenster wie heute „Nele, du hast die Küche mitgezählt.“
+WESTUFER, so hieß unsere Übung. Über den Textkanal der Übung schrieben uns
+die Ausbilder ins selbe Meldungsfenster, in dem heute „Nele, du hast die
+Küche mitgezählt.“ stand. Für spätere Kurse haben sie den Schluss als kurzen
+Systemtest digitalisiert, mit Funkrätseln und Text.
 
-Könnte der Satz von damals sein? In handbuch.txt steht der Ablauf. Welche
-Datei hat LUMA geladen? Wann müsste die Übungsnachricht laut eurer Rechnung
-erscheinen?
+Welche Datei wurde geladen? Ergänzt die acht fehlenden Hexziffern und
+berechnet die Uhrzeit des Satzes mit Sekunden. In handbuch.txt steht der
+Ablauf. Die Klinik hat versorgung.csv geschickt. Was können wir davon auf
+Sendung sagen?
 
 Antwortformat und freiwillige Notizen
-Dateiname und berechnete Uhrzeit. Fürs Logbuch eignen sich die Rechnung und
-der Vergleich der Prüfsummen. Wenn ihr mögt, schreibt für Ben drei bis vier
-Sätze mit zwei Belegen und einer offenen Frage.
+Dateiname, acht fehlende Hexziffern und berechnete Uhrzeit mit Sekunden.
+Schreibt für Ben auf Wunsch drei bis vier Sätze mit zwei Belegen und einer
+offenen Frage.

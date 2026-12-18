@@ -3,6 +3,7 @@ KURSHEFT   /   Nele Vogt   /   Versteckte Unterschriften
 Meine Randnotiz
 Wenn ich nur das letzte Bit ändere, sieht die Farbe fast gleich aus.
 Genau dort verstecken wir die Unterschrift. Ein Bit pro Bildpunkt!
+Zwei Buchstaben für die Leitung, ein dritter zur Kontrolle.
 
 Farbwert              Binär       Letztes Bit
   42   gerade         00101010         0

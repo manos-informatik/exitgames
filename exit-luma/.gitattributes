@@ -1,0 +1,7 @@
+# Prüfsummen, ZIP-Vergleiche und Downloads erfordern identische Bytes.
+fall/** -text
+dist/daten/** -text
+*.zip -text
+*.jpg -text
+*.png -text
+*.wav -text

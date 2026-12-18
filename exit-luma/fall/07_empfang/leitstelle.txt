@@ -4,7 +4,8 @@ EMPFANGSBELEG   Wartung abgeschlossen
 08:16:40        Profil empfangen und aktiviert
 Anlage          Mit dem Stadtnetz verbunden
 SHA-256 der empfangenen Datei
-9ac3852fce9309d87023031a5f705a6e4bd6e91eb5fcd5ae1d36575df05104a9
+f32e9174e9fe85edf8613e5ed6b539865fbacd3fe83624773b8de3ed????????
+Die letzten acht Stellen sind am rechten Rand abgerissen.
 
 NETZBETREIBER   Unabhängige Messung am Westufer
 08:16:53        61 %

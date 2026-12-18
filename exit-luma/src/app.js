@@ -1,5 +1,6 @@
+import { needed, prepare } from './etappen.js'
 import { archive, scenes, prologue, bensNote, logTip } from './archiv.js'
-import { newGame, initial, validSave, run, pending, suggestions, number, names, open,
+import { newGame, prerequisites, initial, validSave, run, pending, suggestions, number, names, open,
   complete, summary, tasks, investigations, path, unlocked, examples, lessons, stateLabel, warn, fields, logbook, normalize } from './game.js'
 
 const $ = id => document.getElementById(id)
@@ -21,9 +22,13 @@ let failures = {}
 let audio
 const rail = $('rail')
 const steps = [
+  ['cd probe','Wechselt mit cd in den Ordner probe.'],
   ['ls','Listet die Dateien im Übungsordner auf.'],
   ['cat tutorial.txt','Lest den Inhalt der Textdatei.'],
+  ['grep steht tutorial.txt','Sucht nach einer Zeile mit steht.'],
   ['get tutorial.txt','Ladet eine Kopie herunter. Schaut im Downloadordner nach.'],
+  ['tools','Zeigt die Auswahl. Übt mit tools hexedit den Tabwechsel. Zieht tutorial.txt ins Werkzeug. Strg + Tab führt zurück.'],
+  ['solve bereit','Testet absichtlich eine falsche Antwort. Ihr verliert nichts.'],
   ['solve WORT','Was meldet die Verbindung? Ersetzt WORT durch das zweite Wort der Datei.']
 ]
 function practiceStep(index) {
@@ -34,7 +39,7 @@ function practiceStep(index) {
     chime()
   } else {
     const [cmd,tip] = steps.find((_,i)=>!practice.has(i))
-    print({type:'success',text:'✓ ' + ['Dateien aufgelistet','Datei gelesen','Download angefordert','Antwort angenommen'][index] +
+    print({type:'success',text:'✓ ' + ['Ordner gewechselt','Dateien aufgelistet','Datei gelesen','Zeile gefunden','Download angefordert','Werkzeuge gefunden','Fehlversuch ausprobiert','Antwort angenommen'][index] +
       '.  Weiter mit ' + cmd + '\n' + tip})
   }
 }
@@ -84,6 +89,12 @@ function restore() {
     if (data !== null) {
       try {
         const candidate = JSON.parse(data)
+        // Die Reihenfolge der alten Szenen bleibt erhalten. Vor "clocks" liegt
+        // jetzt die Redaktionspause, spätere Spielstände haben sie schon passiert.
+        if (candidate?.version === 1) {
+          if (candidate.game) candidate.game.broadcast = candidate.game.seen.includes('clocks')
+          candidate.version = 2
+        }
         if (!validSave(candidate)) throw Error()
         save = candidate
       } catch { incompatible = true }
@@ -220,7 +231,7 @@ function sidebar() {
   }
   if (tutorial()) {
     const next = steps.findIndex((_,i)=>!practice.has(i))
-    const group = section('Tutorial   ' + practice.size + ' / 4','console',
+    const group = section('Tutorial   ' + practice.size + ' / ' + steps.length,'console',
       steps.map(([cmd],i)=>[practice.has(i) ? '✓' : i===next ? '›' : String(i+1),cmd]))
     group.className = 'training'
     group.append(el('p','logTip',next<0 ? 'Bereit für den Fall! Tippt start.' : steps[next][1]))
@@ -232,7 +243,7 @@ function sidebar() {
     if (!solved) {
       if (investigation) {
         const steps = el('ol','investigation')
-        for (const question of investigation.questions) {
+        for (const question of investigation) {
           steps.append(el('li','',question))
         }
         detail.append(steps)
@@ -256,13 +267,16 @@ function sidebar() {
     const rows = todo.filter(n=>n!==id).map(n=>['cd ' + archive[n].folder,'Spur ' + number(n)])
     if (rows.length) section(rows.length === 2 ? 'Offene Spuren' : 'Offene Spur',null,rows)
   }
+  if (game.solved.includes(7) && !game.broadcast) {
+    section('Redaktion','book',[['bericht','Für Ben schreiben'],['sendung','Korrektur hören, auch ohne Text']])
+  }
   if (done && (!game.extra || game.seen.includes('tilt') || id === 7)) {
     const rows = [['bericht','Für Ben schreiben'],['bilanz','Auswertung'],['export','Logbuch sichern']]
     if (!game.extra) rows.unshift(['nachtrag','Drei weitere Rätsel'])
     section(game.seen.includes('tilt') ? 'Epilog gelesen' : 'Hauptfall gelöst','book',rows)
   }
   if (investigation && !solved) {
-    section('Bisherige Funde','book',investigation.findings)
+    section('Bisherige Funde','book',archive[id].findings)
   }
   if (!solved && id) section('Hinweise','lightbulb',[['hint 1','Denkanstoß'],['hint 2','Methode']])
   if (latestCopy) section('Letzte Kopie','download').append(el('code','copy',latestCopy))
@@ -276,7 +290,7 @@ function sidebar() {
     ['bedienung','Dateien und Tastatur'],['bild','Panorama umschalten'],['fokus','Nur Terminal'],
     ['schrift','Schriftgröße'],['kontrast','Hoher Kontrast'],['ton','Bestätigungston']
   ])
-  for (const cmd of ['tools','log',...(id ? ['akte','status'] : []),'help']) dock.append(el('code','',cmd))
+  for (const cmd of ['tools','log',...(id ? ['akte','zeitlinie','status'] : []),'help']) dock.append(el('code','',cmd))
 }
 
 function picture() {
@@ -285,7 +299,7 @@ function picture() {
   const wide = page ? !page.header : home() || (complete(game) && (!game.extra || game.seen.includes('phone')))
   const mode = {
     home:home(), playing:!home(), prologue:!!page, signal:!!page?.signal, mail:!!page?.header,
-    lights:page ? reading < 2 : home(), outage:!!page?.blackout,
+    lights:page ? reading < 2 : home() || !!game?.seen.includes('mouse'), outage:!!page?.blackout,
     revealed:!page && !!game && complete(game), tilted:!page && !!game?.seen.includes('tilt'),
     compact:!wide, concentrated:!!game && !page && !!settings().focus,
     highContrast:!!settings().contrast, motion:effects(), folded:!page && !settings().picture,
@@ -316,8 +330,8 @@ function refresh() {
   side.scrollTop = position
   sidebarHint()
   $('heading').textContent = home() ? 'Digitale Spurensicherung' : tutorial() ? 'Archiv   /   Tutorial' : 'Archiv   /   Frühschicht'
-  $('position').textContent = home() ? '' : path(game.dir)
-  $('prompt').textContent = confirming ? 'Bestätigung  ›' : 'archiv@falkenbrueck:' + (game ? path(game.dir) : '~') + '$'
+  $('position').textContent = home() ? '' : game.practiceFolder?'~/tutorial/probe':path(game.dir)
+  $('prompt').textContent = confirming ? 'Bestätigung  ›' : 'archiv@falkenbrueck:' + (game ? (game.practiceFolder?'~/tutorial/probe':path(game.dir)) : '~') + '$'
   $('welcome').hidden = !home()
   $('editor').hidden = !game?.editor
   $('readMore').hidden = !inScene()
@@ -414,9 +428,9 @@ function changeMode(next) {
   draft = input.value = ''
   if (tutorial()) {
     tutorialSettings = {...save,game:null}
-    system('Hier könnt ihr üben. Euer Spielstand bleibt unverändert.\n\nTippt ls und drückt Enter. So seht ihr alle Dateien im Ordner.\nEsc beendet das Tutorial.')
+    system('Hier könnt ihr üben. Euer Spielstand bleibt unverändert.\n\nTippt cd probe und drückt Enter. Dort übt ihr Suche, Download und Antwort.\nEsc beendet das Tutorial.')
   } else if (game) {
-    if (!game.seen.length) system('Sicherung der Frühschicht geöffnet - schreibgeschützt\n\nls                 Dateien auflisten\ncat auftrag.txt    Neles Auftrag lesen\nhelp               Befehle nachschlagen')
+    if (!game.seen.length) system('Radio Falkenbrück meldet, die Stadt-KI habe Nele vor dem Lichtausfall eine persönliche Nachricht gezeigt. Nele ist unsicher. Klärt Reihenfolge und Ursache für die nächste Sendung.\n\nprolog             Geschichte nachlesen\ncat systeminfo.txt LUMAs Aufgaben\nzeitlinie          Gesicherte Zeiten\n\nls                 Dateien auflisten\ncat auftrag.txt    Neles Auftrag lesen\nhelp               Befehle nachschlagen')
     else {
       system('Spielstand geladen. Mit status seht ihr alle bisherigen Spuren.')
       print(scenes[game.seen.at(-1)])
@@ -533,10 +547,10 @@ async function download(file) {
     const bytes = await response.arrayBuffer()
     if (started !== generation) return
     if (!response.ok || bytes.byteLength !== file.bytes) throw Error()
-    saveAs(new Blob([bytes],{type:'application/octet-stream'}),file.name)
-    latestCopy = file.name
-    system('↓ Kopie angefordert – ' + file.name + '\nIm Downloadordner nachsehen. Strg + J öffnet die Downloads in Chrome.\ntools zeigt die Werkzeuge, bedienung erklärt den Wechsel.')
-    if (tutorial()) practiceStep(2)
+    saveAs(new Blob([bytes],{type:'application/octet-stream'}),file.download)
+    latestCopy = file.download
+    system('↓ Kopie angefordert – ' + file.download + '\nIm Downloadordner nachsehen. Strg + J öffnet die Downloads in Chrome.\ntools zeigt die Werkzeuge, bedienung erklärt den Wechsel.')
+    if (tutorial()) practiceStep(4)
     if (reading < 0 && !game.editor) refresh()
   } catch {
     if (started !== generation) return
@@ -602,7 +616,26 @@ function menu(text) {
   if (cmd === 'help') return [{type:'info',text:homeCommands().join('    ') + '\nIm Terminal zeigt help alle Befehle.'}]
   return homeCommands().includes(cmd) ? [{action:cmd}] : [warn('Befehl unbekannt. Gebt help ein.')]
 }
-function submit(raw) {
+let loading = false
+async function submit(raw) {
+  if (loading) return
+  const resume = !confirming && (!game || tutorial()) && ['start','weiter'].includes(normalize(raw))
+  const g = resume ? save.game : game
+  const keys = resume && g ? needed(g.solved,g.broadcast,g.extra) : prerequisites(g,raw)
+  if (keys.length) {
+    loading=true
+    input.readOnly=true
+    try {
+      await prepare(keys)
+    } catch {
+      system('Abschnitt nicht geladen. Verbindung prüfen und Eingabe mit Enter wiederholen.','warn')
+      showLatest()
+      return
+    } finally {
+      loading=false
+      input.readOnly=false
+    }
+  }
   input.value = draft = ''
   const previous = history.lastElementChild
   if (confirming) {
@@ -630,13 +663,17 @@ function submit(raw) {
     }
     if (result[0]?.retry) {
       failures[game.dir] = (failures[game.dir] || 0) + 1
-      if (failures[game.dir] > 1) result[0].text += '\nFestgefahren? hint 1 gibt einen Denkanstoß. bedienung erklärt die Werkzeuge.'
+      if (failures[game.dir] > 1) result[0].text += '\n' + (result[0].reflection || '') + '\nFestgefahren? hint 1 gibt einen Denkanstoß. bedienung erklärt die Werkzeuge.'
     }
     result.forEach(act)
-    if (tutorial() && result[0]?.type !== 'warn') {
-      if (cmd === 'ls') practiceStep(0)
-      if (cmd === 'cat tutorial.txt') practiceStep(1)
-      if (result[0]?.type === 'success') practiceStep(3)
+    if (tutorial() && current === game) {
+      if (/^cd probe\/?$/.test(cmd) && game.practiceFolder) practiceStep(0)
+      if (cmd === 'ls' && game.practiceFolder) practiceStep(1)
+      if (cmd === 'cat tutorial.txt' && game.practiceFolder) practiceStep(2)
+      if (cmd === 'grep steht tutorial.txt' && game.practiceFolder) practiceStep(3)
+      if (cmd === 'tools' || result[0]?.action==='tool') practiceStep(5)
+      if (result[0]?.retry) practiceStep(6)
+      if (result[0]?.type === 'success') practiceStep(7)
     }
     if (current !== game || reading >= 0) return
     if (game && !tutorial()) {
@@ -662,7 +699,7 @@ function completeInput(e) {
   if (options.length === 1) {
     const value = prefix + options[0]
     if (input.value === value) return
-    input.value = value + (!prefix && /^(cat|cd|grep|hint|get|solve)$/.test(value) ? ' ' : '')
+    input.value = value + (!prefix && /^(cat|cd|grep|hint|hilfe|get|solve)$/.test(value) ? ' ' : '')
   } else {
     system(options.join('    '))
     showLatest()
@@ -670,6 +707,7 @@ function completeInput(e) {
   e.preventDefault()
 }
 document.addEventListener('keydown',e=>{
+  if (loading) return
   if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
   const k = e.key
   if (reading < 0 && k === 'F2') {
