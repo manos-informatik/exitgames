@@ -1,11 +1,12 @@
 LEITSTELLE WEST    /    NELE VOGT    /    08    Die Spur im Pfeifen
 
-Hört sich an, als würde jemand mit einer Gabel über einen Teller fahren. Ihr
-könnt die Lautsprecher ruhig auslassen.
+Hört sich an, als würde jemand mit einer Gabel über einen Teller fahren.
+Lasst die Lautsprecher ruhig aus. Die alten Geräte zeigten die Töne auf
+einem kleinen Bildschirm.
 
-Früher hatten wir für diese Töne ein kleines Gerät mit einem Bildschirm.
-Wenn der Wagen sich angemeldet hat, konnte man darauf die Kennung ablesen.
-Ein Buchstabe und eine Ziffer. Welche Funkkennung gehört zu unserem Wagen?
+Auf der Karte sind drei Anmeldungen hintereinander. Welche Funkkennung
+gehört laut vorgang.txt zu unserem Wartungswagen? Ein Buchstabe und eine
+Ziffer.
 
 Antwortformat und freiwillige Notizen
 Funkkennung. Die braucht ihr später im Archiv noch einmal.

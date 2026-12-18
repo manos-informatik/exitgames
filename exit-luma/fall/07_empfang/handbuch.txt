@@ -17,7 +17,7 @@ PRÜFSUMME
 SHA-256 berechnet aus dem Dateiinhalt einen digitalen Fingerabdruck.
 Schon ein zusätzlicher Zeilenumbruch verändert diese Prüfsumme.
 Umbenennen ändert sie nicht. Vergleicht die Prüfsumme der unveränderten
-Datei mit allen 64 Zeichen auf dem Empfangsbeleg.
+Datei mit den 56 lesbaren Zeichen. Ergänzt die fehlenden acht Zeichen.
 
 MESSWERTE
 TEST=0   LUMA liest die aktuellen Messwerte des Netzbetreibers.
@@ -30,10 +30,13 @@ reagiert auf aufgezeichnete Messwerte wie auf echte.
 
 TEXTKANAL DER ÜBUNG
 Über diesen Kanal schickt die Übungsleitung kurze Nachrichten.
-Bei TEXTKANAL=1 zeigt das Meldungsfenster beim Abspielen der
-Aufzeichnung die gespeicherte Nachricht zur vorgesehenen Zeit an.
+Bei TEXTKANAL=1 öffnet sich während der Wiedergabe das Meldungsfenster.
+Es zeigt nur die jüngste gespeicherte Textzeile an.
+Zeitbasis ist der digitalisierte Schlussausschnitt einer zwanzigminütigen Übung.
+Im Schulungsraum waren die Ausgänge physisch getrennt. Das Profil wechselt
+nur die Datenquelle, es trennt die Ausgänge nicht vom Stadtnetz.
 
-WESTUFER   Zeit seit Beginn der Aufzeichnung (Minuten:Sekunden)
+WESTUFER   Zeit seit Beginn des Ausschnitts (Minuten:Sekunden)
 +00:00     Lastgrenze erreicht
 +00:09     Straßenlicht aus / Klinik versorgen
 +00:12     Textkanal öffnen

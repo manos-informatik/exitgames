@@ -3,6 +3,45 @@
 > **Zielgruppe** Klasse 9 · **Spielzeit** 90 Minuten · **Gruppengröße** 2–3 Personen  
 > **Prüfumfang** Story, sämtliche zehn Rätsel, Beweisdateien, Lösungsmöglichkeiten, Benutzeroberfläche, Unterrichtskonzept und technische Umsetzung.
 
+## Umsetzungsstand
+
+**18.12.2026 · 23 von 24 Punkten der [Prioritätenliste](#15-abschließende-prioritätenliste) im Projekt umgesetzt.** Unter jedem Punkt steht, was geändert wurde und woran sich die Änderung überprüfen lässt.
+
+- **Noch offen** ist der Praxistest unter einem Schülerkonto im Schulnetz. Die 90 Minuten bleiben eine Planung. Die tatsächliche Lösbarkeit und der Zeitbedarf mit unerfahrenen Teams müssen im Unterricht erprobt werden.
+- **Für den Einsatz** gelten die [aktuelle Lösungskarte](lehrkraft/README.md#lösungskarte), das [Drehbuch](KONZEPT.md) und die [Spielanleitung](README.md). Die Abschnitte 1–14 und das ursprüngliche Fazit dokumentieren die Ausgangsfassung. Dort stehen noch die damaligen Dateigrößen, Antworten und Prüfergebnisse.
+- **Die Veröffentlichung** ist lokal vorbereitet. Der Pages-Workflow liefert beim nächsten Lauf nur den Spielordner aus. Es gab keinen Live-Upload und keine Änderung der Repository-Sichtbarkeit. Wer ein öffentliches Quellrepository einsehen kann, kann dort auch die Lösungen lesen.
+- **Die Antwortprüfung** erfolgt lokal im Browser. Die Teams müssen zusätzliche Befunde eingeben, etwa die fehlenden acht Hashzeichen. Die Anwendung kann weder den Einsatz eines bestimmten Werkzeugs nachweisen noch gezielte Einsicht in heruntergeladene Daten verhindern. Fachlich gleichwertige Lösungswege bleiben zulässig. Die Lehrkraft kann die Fundstelle zeigen lassen.
+
+### Weitere Änderungen aus der Einzelanalyse
+
+- **Spur 1** · Das [Einsatzprotokoll](fall/01_einsatz/einsatz.log) umfasst 423 Ereignisse mit unterschiedlichen Messintervallen und vier Warnungen. Gefragt sind die erste Lastwarnung und der selbst berechnete Abstand bis zum Lichtausfall.
+- **Spur 3** · Zum Dateityp und Displaywort kommen zwei Bytes aus dem Dateikopf. Die feste PNG-Signatur stünde bereits in [formate.txt](fall/03_funk/formate.txt). Deshalb beschreibt die Tabelle die Adressen und ein fremdes Beispiel. Bloßes Umbenennen liefert den Kontrollwert noch nicht.
+- **Spuren 4–7** · Die Klinik meldet sich, die unabhängige Messkurve trifft ein und widerspricht dem Alarm. Am letzten Speicherstand lässt sich eine spätere Löschung weder belegen noch ausschließen. Diese Grenzen der Belege stehen in Neles Antworten und den Gesprächskarten.
+- **Bedienung** · `start` fasst den Vorfall zusammen und verweist auf `prolog`. `hilfe 1` und `hilfe 2` ergänzen `hint`. Alte Spielstände übernehmen den Fortschritt. Bei fehlgeschlagenem Nachladen lässt sich die Eingabe wiederholen.
+- **Unterricht** · Wechselnde Teamrollen, eine gemeinsame Auflösung bei Zeitnot, eine lokale EXIF-Alternative, ein PowerShell-Befehl für SHA-256 und einzelne Ersatzblätter für ausgefallene Werkzeuge sind in der [Lehrkraftanleitung](lehrkraft/README.md) und der [Reserve](lehrkraft/Reserve.html) beschrieben.
+
+### Prüfung der überarbeiteten Fassung
+
+| Prüfung | Ergebnis |
+|---|---|
+| `python3 lehrkraft/pruefen.py` | 45 Dateien in der Gesamtakte, sieben getrennte Etappen und Belege aller zehn Spuren geprüft. |
+| `npm test` | 18 Tests bestanden, einschließlich Freischaltungen, Eingabevarianten und zulässiger Dateien im Webordner. |
+| `node tests/browser.js` nach dem Build | Alle acht Reihenfolgen bis zum Abspann sowie 43 Downloads in Chrome geprüft. 33 Dateien sind bytegleich, bei zehn Aufträgen entfallen die Unterrichtsnotizen. |
+| Bedienung und Fehlerfälle | Tastatur, vergrößerte Schrift, Spielstände, Export, blockierter Speicher, fehlerhafte Downloads und fehlende Abschnitte im lokalen Test geprüft. |
+| Druckvorschau | Chrome erzeugt zwölf A4-Seiten aus `Reserve.html`. Beide Kontrollbilder werden geladen. |
+| Pages | Lokal nachgebildeter Veröffentlichungsordner mit 66 Dateien unter `exit-luma/dist/`. Der Vergleich mit `dist/` ergab keine Abweichungen. |
+
+### Bildnachweis
+
+- Für das zusätzliche fiktive Kamerafoto wurde das integrierte Bildwerkzeug ImageGen verwendet. [Gespeicherte Vorlage](lehrkraft/hof-vorlage.jpg) und [Spielkopie mit EXIF-Daten](fall/02_kamera/zufahrt_147.jpg).
+- Verwendeter Prompt
+
+  > Photorealistic 3:2 landscape gate camera still. A plain white German utility panel van exits a wet brick municipal depot through an open red and white barrier. Slightly elevated rear three-quarter view. Show both plain closed rear doors clearly, no strap, no tape, no logo. Blurred unreadable plate. Foggy November morning by a river, cobbles, bare trees, amber streetlamp. No people, text, timestamp or overlay.
+
+---
+
+## Ausgangsanalyse vor der Umsetzung
+
 Ich habe das Spiel einschließlich der tatsächlichen Schülerdateien untersucht, die Lösungen anhand der Rohdaten nachvollzogen und die vorhandenen automatisierten Tests ausgeführt. Die folgenden Einschätzungen zur Schwierigkeit beruhen auf dieser Analyse. Ein Praxistest mit einer neunten Klasse steht noch aus.
 
 [Direkt zur priorisierten Checkliste](#15-abschließende-prioritätenliste)
@@ -1282,7 +1321,7 @@ Gerade für unerfahrene Teams ist das eine mögliche Fehlerquelle.
 
 ### 🔴 Veröffentlichung der Lösungen verhindern
 
-Im übergeordneten Projekt befindet sich die Datei [static.yml](../.github/workflows/static.yml#L36-L40).
+Im übergeordneten Projekt befindet sich die Datei [static.yml](../.github/workflows/static.yml).
 
 Dort wird gegenwärtig das gesamte Repository für GitHub Pages hochgeladen.
 
@@ -1313,7 +1352,7 @@ Ich habe den lokalen Veröffentlichungsworkflow geprüft. Ob die einzelnen Datei
 
 ### 🔴 Lösungen im JavaScript-Quelltext
 
-In [src/game.js](src/game.js#L4-L16) beziehungsweise der ausgelieferten `dist/game.js` stehen die erwarteten Lösungen direkt als reguläre Ausdrücke.
+In [src/game.js](src/game.js) beziehungsweise der ausgelieferten `dist/game.js` stehen die erwarteten Lösungen direkt als reguläre Ausdrücke.
 
 Außerdem enthält `dist/archiv.js` bereits sämtliche späteren Nachrichten und Auflösungen.
 
@@ -1456,48 +1495,74 @@ Folgende Prüfungen habe ich erfolgreich durchgeführt.
 
 Die externe Bedienung von GIMP, Audacity und den Webwerkzeugen auf den konkreten Windows-Schulrechnern bleibt gesondert zu prüfen.
 
-Am Spiel und an den bestehenden Projektdateien habe ich keine Änderungen vorgenommen.
+Diese Prüfung beschreibt den Stand vor der Umsetzung. Die Änderungen und neuen Prüfergebnisse sind [oben dokumentiert](#umsetzungsstand).
 
 ---
 
 ## 15. Abschließende Prioritätenliste
 
+**Stand 18.12.2026.** Die Farben bezeichnen die ursprüngliche Dringlichkeit. Häkchen markieren im Projekt umgesetzte Änderungen. [Zurück zum Umsetzungsstand](#umsetzungsstand)
+
 ### 🔴 Priorität 1 – Unbedingt vor dem Unterrichtseinsatz
 
-- [ ] Veröffentlichung auf die vorgesehenen Spielinhalte beschränken.
-- [ ] Leicht zugängliche Musterlösungen aus dem veröffentlichten Material entfernen.
-- [ ] Spur 7 so gestalten, dass die Prüfsummenberechnung unverzichtbar wird.
-- [ ] Die vollständige Lösungszeit von Spur 7 im Prolog zurückhalten.
-- [ ] Den Speicherabzug von Spur 6 vergrößern und weitere plausible Vorgänge einbauen.
-- [ ] Die Belege von Spur 9 in Aufbau, Umfang und Antwortformat vergleichbar gestalten.
-- [ ] Die Werkzeugbedienung auf den tatsächlichen Schulrechnern prüfen.
+- [x] **Veröffentlichung auf die vorgesehenen Spielinhalte beschränken.**
+  - Der [Pages-Workflow](../.github/workflows/static.yml) prüft `dist/` und kopiert nur diesen Ordner in ein eigenes Veröffentlichungsverzeichnis. Der verlinkte Pfad `/exit-luma/dist/` bleibt erhalten. Der Buildtest prüft die erlaubten Dateien und Unterordner.
+- [x] **Leicht zugängliche Musterlösungen aus dem veröffentlichten Material entfernen.**
+  - [build.js](build.js) erzeugt aus der Lösungskarte Prüfwerte für zulässige Antworten. Die Webanwendung lädt 15 komprimierte Abschnitte im Spielverlauf nach. Lehrkrafttexte, Tests, Fallakte und Lösungstabelle liegen außerhalb des Webordners. Das erschwert versehentliche Spoiler. Die Grenzen der statischen Variante stehen [oben](#umsetzungsstand).
+- [x] **Spur 7 so gestalten, dass die Prüfsummenberechnung unverzichtbar wird.**
+  - Auf dem [Empfangsbeleg](fall/07_empfang/leitstelle.txt) fehlen acht Hexziffern. `ost.cfg` und `sued.cfg` passen zeitlich. Erst der SHA-256-Vergleich identifiziert die Datei und liefert die acht Zeichen für `solve`. [.gitattributes](.gitattributes) schützt die Dateibytes vor automatischen Zeilenumbruchänderungen.
+- [x] **Die vollständige Lösungszeit von Spur 7 im Prolog zurückhalten.**
+  - Die Textuhr zeigt nur `08:17`. Nele sieht zuerst zum Bus und dann zum Bildschirm. Ben hat am Telefon nur den Schlag und Neles Stimme gehört. Auch das Einsatzprotokoll nennt keine sekundengenaue Textanzeige. Die Klasse berechnet sie mit den beiden Zeitabständen.
+- [x] **Den Speicherabzug von Spur 6 vergrößern und weitere plausible Vorgänge einbauen.**
+  - [speicher.bin](fall/06_speicher/speicher.bin) enthält auf 128 KiB 89 lesbare Blöcke zu zwölf Vorgängen. Fünf IDs passen zum Plan und vier zum Ziel. Nur eine steht in beiden Listen. Zeitlich gemischte Einträge verlangen den letzten Status mit Uhrzeit. Das Handbuch erklärt die unabhängigen Nebenanlagen.
+- [x] **Die Belege von Spur 9 in Aufbau, Umfang und Antwortformat vergleichbar gestalten.**
+  - Die [Werkstattvorschau](fall/09_belege/beleg.png) enthält fünf komprimierte Belege. Alle haben einen Fehler aus zwei Wörtern, eine Bandnummer, eine Übernahmezeit und einen Nachtrag. Fehler und Band kommen jeweils mehrfach vor. Zur Auswahl dient die Vorgangsnummer. Für `solve` ist zusätzlich die ZIP-Startadresse nötig.
+- [ ] **Die Werkzeugbedienung auf den tatsächlichen Schulrechnern prüfen.**
+  - **Offen vor Ort.** Die lokale Prüfung deckt Chrome und die Beweisdaten ab. Für Windows, Schulfilter, GIMP, Audacity, EXIF und die Sicht aus der letzten Reihe fehlen hier die Schulgeräte. [Prüfliste](lehrkraft/README.md#vor-der-stunde), [Beobachtungsbogen](KONZEPT.md#bedienung-mit-drei-bis-fünf-teams-erproben) und [zwölf Druckseiten](lehrkraft/Reserve.html) sind vorbereitet.
 
 ### 🟠 Priorität 2 – Wesentliche Qualitätssteigerung
 
-- [ ] Die Rolle und Funktionsweise von LUMA früher erklären.
-- [ ] Den Wechsel zwischen Schulungs- und Produktivbetrieb glaubwürdiger begründen.
-- [ ] Die alte Übung als Ausschnitt einer längeren Aufzeichnung kennzeichnen.
-- [ ] Den Zusammenhang zwischen digitaler Übung und physischem Originalband erklären.
-- [ ] Das Telegramm durch ein umfangreicheres Funkprotokoll ersetzen.
-- [ ] Den Funkmitschnitt um weitere Anmeldungen erweitern.
-- [ ] Das Kontrollbild realistischer gestalten oder als schematisches Kontrollbild kennzeichnen.
-- [ ] Den Abschlussbericht stärker den Teams überlassen.
-- [ ] Die Wiederherstellung der Beleuchtung und den Zustand von LUMA auflösen.
+- [x] **Die Rolle und Funktionsweise von LUMA früher erklären.**
+  - Prolog, Einstieg mit `start` und [Systemübersicht](fall/01_einsatz/systeminfo.txt) erklären Prognose, Netzwächter und feste Schutzregel. Im Speicher steht die Quelle des Alarms. Die unabhängige Messung kommt erst nach Spur 6, als die Klinik nachfragt.
+- [x] **Den Wechsel zwischen Schulungs- und Produktivbetrieb glaubwürdiger begründen.**
+  - Der Ersatzrechner stammt aus einem physisch getrennten Schulungsraum. Die Sicherung enthält Live- und Übungsprofile im selben Ordner. Das gewählte Profil wechselt die Datenquelle, während die Ausgänge in der Leitstelle mit dem Stadtnetz verbunden bleiben.
+- [x] **Die alte Übung als Ausschnitt einer längeren Aufzeichnung kennzeichnen.**
+  - Das [Betriebshandbuch](fall/07_empfang/handbuch.txt) erklärt die zweite Uhr. Die 13 Sekunden gehören zum Ende einer zwanzigminütigen Übung. Die Abschrift ordnet die frühere Frage und Neles Antwort mit negativen Zeitangaben vor diesem Ausschnitt ein.
+- [x] **Den Zusammenhang zwischen digitaler Übung und physischem Originalband erklären.**
+  - Für den Systemtest wurden Messwerte, Funkrätsel und Text digitalisiert. Die Namen stehen in der Abschrift beim Original. Funkplatz und Bandnummer führen im Nachtrag zum richtigen Band. Das Kürzel allein belegt die Urheberschaft noch nicht.
+- [x] **Das Telegramm durch ein umfangreicheres Funkprotokoll ersetzen.**
+  - Im [Empfangsarchiv](fall/04_telegramm/telegramm.txt) stehen 20 Textteile. Drei gleich lange Meldungen zur selben Sekunde nennen nach der Entschlüsselung denselben Plan und verschiedene Gruppen. Kanal und RX-Nummer vom Display entscheiden. Die Antwort verlangt Plan und Gruppe.
+- [x] **Den Funkmitschnitt um weitere Anmeldungen erweitern.**
+  - Der [Mitschnitt](fall/08_rueckkanal/rueckkanal.wav) dauert 20 Sekunden und enthält drei Anmeldungen mit Start- und Endsignalen. [vorgang.txt](fall/08_rueckkanal/vorgang.txt) verbindet den Auftrag mit einem Zeitfenster. Die Kennung kann ohne Ton im Spektrogramm gelesen werden.
+- [x] **Das Kontrollbild realistischer gestalten oder als schematisches Kontrollbild kennzeichnen.**
+  - Zwei schematische Nachtbilder mit 16 Bit, Messrauschen und eigenen Feldkennungen ersetzen die Einzelansicht. [Standorte](fall/02_kamera/standorte.txt) und [Kameraring](fall/05_westufer/kameraring.txt) verknüpfen die Spuren 2 und 5. Die [Klinikmessung](fall/07_empfang/versorgung.csv) belegt die durchgehende Versorgung unabhängig von den Fenstern.
+- [x] **Den Abschlussbericht stärker den Teams überlassen.**
+  - Nach Spur 7 hält das Spiel an. Mit `bericht` können die Teams eine eigene Meldung samt zwei Belegen und einer offenen Frage entwerfen. Erst `sendung` zeigt die Rechnung und Bens Korrektur. Ein leerer Bericht ist zulässig und der Entwurf bleibt lokal bearbeitbar.
+- [x] **Die Wiederherstellung der Beleuchtung und den Zustand von LUMA auflösen.**
+  - Nele bestätigt die manuelle Wiedereinschaltung am Ersatzplatz. Auch im Panorama gehen die Laternen wieder an. LUMA bleibt offline, das Profil ist gesperrt. Vor dem Neustart prüfen zwei Personen Datenquelle und Ausgänge. Die persönliche Frage bleibt für den Nachtrag offen.
 
 ### 🟡 Priorität 3 – Feinschliff
 
-- [ ] Tutorial um `grep`, `cd` und Werkzeugwechsel erweitern.
-- [ ] Gleichnamige Downloads besser unterscheidbar machen.
-- [ ] Mehrere Kamerafotos bereitstellen.
-- [ ] Weitere plausible Konfigurationsdateien ergänzen.
-- [ ] Die Farbwerte und Kürzel des Brückenbildes abwechslungsreicher gestalten.
-- [ ] Eine optionale chronologische Ermittlungsübersicht ergänzen.
-- [ ] Die Offline-Fallakte abschnittsweise bereitstellen.
-- [ ] Mehr Zeit für die abschließende KI-Diskussion einplanen.
+- [x] **Tutorial um `grep`, `cd` und Werkzeugwechsel erweitern.**
+  - Das [Tutorial](src/app.js) hat acht Schritte mit Übungsordner, Suche, Download, Werkzeugübersicht und einem absichtlich falschen Versuch. Den Wechsel zu HexEd.it können die Teams üben, auch wenn sie den Fall ohne externen Tab starten möchten.
+- [x] **Gleichnamige Downloads besser unterscheidbar machen.**
+  - Der Build stellt mehrfach vorkommenden Namen die Spurnummer voran, etwa `06_handbuch.txt` und `07_handbuch.txt`. Im Terminal bleiben die kurzen Namen gültig. Alle 43 Downloadnamen sind eindeutig.
+- [x] **Mehrere Kamerafotos bereitstellen.**
+  - Zwei [Schrankenbilder](fall/02_kamera/) zeigen ähnliche Wagen. Der orangefarbene Spanngurt kennzeichnet den gesuchten Wagen. Kameramodell, Aufnahme- und Exportzeit müssen gemeinsam aus den Metadaten gelesen werden.
+- [x] **Weitere plausible Konfigurationsdateien ergänzen.**
+  - [Sechs Profile](fall/07_empfang/) zu jeweils 515 Byte enthalten Messung, Grenzwerte, Protokoll und Betriebsart. Vier nutzen Übungsdaten, zwei Livewerte. Zwei Übungsprofile haben dieselbe Wartezeit von 14 Sekunden. Die Lösungskarte im Konzept rechnet auch das Reserveprofil vor.
+- [x] **Die Farbwerte und Kürzel des Brückenbildes abwechslungsreicher gestalten.**
+  - Die [Farbtabelle](fall/10_huelle/farbwerte.csv) bildet alle 24 × 24 Pixel in drei Kanälen ab. Acht Kürzel kommen jeweils neunmal vor. Der dritte Buchstabe dient zur Kontrolle. Die Prüfung gleicht jeden Farbwert mit dem PNG ab und findet die richtige Kombination genau einmal.
+- [x] **Eine optionale chronologische Ermittlungsübersicht ergänzen.**
+  - `zeitlinie` sortiert die [belegten Ereignisse](lehrkraft/befunde.js) der gelösten Spuren nach Stationszeit und nennt ihre Quellen. Die Zeitpositionen im Funkmitschnitt bleiben getrennt von der Uhrzeit des Einsatzes.
+- [x] **Die Offline-Fallakte abschnittsweise bereitstellen.**
+  - [Sieben ZIP-Pakete](lehrkraft/etappen/) enthalten jeweils nur die neuen Aufträge, Beweise und zugehörigen Hilfen. Das erste enthält zusätzlich die Probe und das Logbuch. Die Hinweise im ZIP erklären die Suche im Editor und die Arbeit mit entpackten Dateien. Die Gesamtakte bleibt für die Vorbereitung verfügbar.
+- [x] **Mehr Zeit für die abschließende KI-Diskussion einplanen.**
+  - Der [Ablauf](KONZEPT.md#unterrichtsverlauf) reserviert Minute 80–90 für Radiotexte, Methoden, Verantwortung und Sicherung. Die [Gesprächskarten](lehrkraft/README.md#gesprächskarten-für-die-letzten-zehn-minuten) helfen beim Vergleich. Eine zweite Doppelstunde ist als Alternative für den Nachtrag vorgesehen.
 
 ---
 
-## Gesamtfazit
+## Gesamtfazit der ursprünglichen Analyse
 
 **„Die letzte Nachricht von LUMA“ besitzt bereits eine sehr gute Grundlage für ein informatisches Exitgame.** Besonders die persönliche Geschichte um Nele, die sechs Fenster und das Küchenfenster hebt das Spiel von einer gewöhnlichen Sammlung unabhängiger Informatikrätsel ab.
 

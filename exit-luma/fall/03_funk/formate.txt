@@ -4,3 +4,6 @@ JPG   FF D8 FF
 PDF   25 50 44 46
 PNG   89 50 4E 47 0D 0A 1A 0A
 Die Punkte stehen für beliebige Bytes. Nur an einer Kopie arbeiten.
+Kontrollwert des Bildkopfs: zwei Bytes an den Adressen 1D und 1E
+(hexadezimal, erstes Byte bei 00). In einer Ansicht mit 16 Bytes je
+Zeile liegen sie in Zeile 10, Spalte D und E. Beispiel: A3 und 08 → A308.

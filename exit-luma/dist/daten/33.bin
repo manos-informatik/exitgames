@@ -1,8 +1,0 @@
-STADTWERKE FALKENBRÜCK   /   IT   /   Hexdump
-
-Adresse    Bytes                     ASCII
-00000020   46 55 4E 4B 00 07 2E      FUNK...
-
-Ein Byte, zwei Hexziffern. Rechts stehen die zugehörigen Zeichen.
-Für Bytes ohne druckbares Zeichen zeigt die Ansicht einen Punkt.
-Auch das Zeichen 2E erscheint als Punkt.

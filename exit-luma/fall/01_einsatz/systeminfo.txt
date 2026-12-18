@@ -1,0 +1,16 @@
+STADTWERKE FALKENBRÜCK   /   Anlagenübersicht    WEST
+
+LUMA    seit Oktober 2025
+Das KI-Modell schätzt aus den Messwerten, wie stark das Netz
+in den nächsten Sekunden ausgelastet sein wird. Erreicht der
+Messwert oder die Prognose den Grenzwert, meldet der Netzwächter
+LASTGRENZE. Er protokolliert die Quelle getrennt.
+
+Die Schutzsteuerung hat feste Regeln. Erst prüft sie die Reserve,
+dann schaltet sie bei Bedarf nachrangige Verbraucher ab.
+Kritische Einrichtungen behalten Vorrang. Der Ersatzplatz kann
+die Steuerung von Hand übernehmen.
+
+Das Meldungsfenster teilen sich mehrere Dienste. Es zeigt immer
+die jüngste Zeile und bei Textnachrichten nur Stunde und Minute.
+Die Systemmeldungen und alle Kameras nutzen die Stationsuhr.

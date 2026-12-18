@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { archive, scenes, prologue } from '../dist/archiv.js'
+import { archive, scenes, prologue, packages } from '../dist/archiv.js'
 import { newGame, initial, validSave, run, pending, open, unlocked, complete, suggestions, logbook, tasks, path } from '../dist/game.js'
 import { routes, solutions, wrong } from './cases.js'
 
@@ -20,14 +20,16 @@ const roundTrip = g => {
 }
 
 test('Aufträge, Hinweise, Dateiinhalt und Veröffentlichungsumfang',()=>{
-  assert.equal(archive.flatMap(a=>a.files).length,34)
+  assert.equal(archive.flatMap(a=>a.files).length,43)
   assert.equal(prologue.length,10)
-  assert.match(prologue[4].text,/08:17:06/)
+  assert.doesNotMatch(JSON.stringify(prologue),/08:17:06/)
+  assert.match(prologue[4].text,/08:17 +Nele/)
   assert.match(prologue[6].text,/08:17:07/)
-  assert.equal(readdirSync('dist/daten').length,34)
-  assert.deepEqual(readdirSync('dist').sort(),['app.js','archiv.js','bruecke.svg','daten','game.js','index.html','style.css'])
-  for (const file of ['app.js','archiv.js','game.js','index.html','style.css']) {
-    assert.doesNotMatch(readFileSync('dist/'+file,'utf8'),/\u00b7|\bprobe\b|Antwortformat|freiwillig/i)
+  assert.deepEqual(readdirSync('dist/daten').sort(),[...archive.flatMap(a=>a.files.map(f=>f.url)),...Object.values(packages)].map(f=>f.slice(6)).sort())
+  assert.equal(new Set(archive.flatMap(a=>a.files.map(f=>f.download))).size,43)
+  assert.deepEqual(readdirSync('dist').sort(),['app.js','archiv.js','bruecke.svg','check.js','daten','etappen.js','game.js','index.html','style.css'])
+  for (const file of ['app.js','archiv.js','check.js','etappen.js','game.js','index.html','style.css']) {
+    assert.doesNotMatch(readFileSync('dist/'+file,'utf8'),/\u00b7|Antwortformat|freiwillig|Ruth Hansen|8cea220b|08:17:06|NOTSTROM|WEST-04|K8 RUHEMODUS|173068/i)
   }
   const dirs = readdirSync('fall').filter(f=>/^\d\d_/.test(f)).sort()
   for (const [id,a] of archive.entries()) {
@@ -39,6 +41,7 @@ test('Aufträge, Hinweise, Dateiinhalt und Veröffentlichungsumfang',()=>{
     }
     const g = newGame(id)
     assert.equal(text(g,'pwd'),path(id))
+    if (!id) run(g,'cd probe')
     for (const {name,url} of a.files) {
       const original = readFileSync(dir+(id ? name : 'probe.txt'))
       let expected = original
@@ -64,7 +67,7 @@ test('Aufträge, Hinweise, Dateiinhalt und Veröffentlichungsumfang',()=>{
 
 test('Shell - Suche, Pfade, unzulässige Eingaben und Vervollständigung',()=>{
   const g = newGame()
-  assert.equal(text(g,'grep wArN einsatz.log'),'08:16:54 WARN LASTGRENZE\n08:17:04 WARN VERBINDUNG INSTABIL')
+  assert.equal(text(g,'grep wArN einsatz.log'),'08:15:18 WARN PARK BATTERIE SCHWACH\n08:15:54 WARN HAFEN FUNKPAKET UNVOLLSTAENDIG\n08:16:54 WARN NETZ LASTGRENZE\n08:17:04 WARN VERBINDUNG INSTABIL')
   assert.match(text(g,'grep .* einsatz.log'),/Keine Treffer/)
   assert.match(text(g,'grep frühschicht einsatz.log'),/Frühschicht/)
   assert.match(text(g,'help'),/LINUX[\s\S]*SPIEL/)
@@ -88,7 +91,7 @@ test('Shell - Suche, Pfade, unzulässige Eingaben und Vervollständigung',()=>{
   run(g,'cd funk')
   run(g,'cd kamera')
   assert.equal(g.dir,2)
-  assert.deepEqual(suggestions(g,'cat '),['zufahrt.jpg','auftrag.txt'])
+  assert.deepEqual(suggestions(g,'cat '),['standorte.txt','zufahrt_147.jpg','zufahrt_148.jpg','auftrag.txt'])
   assert.equal(text(g,'cat formate.txt'),text(g,'get /'))
   run(g,'cd ~')
   assert.equal(g.dir,1)
@@ -98,13 +101,20 @@ test('Tutorial ist isoliert',()=>{
   const g = newGame(0)
   assert.equal(text(g,'pwd'),'~/tutorial')
   assert.match(logbook(g),/Tutorial\ntutorial.txt/)
+  assert.equal(text(g,'ls'),'probe/')
+  assert.deepEqual(suggestions(g,'cd p'),['probe'])
+  run(g,'cd probe')
+  assert.equal(text(g,'pwd'),'~/tutorial/probe')
+  assert.equal(text(g,'grep steht tutorial.txt'),'Verbindung steht')
   assert.deepEqual(suggestions(g,'cat t'),['tutorial.txt'])
   assert.equal(text(g,'ls'),'tutorial.txt')
   assert.equal(text(g,'cat tutorial.txt').trim(),'Verbindung steht')
   assert.equal(text(g,'hint 1'),'Was meldet die Verbindung?')
   assert.match(text(g,'hint 2'),/cat tutorial.txt/)
-  for (const cmd of ['cd ..','cd ~','cd kamera','solve 08:16:54','nachtrag','status','reset','cat einsatz.log']) assert.equal(run(g,cmd)[0].type,'warn')
-  assert.deepEqual(g,newGame(0))
+  for (const cmd of ['cd kamera','solve 08:16:54','nachtrag','status','reset','cat einsatz.log']) assert.equal(run(g,cmd)[0].type,'warn')
+  run(g,'cd ..')
+  assert.equal(text(g,'ls'),'probe/')
+  assert.deepEqual(g,{...newGame(0),practiceFolder:false})
 })
 
 for (const [i,route] of routes.entries()) test('Spielweg '+route.join(' → '),()=>{
@@ -159,6 +169,13 @@ for (const [i,route] of routes.entries()) test('Spielweg '+route.join(' → '),(
     const out = run(g,'solve '+solutions[id].at(-1))
     assert.equal(out[0],scenes['reply'+id])
     if ([1,3,7].includes(step)) assert.deepEqual(out.filter(e=>e.type==='nele'),[scenes['reply'+id]])
+    if (id===7) {
+      assert(!complete(g))
+      assert.doesNotMatch(text(g,'status'),/Die Nachricht erschien drei Sekunden danach/)
+      assert.equal(run(g,'nachtrag')[0].type,'warn')
+      assert.equal(run(roundTrip(g),'bericht')[0].action,'edit')
+      out.push(...run(g,'sendung'))
+    }
     while (pending(g)) {
       g = roundTrip(g)
       const saved = structuredClone(g)
@@ -262,16 +279,16 @@ test('Spur 07 verbindet den Widerspruch am Messpunkt mit Wartung und Küchenzeil
   const brief = text(g,'cat auftrag.txt')
   const receipt = text(g,'cat leitstelle.txt')
   const manual = text(g,'cat handbuch.txt')
-  assert.match(scenes.question.text,/K8[\s\S]*61 Prozent[\s\S]*95[\s\S]*Wartungswagen/)
+  assert.match(scenes.question.text,/QUELLE[\s\S]*Wartungswagen/)
   assert.match(prologue[3].text,/Meldungsfenster[\s\S]*Stadt-KI[\s\S]*Übungsleitung/)
   assert.match(brief,/Konfigurationsdatei[\s\S]*\.cfg[\s\S]*leitstelle\.txt[\s\S]*Prüfsumme/)
   assert.match(brief,/Textkanal der Übung[\s\S]*Meldungsfenster[\s\S]*Küche[\s\S]*handbuch\.txt/)
   assert.match(manual,/Textdatei[\s\S]*cat DATEINAME[\s\S]*TON=1[\s\S]*SHA-256[\s\S]*Fingerabdruck/)
   assert.match(manual,/TEXTKANAL=1[\s\S]*Meldungsfenster/)
-  assert.match(receipt,/08:16:40[\s\S]*SHA-256[\s\S]*[0-9a-f]{64}/)
+  assert.match(receipt,/08:16:40[\s\S]*SHA-256[\s\S]*[0-9a-f]{56}\?{8}/)
   assert.match(manual,/TEST=0[\s\S]*TEST=1[\s\S]*START_NACH_SEKUNDEN[\s\S]*\+00:12 +Textkanal/)
   assert.doesNotMatch(brief+receipt+manual+text(g,'hint 1'),/sued\.cfg|08:17:06|CyberChef/i)
-  assert.match(text(g,'hint 2'),/tools cyberchef.*SHA2.*256 Bit.*64 Zeichen/)
+  assert.match(text(g,'hint 2'),/tools cyberchef.*SHA2.*256 Bit.*56 lesbaren Zeichen/)
   assert.match(scenes.clocks.text,/08:16:54[\s\S]*08:17:03[\s\S]*08:17:06[\s\S]*08:17:07/)
 })
 
@@ -287,11 +304,21 @@ test('Spur 10 lässt sich mit Archivkarte und Kursheft ohne Hilfen entschlüssel
   assert.match(course,/letzte Bit[\s\S]*gerade +[01]{7}0 +0[\s\S]*ungerade +[01]{7}1 +1/)
   const row = text(g,'grep 17;Rot farbwerte.csv')
   const bits = row.split(';').slice(2).map(n=>Number(n)%2).join('')
-  assert.equal(bits.length,16)
+  assert.equal(bits.length,24)
   const initials = bits.match(/.{8}/g).map(b=>course.match(new RegExp(b+' +([A-Z])'))[1]).join('')
-  assert.ok(solutions[10].includes(initials))
+  assert.ok(solutions[10].includes(initials.slice(0,2)+' '+initials[2]))
   const first = text(g,'hint 1')
   assert.match(first,/archivkarte\.txt.*Spur 08.*Spur 09/)
   assert.doesNotMatch(first,/Zettel|Rot|ungerade/)
   assert.doesNotMatch(brief+card+course+first+text(g,'hint 2'),/\bRH\b|Ruth Hansen/)
+})
+
+test('Zeitlinie enthält nur ermittelte Daten, deutsche Hilfe bleibt freiwillig',()=>{
+  const g = newGame()
+  assert.match(text(g,'zeitlinie'),/Noch keine/)
+  assert.equal(text(g,'hilfe 1'),text(g,'hint 1'))
+  play(g,1)
+  assert.doesNotMatch(text(g,'zeitlinie'),/WEST-04|08:17:06/)
+  play(g,2)
+  assert.match(text(g,'zeitlinie'),/08:16:40.*WEST-04[\s\S]*08:16:54[\s\S]*08:17:03/)
 })

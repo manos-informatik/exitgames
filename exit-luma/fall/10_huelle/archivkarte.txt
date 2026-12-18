@@ -10,4 +10,4 @@ M9   Grün
 
 Die Bänder stehen in jeder Schachtel in derselben Reihenfolge.
 Band 1 gehört zur obersten Bildzeile, Band 24 zur untersten.
-P1 liegt ganz links, P16 ganz rechts. Lest von links nach rechts.
+P1 liegt ganz links, P24 ganz rechts. Lest von links nach rechts.

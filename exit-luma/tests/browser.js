@@ -36,11 +36,12 @@ await localTest(async(browser,url)=>{
     assert.equal(await focus(),'command','Fokus vor '+cmd)
     await insert(cmd)
     await press('Enter')
+    await page.waitForFunction(()=>!document.getElementById('command').readOnly)
   }
   const text = sel=>$(sel).innerText()
   const output = ()=>text('.message:last-child')
   const stored = ()=>page.evaluate(k=>localStorage.getItem(k),key)
-  const game = async()=>JSON.parse(await stored()).game
+  const game = async()=>JSON.parse(await stored())?.game
   const shot = async name=>{
     if (process.env.LUMA_SHOTS) await page.screenshot({path:process.env.LUMA_SHOTS+'/luma-'+name+'.png'})
   }
@@ -54,7 +55,10 @@ await localTest(async(browser,url)=>{
     const ready = page.waitForEvent('download')
     await trigger()
     const download = await ready.catch(async err=>{console.error(cmd, downloads.size, await output(),errors); throw err})
-    const name = cmd==='export' ? 'LUMA-Logbuch.txt' : cmd.slice(4)
+    const source=cmd.slice(4)
+    const id=cmd==='export' ? null : (await game())?.dir
+    const name=cmd==='export' ? 'LUMA-Logbuch.txt' :
+      /^(auftrag|handbuch|formate|vorgang)\.txt$/.test(source) ? String(id).padStart(2,'0')+'_'+source : source
     assert.equal(download.suggestedFilename(),name)
     return readFile(await download.path())
   }
@@ -101,14 +105,18 @@ await localTest(async(browser,url)=>{
     await press('Enter')
   }
   await command('tutorial')
+  await command('cd probe')
   await command('cat tutorial.txt')
   assert.equal((await $('.data').last().innerText()).trim(),'Verbindung steht')
   assert.match(await output(),/Weiter mit ls/)
   await command('ls')
+  await command('grep steht tutorial.txt')
   await getAll(0)
+  await command('tools')
+  await command('solve bereit')
   await command('solve steht')
   assert.match(await output(),/Tutorial abgeschlossen/)
-  assert.match(await text('#side'),/4 \/ 4/)
+  assert.match(await text('#side'),/8 \/ 8/)
   await shot('tutorial')
   for (const cmd of ['help','tools','hint 1','hint 2','log']) await command(cmd)
   await insert('Team Test')
@@ -195,6 +203,10 @@ await localTest(async(browser,url)=>{
   await page.route('**/daten/*.bin',route=>route.abort())
   await command('get einsatz.log')
   await page.getByText('Download fehlgeschlagen.',{exact:false}).waitFor()
+  await command('solve '+solutions[1][0])
+  assert.match(await output(),/Abschnitt nicht geladen/)
+  assert.deepEqual((await game()).solved,[])
+  await press('Escape')
   await page.unroute('**/daten/*.bin')
   await command('bild')
   await command('effekte')
@@ -226,10 +238,10 @@ await localTest(async(browser,url)=>{
   assert.match(await output(),/Meint ihr/)
   await command('12:34:00')
   assert.match(await output(),/solve/)
-  for (let i=0;i<2;i++) await command('solve 12:34:00')
+  for (let i=0;i<2;i++) await command('solve 12:34:00 7')
   assert.match(await output(),/hint 1/)
   await command('ton')
-  await command('solve 08:16:54')
+  await command('solve 08:16:54 9')
   await command('cd kamera/')
   await command('cat auftrag.txt')
   assert.match(await text('#progress'),/1 \/ 7/)
@@ -344,6 +356,18 @@ await localTest(async(browser,url)=>{
       await command('solve '+solutions[id][i%solutions[id].length])
       assert.equal((await game()).solved.at(-1),id)
       if (notes && step===1) await resume('weiter')
+      if (id===7) {
+        assert.equal(await $('#history .radio').count(),0)
+        assert.match(await text('#side'),/sendung/)
+        if (notes) {
+          await command('bericht')
+          await insert(report)
+          await resume('weiter')
+          assert.equal(await $('textarea').inputValue(),report)
+          await press('Escape')
+        }
+        await command('sendung')
+      }
       let pages = 0
       while (await $('#readMore').isVisible()) {
         if (notes && step===6 && pages===1) await resume('start')
@@ -354,7 +378,7 @@ await localTest(async(browser,url)=>{
         assert(++pages<9)
       }
       assert.equal((await game()).dir,id)
-      assert.equal(pages,[0,0,1,0,2,2,5,0,1,5][step])
+      assert.equal(pages,[0,0,1,0,2,2,4,0,1,5][step])
       if (id===7) {
         assert.equal(await $('body.revealed').count(),1)
         if (!i) await screenshotLater('main')
@@ -373,7 +397,7 @@ await localTest(async(browser,url)=>{
           assert.match(await output(),/drei weitere Rätsel.*nachtrag/)
           await command('bericht')
           assert((await text('#side')).includes(note))
-          await insert(report)
+          assert.equal(await $('textarea').inputValue(),report)
           await press('F2')
           assert.equal(await focus(),'side')
           await press('F2')
@@ -412,8 +436,8 @@ await localTest(async(browser,url)=>{
     }
     console.log('Abspann',route.join(' → '),notes ? 'mit Notizen und Bericht' : 'ohne Notizen')
   }
-  assert.equal(downloads.size,34)
-  console.log(downloads.size,'Downloads geprüft - 24 unveränderte Inhalte und 10 gekürzte Aufträge')
+  assert.equal(downloads.size,43)
+  console.log(downloads.size,'Downloads geprüft - 33 unveränderte Inhalte und 10 gekürzte Aufträge')
 
   const full = await stored()
   await page.reload()
@@ -443,6 +467,15 @@ await localTest(async(browser,url)=>{
   assert.equal(await text('#history'),'')
   await press('ArrowUp')
   assert.equal(await $('#command').inputValue(),'')
+  const legacy=JSON.parse(full)
+  legacy.version=1
+  delete legacy.game.broadcast
+  await page.evaluate(([k,v])=>localStorage.setItem(k,JSON.stringify(v)),[key,legacy])
+  await page.reload()
+  await command('weiter')
+  await command('zeitlinie')
+  assert.match(await output(),/Ruth Hansen/)
+  assert.equal((await game()).broadcast,true)
   await page.evaluate(k=>localStorage.setItem(k,'{"version":123}'),key)
   await page.reload()
   assert.match(await text('#notice'),/Unbekanntes Speicherformat/)
@@ -456,9 +489,9 @@ await localTest(async(browser,url)=>{
   await fresh('reduce',()=>Object.defineProperty(window,'localStorage',{get:()=>{throw new Error('Zugriff blockiert')}}))
   assert.match(await text('#notice'),/Neuladen[\s\S]*export/)
   await command('start')
-  await command('solve 8:16:54')
+  await command('solve 8:16:54 9')
   await command('cd funk')
-  await command('solve png 3')
+  await command('solve png c7c0 3')
   assert.match(await output(),/cd kamera/)
   assert.match((await copy('export')).toString(),/Spur 03 .*gelöst/)
   await page.reload()

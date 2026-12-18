@@ -1,47 +1,44 @@
-import { archive, scenes } from './archiv.js'
+import { archive, scenes, facts } from './archiv.js'
+import { check } from './check.js'
+import { needed } from './etappen.js'
 
-// Nur Formate und Fragen werden angezeigt. Der gesamte normalisierte Text muss passen.
+// Frage, Eingabeformat und Formprüfung. Nur bei passender Form den gesamten Wert prüfen.
 export const tasks = [
-  ['Was meldet die Verbindung?', 'WORT', /^\S+$/, /^steht$/],
-  ['Wann kam die erste Warnung?', 'HH:MM:SS', /^\d{1,2}:\d\d:\d\d$/, /^0?8:16:54$/],
-  ['Welche Kamera hat den Wagen wann aufgenommen?', 'KENNUNG HH:MM:SS', /^\S+ \d{1,2}:\d\d:\d\d$/, /^west-?04 0?8:16:40$/],
-  ['Was für eine Datei ist das und welches Wort steht darin?', 'DATEITYP WORT', /^\S+ \S+$/, /^png (drei|3)$/],
-  ['Welches Wort wurde gefunkt?', 'KLARTEXT', /^\S+$/, /^notstrom$/],
-  ['Welches Gebäude hat Vorrang und wie viele große Fenster sind oben hell?', 'GEBÄUDE ANZAHL', /^\S+ \S+$/, /^(klinik|krankenhaus) (6|sechs)$/],
-  ['Welche ID gehört zu euren beiden Funden? Welcher Status galt zuletzt?', 'ID STATUS', /^\S+ \S+$/, /^k8 ruhemodus$/],
-  ['Welche Konfigurationsdatei hat LUMA geladen und wann müsste die Übungsnachricht erscheinen?', 'DATEINAME HH:MM:SS', /^\S+\.\S+ \d{1,2}:\d\d:\d\d$/, /^s(ue|ü)d\.cfg 0?8:17:06$/],
-  ['Wie lautet die Funkkennung?', 'FUNKKENNUNG', /^[a-z]\d$/, /^m7$/],
-  ['Welcher Fehler und welche Bandnummer stehen auf dem passenden Beleg?', 'FEHLER BANDNUMMER', /^\S+ \S+ (band )?\d+$/, /^profil verwechselt (band )?17$/],
-  ['Welches Kürzel gehört zu unserer Aufnahme?', 'KÜRZEL', /^[a-z]{2}$/, /^rh$/]
+  ['Was meldet die Verbindung?', 'WORT', /^\S+$/],
+  ['Wann kam die erste Lastwarnung? Wie viele Sekunden bis Licht aus?', 'HH:MM:SS SEKUNDEN', /^\d{1,2}:\d\d:\d\d \d+$/],
+  ['Welche Kamera, Aufnahmezeit und Exportzeit gehören zum Wagen?', 'KENNUNG AUFNAHME EXPORT', /^\S+( \d{1,2}:\d\d:\d\d){2}$/],
+  ['Welcher Dateityp, Kontrollwert und welches Wort?', 'TYP HEX WORT', /^\S+ [0-9a-f]{4} \S+$/],
+  ['Welcher Plan und welche Gruppe wurden gefunkt?', 'PLAN GRUPPE', /^\S+ \S+$/],
+  ['Welches Gebäude, wie viele große helle Fenster oben und welches Feld?', 'GEBÄUDE ANZAHL FELD', /^\S+ \S+ \S+$/],
+  ['Welche ID, welcher letzte Status und wann?', 'ID STATUS HH:MM:SS', /^\S+ \S+ \d{1,2}:\d\d:\d\d$/],
+  ['Welche Datei, welches Hashende und wann kam die Nachricht?', 'DATEI HASHENDE HH:MM:SS', /^\S+\.cfg [0-9a-f]{8} \d{1,2}:\d\d:\d\d$/],
+  ['Wie lautet die Funkkennung?', 'FUNKKENNUNG', /^[a-z]\d$/],
+  ['Wo beginnt das ZIP? Welcher Fehler und welches Band?', 'ADRESSE FEHLER BAND', /^(?:0x[\da-f]+|\d+) \S+ \S+ (band )?\d+$/],
+  ['Welches Kürzel und welcher Kontrollbuchstabe?', 'KÜRZEL KONTROLLE', /^[a-z]{2} [a-z]$/]
 ]
-
 export const investigations = {
-  6: {
-    questions: ['Was lässt sich im Hexdump lesen?', 'Welcher Vorgang passt zu beiden Funden?', 'Was war sein letzter Status?'],
-    findings: [['Spur 04','NOTSTROM'],['Spur 05','KLINIK']]
-  },
-  7: {
-    questions: ['Welche .cfg-Datei hat LUMA geladen?', 'Warum gab es bei 61 % Last Alarm?', 'Wann müsste die Übungsnachricht erscheinen?'],
-    findings: [['08:16:54','Alarm bei 61 % Last'],['08:17:07','K8 im Ruhemodus']]
-  },
-  10: {
-    questions: ['Wo im Brückenbild müsst ihr suchen?', 'Was verrät Neles Randnotiz über die Farbwerte?', 'Welche zwei Buchstaben lest ihr?'],
-    findings: [['Spur 08','Funkplatz M7'],['Spur 09','Band 17']]
-  }
+  6: ['Was lässt sich im Hexdump lesen?', 'Welcher Vorgang passt zu beiden Funden?', 'Wann galt welcher letzte Status?'],
+  7: ['Welche .cfg-Datei und welche acht fehlenden Hexziffern?', 'Warum gab es bei 61 % Last Alarm?', 'Wann müsste die Übungsnachricht erscheinen?'],
+  10: ['Wo im Brückenbild müsst ihr suchen?', 'Was verrät Neles Randnotiz über die Farbwerte?', 'Welches Kürzel und welcher Kontrollbuchstabe?']
 }
-
-// Beispiele enthalten keine Falldaten. Erkenntnisse erscheinen erst nach der Lösung.
-export const examples = ['bereit', '12:34:56', 'NORD-01 12:34:56', 'JPG MOND', 'MORGEN',
-  'SCHULE 4', 'A1 PAUSE', 'test.cfg 12:34:56', 'A1', 'KABEL DEFEKT 42', 'AB']
+export const examples = ['bereit', '12:34:56 11', 'NORD-01 12:34:56 12:44:12', 'JPG A308 MOND', 'MORGEN ADLER',
+  'SCHULE 4 T15', 'A1 PAUSE 12:34:56', 'test.cfg a1b2c3d4 12:34:56', 'A1', '0x1F KABEL DEFEKT 42', 'AB C']
 const formats = [
-  'Gebt das zweite Wort der Datei ein.', 'Die Uhrzeit braucht Stunden, Minuten und Sekunden.',
-  'Gebt zuerst die Kamerakennung und dann die Uhrzeit mit Sekunden ein.',
-  'Gebt zuerst den Dateityp und dann das Wort ein.', 'Gesucht ist ein einziges Wort.',
-  'Gebt das Gebäude und danach die Anzahl ein.', 'Gebt die ID und danach den Status ein.',
-  'Gebt den Dateinamen mit .cfg und die berechnete Uhrzeit der Übungsnachricht ein.',
+  'Gebt das zweite Wort der Datei ein.', 'Uhrzeit mit Sekunden, dann Abstand in Sekunden.',
+  'Kamerakennung, dann zwei Uhrzeiten mit Sekunden.',
+  'Dateityp, vier Hexziffern ohne Leerzeichen und Wort.', 'Zwei Wörter, zuerst der Plan.',
+  'Gebäude, Anzahl und Feldkennung.', 'ID, Status und Uhrzeit mit Sekunden.',
+  'Datei mit .cfg, acht Hexziffern und Uhrzeit mit Sekunden.',
   'Die Kennung besteht aus einem Buchstaben und einer Ziffer.',
-  'Gebt zwei Wörter für den Fehler und danach die Bandnummer ein.', 'Gesucht sind zwei Buchstaben.'
+  'Startadresse (dezimal oder mit 0x), zwei Wörter und Bandnummer.', 'Zwei Buchstaben, ein Leerzeichen und ein Kontrollbuchstabe.'
 ]
+const reflect = [null, 'Welche Warnung betrifft wirklich das Netz?', 'Welches Datum beschreibt nur den Export?',
+  'Habt ihr den Kontrollwert aus dem Dateikopf abgelesen?', 'Passen Kanal, RX und Teilnummer?',
+  'Welche Kamera gehört zur Schranke?', 'Gehören Plan, Ziel und Zeit zur selben ID?',
+  'Habt ihr die unveränderte Datei geprüft und beide Zeitabstände berücksichtigt?',
+  'Welcher Zeitbereich gehört zum Wagen?', 'Wo beginnt der Anhang und welche Nummer trägt der Beleg?',
+  'Passen Farbe, Zeile und Leserichtung?']
+
 export const lessons = [null,
   ['Protokolle', 'Zeitstempel zeigen, in welcher Reihenfolge Ereignisse erfasst wurden.'],
   ['Metadaten', 'Aufnahme und Export eines Fotos können verschiedene Zeitstempel haben.'],
@@ -67,9 +64,9 @@ export const names = id => archive[id].files.filter(f => f.name !== 'auftrag.txt
 export const path = id => id === 1 ? '~' : '~/' + archive[id].folder
 export const normalize = text => text.trim().replace(/\s+/gu, ' ').toLowerCase()
 export const newGame = (dir = 1) => ({
-  dir, solved: [], extra: false, seen: [], team: '', notes: {}, report: '', editor: '', elapsed: 0
+  dir, solved: [], broadcast: false, extra: false, seen: [], team: '', notes: {}, report: '', editor: '', elapsed: 0
 })
-export const initial = () => ({version: 1, game: null, picture: true, effects: true})
+export const initial = () => ({version: 2, game: null, picture: true, effects: true})
 
 // Eine Freigabe gehört zur letzten gelesenen Seite eines Übergangs.
 const gates = {
@@ -89,7 +86,7 @@ function timeline(g) {
     if ([2,3].includes(id) && events.includes('reply' + (5-id))) events.push('tin')
     if ([4,5].includes(id) && events.includes('reply' + (9-id))) events.push('memory', 'backup')
     if (id === 6) events.push('meter', 'question')
-    if (id === 7) {
+    if (id === 7 && g.broadcast) {
       events.push('clocks', 'call', 'ben', 'mouse', 'window')
       if (g.extra) events.push('extra')
     }
@@ -105,20 +102,21 @@ export function advance(g) {
   g.seen.push(key)
   const out = [scenes[key]]
   if (!pending(g)) {
-    if (key === 'window' || key === 'tilt') out.push(summary(g))
+    if (key === 'reply7') out.push(info('Redaktion    bericht – schreiben    sendung – direkt zu Ben'))
+    else if (key === 'window' || key === 'tilt') out.push(summary(g))
     else out.push(info('Weiter mit    ' + open(g).map(id => 'cd ' + archive[id].folder + '  –  ' + archive[id].title).join('\n             ')))
   }
   return out
 }
 
 export function validSave(save) {
-  if (save?.version !== 1 || typeof save.picture !== 'boolean' || typeof save.effects !== 'boolean') return false
+  if (save?.version !== 2 || typeof save.picture !== 'boolean' || typeof save.effects !== 'boolean') return false
   for (const name of ['sound','contrast','large','focus']) {
     if (Object.hasOwn(save,name) && typeof save[name] !== 'boolean') return false
   }
   const g = save.game
   if (g === null) return true
-  if (!g || !Array.isArray(g.solved) || !Array.isArray(g.seen) || typeof g.extra !== 'boolean' ||
+  if (!g || !Array.isArray(g.solved) || !Array.isArray(g.seen) || typeof g.extra !== 'boolean' || typeof g.broadcast !== 'boolean' ||
       !['','log','bericht'].includes(g.editor) || typeof g.team !== 'string' || typeof g.report !== 'string' ||
       !g.notes || typeof g.notes !== 'object' || Array.isArray(g.notes) ||
       !Number.isSafeInteger(g.elapsed) || g.elapsed < 0 || g.elapsed > 8.64e15 - 86_400_000) return false
@@ -127,15 +125,19 @@ export function validSave(save) {
   for (const id of g.solved) {
     if (!open(check).includes(id)) return false
     check.solved.push(id)
-    if (id === 7) check.extra = g.extra
+    if (id === 7) {
+      check.broadcast = g.broadcast
+      check.extra = g.extra
+    }
     check.seen = timeline(check)
   }
-  if (g.extra !== check.extra || (g.extra && !g.seen.includes('extra')) ||
+  if (g.broadcast !== check.broadcast || (g.broadcast && !g.seen.includes('clocks')) ||
+      g.extra !== check.extra || (g.extra && !g.seen.includes('extra')) ||
       !unlocked(g).includes(g.dir) || g.dir === 0 ||
       !g.seen.every((key, i) => key === check.seen[i]) || g.seen.length > check.seen.length ||
       (g.solved.length && !g.seen.includes('reply' + g.solved.at(-1))) ||
       (pending(g) && (g.editor || g.dir !== g.solved.at(-1))) ||
-      ((g.editor === 'bericht' || g.report) && !complete(g))) return false
+      ((g.editor === 'bericht' || g.report) && !g.solved.includes(7))) return false
   if (g.noteId !== undefined && (g.editor !== 'log' || !unlocked(g).includes(g.noteId))) return false
   return Object.entries(g.notes).every(([id, note]) => unlocked(g).includes(Number(id)) &&
     Array.isArray(note) && note.length === fields.length && note.every(v => typeof v === 'string'))
@@ -152,6 +154,7 @@ const shell = {
 }
 const common = {
   get: ['get DATEI', 'Kopie herunterladen - z. B. get tutorial.txt'],
+  hilfe: ['hilfe 1 / hilfe 2', 'Wie hint 1 oder hint 2'],
   hint: ['hint 1 / hint 2', 'Denkanstoß oder Methode lesen'],
   tools: ['tools [NAME]', 'Werkzeuge auflisten oder im neuen Tab öffnen'],
   log: ['log', 'Logbuch öffnen'],
@@ -167,7 +170,8 @@ const common = {
 }
 const tutorialCommands = {start:['start','Tutorial verlassen und den Fall öffnen']}
 const gameCommands = {
-  status: ['status', 'Spuren, Nachrichten und Prolog nachlesen'],
+  zeitlinie: ['zeitlinie', 'Belegte Ereignisse chronologisch lesen'],
+  status: ['status', 'Spuren und Nachrichten nachlesen'],
   prolog: ['prolog', 'Die Geschichte erneut lesen'],
   log: ['log [NUMMER]', 'Aktuelle oder freigeschaltete Spur bearbeiten'],
   akte: ['akte', 'Alle eigenen Einträge und Erkenntnisse lesen'],
@@ -178,7 +182,9 @@ const finalCommands = {
   bericht: ['bericht', 'Radiotext bearbeiten'],
   nachtrag: ['nachtrag', 'Drei weitere Rätsel im Archiv starten oder fortsetzen']
 }
-const available = g => ({...shell, ...common, ...(g.dir ? gameCommands : tutorialCommands), ...(complete(g) ? finalCommands : {})})
+const closing = g => complete(g) ? finalCommands : g.solved.includes(7) ?
+  {bericht:finalCommands.bericht,sendung:['sendung','Bens Korrektur hören, auch ohne Bericht']} : {}
+const available = g => ({...shell, ...common, ...(g.dir ? gameCommands : tutorialCommands), ...closing(g)})
 const info = text => ({ type:'info', text })
 export const warn = text => ({ type:'warn', text })
 const action = (name, value) => ({ action: name, value })
@@ -194,23 +200,43 @@ export function suggestions(g, input, startCommands = []) {
   if (!args.length) list = choices
   else if (g) {
     if (args.length === 1) {
+      if (cmd === 'cd' && !g.dir) list = ['probe','..','~']
       if (cmd === 'cd' && g.dir) list = ['~','..', ...unlocked(g).slice(1).map(id => archive[id].folder)]
       if (cmd === 'help') list = choices
       if (cmd === 'tools') list = Object.keys(tools)
-      if (cmd === 'hint') list = ['1', '2']
-      if (['get','cat'].includes(cmd)) list = archive[g.dir].files.map(f => f.name)
+      if (cmd === 'hint' || cmd === 'hilfe') list = ['1', '2']
+      if ((g.dir || g.practiceFolder) && ['get','cat'].includes(cmd)) list = archive[g.dir].files.map(f => f.name)
     }
-    if (cmd === 'grep' && args.length === 2) list = archive[g.dir].files.map(f => f.name)
+    if ((g.dir || g.practiceFolder) && cmd === 'grep' && args.length === 2) list = archive[g.dir].files.map(f => f.name)
   }
   return list.filter(item => item.startsWith(args.at(-1) ?? cmd))
+}
+
+function normalizeAddress(id,answer) {
+  return id===9 ? answer.replace(/^0x0+(?=[0-9a-f])/,'0x') : answer
+}
+function matches(id,answer) {
+  return id ? archive[id].checks.includes(check(id,normalizeAddress(id,answer))) : answer === 'steht'
+}
+
+// Vor der Zustandsänderung laden. Bei einem Netzfehler bleibt die Eingabe wiederholbar.
+export function prerequisites(g,raw) {
+  if (!g || !g.dir || pending(g)) return []
+  const cmd=normalize(raw)
+  if (cmd==='sendung' && g.solved.includes(7) && !g.broadcast) return ['radio']
+  if (cmd==='nachtrag' && complete(g) && !g.extra) return ['extra']
+  if (cmd.startsWith('solve ') && !g.solved.includes(g.dir) && matches(g.dir,cmd.slice(6))) {
+    return needed([...g.solved,g.dir],g.broadcast,g.extra)
+  }
+  return []
 }
 
 function solve(g, answer) {
   const id = g.dir
   if (g.solved.includes(id)) return [info('Bereits gelöst')]
-  const [,format, shape, correct] = tasks[id]
+  const [,format, shape] = tasks[id]
   if (!shape.test(answer)) return [warn(formats[id] + '\nsolve ' + format + '   Beispiel: solve ' + examples[id])]
-  if (!correct.test(answer)) return [{...warn('Die Antwort passt noch nicht zu den Belegen. Prüft eure Fundstelle.'), retry:true}]
+  if (!matches(id,answer)) return [{...warn('Die Antwort passt noch nicht zu den Belegen. Prüft eure Fundstelle.'), retry:true, reflection:reflect[id]}]
   if (!id) return [{type:'success',text:'✓ Verbindung bestätigt. Mit solve reicht ihr eure Antwort ein.'}]
   g.solved.push(id)
   return advance(g)
@@ -229,6 +255,7 @@ function nearby(word, names) {
   })
 }
 function fileCommand(g, cmd, args) {
+  if (!g.dir && !g.practiceFolder) return [info('Wechselt mit cd probe in den Übungsordner.')]
   const file = archive[g.dir].files.find(f => f.name === args.at(-1))
   if (!file) {
     const match = nearby(args.at(-1), archive[g.dir].files.map(f=>f.name))
@@ -272,7 +299,7 @@ function status(g) {
   return [
     {type:'map', text: unlocked(g).map(id => path(id).padEnd(15) + clue(g, id)).join('\n')},
     info('Aktuell - ' + now.title + '\n' + (g.solved.includes(g.dir) ?
-      'Gelöst. ' + nextCommands(g).join('    ') : tasks[g.dir][0] + '  -  solve ' + tasks[g.dir][1])),
+      'Gelöst. ' + (g.solved.includes(7) && !g.broadcast ? 'bericht    sendung' : nextCommands(g).join('    ')) : tasks[g.dir][0] + '  -  solve ' + tasks[g.dir][1])),
     ...g.seen.map(key => scenes[key]),
     ...(complete(g) ? [summary(g)] : [])
   ]
@@ -292,24 +319,30 @@ export function run(g, input) {
     return [unknown]
   }
   const usage = [warn('Eingabe - ' + commands[cmd][0])]
-  if (['cat','get','cd','hint'].includes(cmd) && args.length !== 1 ||
+  if (['cat','get','cd','hint','hilfe'].includes(cmd) && args.length !== 1 ||
       cmd === 'grep' && args.length !== 2 ||
-      !['log','solve','grep','cat','get','cd','hint','help','tools'].includes(cmd) && args.length) return usage
+      !['log','solve','grep','cat','get','cd','hint','hilfe','help','tools'].includes(cmd) && args.length) return usage
   switch (cmd) {
     case 'help':
       if (arg) return Object.hasOwn(commands, arg) ? [info(commands[arg].join(' - '))] : [unknown]
       return [{type:'data', text:'LINUX\n' + helpList(shell) + '\n\nSPIEL\n' +
-        helpList({...common, ...(g.dir ? gameCommands : tutorialCommands), ...(complete(g) ? finalCommands : {})})},
+        helpList({...common, ...(g.dir ? gameCommands : tutorialCommands), ...closing(g)})},
         info('Tab ergänzt Namen - ↑ ↓ Verlauf - Bild ↑ ↓ scrollen - Esc ' +
           (g.dir ? 'zurück' : 'beendet das Tutorial'))]
-    case 'pwd': return [info(path(g.dir))]
+    case 'pwd': return [info(g.practiceFolder?'~/tutorial/probe':path(g.dir))]
     case 'ls': {
+      if (!g.dir && !g.practiceFolder) return [{type:'data',text:'probe/'}]
       const dirs = unlocked(g).slice(1).map(id => archive[id].folder + '/  -  ' + stateLabel(g, id))
       const files = archive[g.dir].files.map(f => f.name).join('    ')
       return [{type:'data', text:[files, ...(g.dir === 1 ? dirs : [])].join('\n')}]
     }
     case 'cd': {
       const folder = arg.replace(/\/$/,'')
+      if (!g.dir) {
+        if (!['probe','..','~'].includes(folder)) return [inaccessible]
+        g.practiceFolder = folder==='probe'
+        return [info(g.practiceFolder?'~/tutorial/probe':'~/tutorial')]
+      }
       const id = g.dir && ['..','~'].includes(folder) ? 1 :
         unlocked(g).find(id => id && archive[id].folder === folder)
       if (!id) return [inaccessible]
@@ -329,7 +362,15 @@ export function run(g, input) {
       uploadWarning, 'Ansicht: bild, fokus, schrift, kontrast, effekte. Bestätigungston: ton.'
     ].join('\n'))]
     case 'status': return status(g)
-    case 'hint':
+    case 'zeitlinie': {
+      const rows=g.solved.flatMap(id=>facts[id] || []).sort(([a],[b])=>a.localeCompare(b))
+      return [{type:'data',text:rows.length ? rows.map(row=>row.join('  ')).join('\n') : 'Noch keine gesicherten Zeiten.'}]
+    }
+    case 'sendung':
+      g.broadcast=true
+      g.dir=7
+      return advance(g)
+    case 'hilfe': case 'hint':
       if (!['1','2'].includes(arg)) return usage
       return [{type:arg === '1' ? 'nele' : 'manual', text:archive[g.dir].hints[arg-1]}]
     case 'solve': return solve(g, arg)

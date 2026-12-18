@@ -8,8 +8,9 @@ speicher.bin als Hexdump angesehen. Erst dachte ich, da stehen nur Zahlen.
 Dann hab ich mitten zwischen den Punkten ein paar Buchstaben entdeckt. Die
 IT hat mir noch handbuch.txt dazugelegt.
 
-Welcher Vorgang passt zu unserem Funkspruch und dem Bild vom Westufer?
-Schickt mir seine ID und den letzten Status, den ihr für ihn belegen könnt.
+Welche ID verbindet den Plan aus dem Funkspruch mit dem Ziel auf dem
+Kontrollbild? Schickt mir den letzten belegten Status dieser ID samt
+Uhrzeit. Was können wir Ben über eine spätere Löschung sagen?
 
 Antwortformat und freiwillige Notizen
-ID und letzter Status für diese ID.
+ID, letzter Status und dessen Uhrzeit mit Sekunden.
