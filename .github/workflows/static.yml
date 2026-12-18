@@ -1,4 +1,4 @@
-name: Deploy LUMA to Pages
+name: Deploy Exitgames to Pages
 on:
   push:
     branches: ["main"]
@@ -22,12 +22,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Spiel separat bauen und prüfen
+      - name: LUMA bauen und prüfen
         working-directory: exit-luma
         run: |
           npm test
           mkdir -p "$RUNNER_TEMP/pages/exit-luma"
           cp -R dist "$RUNNER_TEMP/pages/exit-luma/dist"
+      - name: SOMA bauen und prüfen
+        working-directory: exit-soma
+        run: |
+          npm test
+          mkdir -p "$RUNNER_TEMP/pages/exit-soma"
+          cp -R dist "$RUNNER_TEMP/pages/exit-soma/dist"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/pages

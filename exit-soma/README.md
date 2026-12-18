@@ -44,7 +44,7 @@ Zum lokalen Test per HTTP im Ordner `exit-soma` ausführen und [lokal öffnen](h
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Für das Schulnetz ausschließlich den Inhalt von `dist/` einschließlich `daten/` unter einem eigenen Pfad bereitstellen. Relative Skripte und SVGs unverändert ausliefern. Die statische Oberfläche lädt spätere Inhalte schrittweise. Wer den Quelltext untersucht, kann Ergebnisse rekonstruieren. Für unbenotetes Üben vorgesehen. Es wurde nichts veröffentlicht. Der bestehende Pages-Workflow des Nachbarspiels bleibt unverändert.
+Für das Schulnetz ausschließlich den Inhalt von `dist/` einschließlich `daten/` unter einem eigenen Pfad bereitstellen. Relative Skripte und SVGs unverändert ausliefern. Die statische Oberfläche lädt spätere Inhalte schrittweise. Wer den Quelltext untersucht, kann Ergebnisse rekonstruieren. Für unbenotetes Üben vorgesehen. Der Pages-Workflow baut beide Spiele und stellt SOMA unter `/exitgames/exit-soma/dist/` bereit.
 
 Getestete Entwicklungsumgebung unter Linux mit Node 18.19.1, npm 9.2.0, Python 3.12.3 als `python3`, playwright-core 1.56.1 und installiertem Google Chrome 159.0.8154.112. Für den Build genügen Node und Python mit Standardbibliothek. Die npm-Abhängigkeit wird für die Browserprüfung gebraucht. Bei leerem npm-Cache benötigt die Installation Internet.
 
