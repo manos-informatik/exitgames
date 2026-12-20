@@ -11,12 +11,14 @@ Die sechs Stationen verbinden Informationen und Daten, ASCII, Kilo bis Tera, HTM
 ## Sofort spielen
 
 1. [SOMA-Spiel.zip](SOMA-Spiel.zip) vollständig in einen eigenen Ordner entpacken und **index.html** per Doppelklick öffnen. Im Projekt genügt [dist/index.html](dist/index.html). Der Ordner `daten` und die Dateien neben der Startseite müssen zusammenbleiben.
-2. **Tauchgang beginnen** erzählt den Prolog in drei Bildern. **Direkt ans Pult** zeigt die Kurzfassung. Die **Funkprobe** übt die Eingabe und das Umschalten einer Lampe getrennt von der Mission.
+2. Wer zum ersten Mal spielt, kann mit der **Funkprobe** anfangen. Prüft mit Ida die Deckkamera, vergleicht zwei Aufnahmen und schickt euren ersten Funkspruch ab. `weiter` führt zum Wachwechsel oder zurück zum bisherigen Spielstand. **Tauchgang beginnen** öffnet den Prolog ohne Übung. **Direkt ans Pult** zeigt die Kurzfassung.
 3. Im **Bordterminal** folgen die Funksprüche, Bilder, Messwerte und eure Antworten aufeinander. Die **Lesehilfe** zeigt die aktuelle Frage, die passenden Quellen und die nächsten Schritte. In kleinen Fenstern klappt ihr sie oben auf. Über **Funde** kommt ihr zu den freigegebenen Stationen.
 4. Tippt die Antwort ein oder ändert den Entwurf direkt im Instrument. Die Zeile unten zeigt, was ihr absendet. Beim letzten Auftrag wählt ihr zuerst eine Meldung. Mit Enter seht ihr euren Kurs. Erst **An Jona senden** gibt ihn frei.
 5. Öffnet an Deck die Riffaufnahme und blättert die Bilder einzeln weiter. Danach könnt ihr in der Bilanz die Befunde vergleichen. Funkrufzeichen, Bordbuch und Bericht sind freiwillig.
 
 ### Bedienung
+
+Mit `solve`, einem Leerzeichen und eurer Antwort prüft ihr eine Lösung. Bei der Funkprobe gebt ihr zum Beispiel `solve AN` oder `solve AUS` ein und drückt Enter. Ihr könnt auch die Schaltflächen unter den Bildern benutzen. Sie füllen die Eingabezeile aus.
 
 Ein `/` unterbricht einen angefangenen Versuch. Gebt etwa `hint 1` ein. Danach könnt ihr an derselben Stelle weiterschreiben. Esc bricht den Befehl ab. **Hinweise** bietet vier einzeln abrufbare Hilfen. **Begriffe** führt zum Glossar. Unter **Ansicht** lassen sich große Schrift, hoher Kontrast und eine Darstellung ohne Illustrationen einschalten.
 

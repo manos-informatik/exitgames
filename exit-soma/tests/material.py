@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as folder:
                 data = (Path(folder)/name).read_bytes()
                 assert data == (Path('material')/name).read_bytes()
                 assert b'http' not in data and b'<script' not in data
-                assert not any(word in data for word in [b'Kreis gr', b'Ida m', b'L rechts AC'])
+                assert not any(word in data for word in [b'Kreis gr', 'Ida möchte'.encode(), b'L rechts AC'])
                 if numbers in ([1], [2, 3]):
                     assert b'HECK SW' not in data and b'HECK FB' not in data
                 allfiles[name] = data
@@ -37,8 +37,15 @@ with tempfile.TemporaryDirectory() as folder:
             assert (Path(folder)/'gesamt'/name).read_bytes() == value
 
 assert {p.relative_to('material').as_posix() for p in Path('material').rglob('*') if p.is_file()} == set(allfiles)
+assert 'Die Lampe strahlt.' in allfiles['Probe.txt'].decode()
+assert 'Das Glas ist dunkel.' in allfiles['Probe.txt'].decode()
+for item in ['solve AN', 'solve AUS', 'quelle 1', 'open 2', 'status', 'daten']:
+    assert item in allfiles['Einstieg.html'].decode()
 reserve = unescape(Path('lehrkraft/Reserve.html').read_text())
 assert reserve.count('<article>') == 21
+for paper in [reserve, allfiles['Einstieg.html'].decode()]:
+    assert paper.index('Funkprobe und Glossar') < paper.index('Wachwechsel')
+    assert '<figcaption>Bild 1</figcaption>' in paper and '<figcaption>Bild 2</figcaption>' in paper
 for file in Path('dist/daten').glob('*.js'):
     card = json.loads(file.read_text().split('=', 1)[1])
     if 'data' not in card:

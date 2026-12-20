@@ -1,5 +1,6 @@
 # SOMA · 20. Dezember 2026
 
+- Die Funkprobe führt mit zwei Aufnahmen der Deckkamera durch Antwort, Quellenvergleich und Freigabe. Die sechs Stationen zeigen passende Eingabebeispiele direkt im Terminal.
 - Neue Geschichte rund um Jona, Ida und die Aufnahme an Bord. Beide Spielwege führen zur gemeinsamen Bildwerkstatt und zur Rückkehr an Deck.
 - Sechs überarbeitete Rätsel mit neuen Messdaten, einer Speichervorschau und einer Kursprüfung vor dem Ablegen.
 - Ein scrollbares Bordterminal mit gemeinsamer Eingabe für Antworten und Befehle. Die Lesehilfe lässt sich bei kleinen Fenstern aufklappen. Sämtliche Dialogfenster entfallen.

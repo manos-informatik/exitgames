@@ -19,17 +19,41 @@ export const glossary = {
   Hex:'Das Hexadezimalsystem hat 16 Ziffern von 0 bis F. Vier Bits passen in eine Hexziffer. 0x vor einer Zahl bezeichnet die Hexschreibweise.',
   Lotse:'Ein Lotse weist den Weg. Eine Boje markiert eine Stelle im Wasser und kann Signale senden.'
 }
+const deckFrames=[
+  {pic:'decklicht',lit:true,description:'Die Lampe strahlt. Helle Streifen reichen weit über das Glas hinaus.'},
+  {pic:'deckdunkel',lit:false,description:'Das Glas ist dunkel. Um die Lampe sind keine Lichtstrahlen zu sehen.'}
+]
 export const exercise = {
-  title:'Funkprobe', scene:'„Ist die Decklampe bei euch an?“',
-  goal:'Zustand der Decklampe', data:'Decklampe AN\nMotor     AUS',
-  format:'AN oder AUS',example:'',terms:['Daten'],
-  hints:['Welches Gerät ist gefragt?', 'Lest rechts neben dem Gerät.', 'Sucht die Decklampe.', 'Deckt die Motorzeile ab.'],
-  success:'„Dann kommt bei euch dasselbe an wie bei mir.“'
+  title:'Funkprobe',
+  scene:'Es wird dunkel auf dem Forschungsschiff. Das kleine Tauchboot SOMA hängt schon am Kran. Ida meldet sich vom Deck. „Gestern ist das Kamerabild hängen geblieben. Ich leg mal den Schalter um. Seht ihr die Lampe leuchten?“',
+  next:'„Stimmt“, sagt Ida. „Aber ein Standbild könnte genauso aussehen. Passt auf, ich schalte noch mal.“',
+  second:'Ihr hört das Klicken im Funk. Ida wartet am Schalter. „Was zeigt eure Kamera jetzt?“',
+  success:'„Erst an, dann aus. Das Bild kommt an!“ Ida gibt dem Kranführer ein Zeichen. Langsam sinkt die gelbe Nase von SOMA ins Wasser.',
+  frames:deckFrames,terms:['Daten','Boot'],
+  data:deckFrames.map((f,i)=>'Deckkamera · Bild '+(i+1)+'\n'+f.description).join('\n\n'),
+  hints:[
+    'Achtet auf das Glas und die Strahlen außen an der Lampe.',
+    'Wenn Lichtstrahlen aus dem Gehäuse fallen, leuchtet die Lampe. Meldet dafür AN.',
+    'Eine dunkle Scheibe ohne Strahlen bedeutet AUS.',
+    'Lest die Bildbeschreibung unter „Nur Instrumente“ oder in der Textkopie.'
+  ],
+  steps:{
+    first:['Die Decklampe', 'Leuchtet die Lampe auf Bild 1?'],
+    list:['Die nächste Aufgabe', 'Findet heraus, welche Aufgabe als Nächstes offen ist.'],
+    open:['Die zweite Aufnahme', 'Öffnet Aufgabe 2 aus der Liste.'],
+    fetch:['Deckkamera', 'Ruft das neue Bild ab.'],
+    find:['Den ersten Befund holen', 'Vergleicht die beiden Aufnahmen.'],
+    pair:['Beide Bilder melden', 'Wann leuchtet die Lampe, wann ist sie dunkel?'],
+    ready:['Vor dem Funkspruch', 'Stimmen beide Angaben und ihre Reihenfolge?'],
+    done:['Funkprobe abgeschlossen', 'Die Deckkamera überträgt neue Bilder.']
+  }
 }
+
 export const briefing = 'Auf dem Forschungsschiff übernehmt ihr das Ersatzpult. Jona steuert von hier das unbemannte Tauchboot SOMA. An Bord des Boots liegt die einzige vollständige Aufnahme der Nachtwache.'
 export const short = "Auf dem Forschungsschiff zieht Jona euch einen Stuhl ans Ersatzpult. Vor dem Bug des kleinen Tauchboots SOMA liegt nur noch Geröll.\n\n„Zum Drehen ist es zu eng. Ich muss sie rückwärts durch die Gitter der alten Messstation ins offene Meer steuern. In SOMA sitzt keiner. Aber der ganze Film von letzter Nacht ist noch da unten.“\n\nJona tippt auf das einzige Foto vom Riff, das hier oben gespeichert ist. „Ida von der Nachtwache sagt, der Punkt im blauen Kreis ist gewandert. Ich soll sie wecken, sobald wir den Film haben.“\n\nAuf Jonas Pult fehlen die Beschriftungen. Auf eurem laufen noch vier Messreihen. „Seitwärts komme ich noch an die Gitter ran. Wenn sie dabei absackt, hängen wir am Rahmen.“"
 export const received = 'EMPFANG   … 76'
 export const captions = {
+  ...Object.fromEntries(deckFrames.map(f=>[f.pic,f.description])),
   riff1:'Der helle Punkt sitzt in Idas blauem Kreis. Oben rechts ist ein weiterer Punkt.',
   riff2:'Zwei Lichter im Kreis. Das zweite sitzt knapp rechts über dem ersten. Oben rechts bleibt der einzelne Punkt.',
   riff3:'Eine blaue Linie verzweigt sich über das Riff. Der einzelne Punkt oben rechts bleibt stehen.',

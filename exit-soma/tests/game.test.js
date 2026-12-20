@@ -29,6 +29,21 @@ test('Zwei Reihenfolgen, geschützte Stände und getrennte Szenen',()=>{
   }
   assert(valid({...fresh(),prolog:3},4))
 })
+test('Funkprobe · Einzelbild, Reihenfolge und Rückmeldungen stimmen überein',()=>{
+  const card=Bord.exercise
+  const probe=(value,pair=false)=>judge(0,value,card,{pair})
+  assert(probe('solve AN').ok&&probe('an').ok)
+  assert.match(probe('solve AUS').reason,/Bild 1/)
+  assert(probe('solve').format)
+  assert(probe('solve AN',true).format)
+  for(const a of ['AN','AUS'])for(const b of ['AN','AUS'])
+    assert.equal(probe('solve '+a+' '+b,true).ok,a==='AN'&&b==='AUS')
+  for(const frame of card.frames){
+    const svg=readFileSync('dist/'+frame.pic+'.svg','utf8')
+    assert.equal(svg.includes('url(#glow)'),frame.lit)
+    assert(card.data.includes(frame.description))
+  }
+})
 test('Eingaben, Einheiten, Formfehler und Kontrollfälle',()=>{
   const answers=[
     ['C 76','c76m',' C   076,0 Meter '],

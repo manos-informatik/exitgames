@@ -63,10 +63,13 @@ def pre(text):
 
 def pictures(*names, gray=False, layout=''):
     items = ''
-    for key in names:
+    for n, key in enumerate(names, 1):
         encoded = base64.b64encode(src['images'][key].encode()).decode()
-        items += ('<figure><img alt="" src="data:image/svg+xml;base64,'+encoded+
-                  '"><figcaption>'+escape(src['captions'][key])+'</figcaption></figure>')
+        description = escape(src['captions'][key])
+        caption = f'Bild {n}' if layout == 'probe' else description
+        alt = description if layout == 'probe' else ''
+        items += ('<figure><img alt="'+alt+'" src="data:image/svg+xml;base64,'+encoded+
+                  '"><figcaption>'+caption+'</figcaption></figure>')
     return '<section class="'+('gray' if gray else layout)+'">'+items+'</section>'
 
 
@@ -104,14 +107,19 @@ def instruction(i, card):
     return page(str(i)+' · '+card['title'], body)
 
 
+# Die ersten beiden Seiten enthalten die beiden Szenen vor dem Tiefentest.
+intro_head = head.replace('article:first-child ', 'article:nth-child(-n+2) ')
 prologue = page('Bordfunk', pictures('riff1', 'fels')+
                 ''.join('<h2>'+p['title']+'</h2>'+paragraphs(*p['text'].split('\n\n'))+
                         (pre((src['received']+'\n')*3) if n == 1 else '')
                         for n, p in enumerate(src['intro'])))
-glossary = page('Funkprobe und Glossar', paragraphs(src['exercise']['scene'])+pre(src['exercise']['data'])+paragraphs(
-                'Meldet den Zustand der Decklampe. Zeichnet für die Prüflampe eine 1 und setzt sie auf 0 zurück.',
-                'Wechselt nach jeder Station die Rollen. Eine Person bedient das Pult, eine sucht eine Gegenprobe. Die dritte kann zeichnen oder notieren. Gebt die Antwort an die Lehrkraft. Hebt alle früheren Blätter auf.')+
-                ''.join(paragraphs(k+' · '+v) for k, v in src['glossary'].items()))
+probe = src['exercise']
+glossary = page('Funkprobe und Glossar', paragraphs(probe['scene'],
+                'Deckt zunächst Bild 2 ab. Meldet für Bild 1 solve AN oder solve AUS.')+
+                pictures(*(f['pic'] for f in probe['frames']), layout='probe')+
+                paragraphs(probe['next'], 'Deckt Bild 2 auf. Schreibt solve und dahinter die beiden Zustände mit Leerzeichen. Beginnt mit Bild 1.',
+                           'Am Pult zeigt status eure Aufgaben. Mit open 2 öffnet ihr den Vergleich, mit daten holt ihr Bild 2, mit quelle 1 den ersten Befund. Prüft mit Enter den Entwurf. Mit ändern könnt ihr ihn korrigieren, mit senden abschicken.')+
+                '<h2>Glossar</h2>'+''.join(paragraphs(k+' · '+v) for k, v in src['glossary'].items()))
 journal = 'Bordbuch der SOMA\n\n'+''.join(
     'Zeit __________    Quelle _________________________\n\nNotiz oder Skizze\n\n_________________________________________________\n\n' for _ in range(6))
 strips = page('Zwei Anzeigen · Streifen', pictures('plan')+paragraphs(
@@ -148,13 +156,14 @@ support = page('Nur für die Lehrkraft · bei Zeitnot einzeln austeilen',
                ''.join('<aside>'+escape(' · '.join(c['success']['fact']))+'</aside>' for c in sheets[:5])+
                '<aside>Film C · HECK FB · 14. August, Vorjahr</aside>')
 total = {}
-reserve = [prologue, glossary, '<article><h1>Bordbuch der SOMA</h1>'+pre(journal.split('\n\n', 1)[1])+'</article>']
+reserve = [glossary, prologue, '<article><h1>Bordbuch der SOMA</h1>'+pre(journal.split('\n\n', 1)[1])+'</article>']
 help_pages = []
-cards = []
+cards = ['## Funkprobe · vor dem Wachwechsel\n\n'+probe['scene']+'\n\nNach der ersten Meldung\n\n'+
+         probe['next']+'\n\n'+probe['second']+'\n\nNach dem richtigen Funkspruch\n\n'+probe['success']]
 for k, stage in enumerate(src['stages'], 1):
     files = {}
     if k == 1:
-        files.update({'Einstieg.html': head+prologue+glossary, 'Logbuch.txt': journal,
+        files.update({'Einstieg.html': intro_head+glossary+prologue, 'Logbuch.txt': journal,
                       'Probe.txt': src['exercise']['data']+'\n', '01/Streifen.html': head+strips})
     if k == 3:
         files['04/Vergleich.html'] = head+pair
@@ -211,6 +220,6 @@ for name, text in total.items():
     path.parent.mkdir(exist_ok=True)
     path.write_bytes(text.encode('utf-8'))
 archive('SOMA-Material.zip', total)
-Path('lehrkraft/Reserve.html').write_text(head+''.join(reserve+help_pages+[finale, after, support]), encoding='utf-8')
+Path('lehrkraft/Reserve.html').write_text(intro_head+''.join(reserve+help_pages+[finale, after, support]), encoding='utf-8')
 Path('lehrkraft/Karten.md').write_text('# SOMA · Rätselkarten und Übergänge\n\nNur für die Lehrkraft.\n\n'+
     '\n\n'.join(cards)+'\n\n## Riffaufnahme\n\n'+'\n\n'.join(ending['frames'])+'\n', encoding='utf-8')

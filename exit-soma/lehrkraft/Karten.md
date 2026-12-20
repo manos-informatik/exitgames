@@ -2,6 +2,20 @@
 
 Nur für die Lehrkraft.
 
+## Funkprobe · vor dem Wachwechsel
+
+Es wird dunkel auf dem Forschungsschiff. Das kleine Tauchboot SOMA hängt schon am Kran. Ida meldet sich vom Deck. „Gestern ist das Kamerabild hängen geblieben. Ich leg mal den Schalter um. Seht ihr die Lampe leuchten?“
+
+Nach der ersten Meldung
+
+„Stimmt“, sagt Ida. „Aber ein Standbild könnte genauso aussehen. Passt auf, ich schalte noch mal.“
+
+Ihr hört das Klicken im Funk. Ida wartet am Schalter. „Was zeigt eure Kamera jetzt?“
+
+Nach dem richtigen Funkspruch
+
+„Erst an, dann aus. Das Bild kommt an!“ Ida gibt dem Kranführer ein Zeichen. Langsam sinkt die gelbe Nase von SOMA ins Wasser.
+
 ## 01 · Zweiter Halt
 
 „Beim zweiten Halt kam der Brocken runter. Auf welcher Leitung hab ich die Tiefe?“

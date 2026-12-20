@@ -80,10 +80,18 @@ const fail=(reason,format=false)=>({ok:false,reason,format})
 const pass=value=>({ok:true,value})
 function judge(id,raw,card,ctx={}){
   const text=answer(raw),s=text.toUpperCase()
+  if(id===0){
+    const frames=ctx.pair?card.frames:card.frames.slice(0,1)
+    const states=s.split(' ')
+    if(states.length!==frames.length||states.some(v=>!['AN','AUS'].includes(v)))
+      return fail(ctx.pair?'Hinter solve gehören zwei Angaben. Für jedes Bild einmal AN oder AUS.':'Gebt solve AN oder solve AUS ein. Zwischen den Wörtern steht ein Leerzeichen.',true)
+    const mismatch=frames.findIndex((f,i)=>f.lit!==(states[i]==='AN'))
+    if(mismatch<0)return pass(s)
+    return fail('Bild '+(mismatch+1)+' · '+frames[mismatch].description+' Korrigiert eure Meldung und drückt Enter.')
+  }
   const bad=fail('Eingabe nicht lesbar. Erwartet wird '+card.format+'.',true)
   if(text.length>220 || (!text && id!==5))return bad
   switch(id){
-    case 0:return s==='AN'?pass(s):fail(s==='AUS'?'Der Motor steht. Die Decklampe hat eine eigene Anzeige.':'Unbekannter Schaltzustand.')
     case 1:{
       if(/^[A-D]$/.test(s))return fail('Die Tiefe fehlt.',true)
       const m=/^([A-D])\s*0*(\d{1,4})(?:[.,]0+)?\s*(M|METER)?$/.exec(s)

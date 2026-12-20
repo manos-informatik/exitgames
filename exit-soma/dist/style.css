@@ -87,9 +87,8 @@ select{font-size:.83rem;padding:.34rem}
 .raster tbody tr:nth-child(3){border-block:3px double var(--soft)}
 .raster td.on{background:#1b5664;color:white}
 .raster button{font:700 .95rem var(--mono);padding:.25rem .55rem;border:1px solid var(--cyan);width:100%}
-.raster button[aria-pressed=true],.lamp[aria-pressed=true]{background:var(--cyan);color:var(--base)}
+.raster button[aria-pressed=true]{background:var(--cyan);color:var(--base)}
 .raster button:focus-visible,.signals input:focus-visible{outline-offset:-2px}
-.testgrid{display:flex;align-items:center;gap:1rem;color:var(--cyan)}
 #hex,.signals+.actions input{width:5.5rem;font:1rem var(--mono);padding:.32rem .5rem}
 .signals+.actions label{display:grid;gap:.2rem}
 .signals tbody tr{cursor:pointer}
@@ -256,3 +255,25 @@ html:not(.quiet) .illustration figcaption{position:absolute;clip-path:inset(50%)
  position:absolute;top:66%;left:58%;content:'⟶';color:white;font-size:2rem;line-height:1;transform:translateY(-50%)}
 .mapImage[data-lever=rechts]::after{left:auto;right:58%;content:'⟵'}
 .quiet .mapImage{display:none}
+.deck-images{display:flex;gap:.85rem;align-items:start}
+.deck-images figure{flex:1;max-width:29rem;overflow:hidden;border:1px solid var(--line);border-radius:.5rem;background:var(--base)}
+.deck-images .frame-name{display:block;font:600 .85rem var(--mono);letter-spacing:.08em;padding:.35rem .7rem}
+.deck-images .art{border-radius:0}
+.deck-images .actions{padding:.52rem .7rem}
+.deck-images button{font:600 .96rem var(--mono);flex:auto}
+.deck-images button[aria-pressed=true]{color:var(--base);background:var(--cyan)}
+.deck-images figcaption{padding:0 .7rem}
+html:not(.quiet) .deck-images figure:not(.missing) figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.deck-images .missing img{display:none}
+.coach,.entry-tip{border-inline-start:3px solid var(--sun);padding:.25rem .85rem}
+.coach code,.entry-tip code,kbd{font:bold .98rem var(--mono);color:var(--sun)}
+.coach .muted{margin-top:.22rem;font-size:.91rem}
+.coach .actions{margin-top:.7rem}
+.coach .actions button{font-family:var(--mono)}
+#history .entry-tip{font-size:.94rem}
+@media(max-width:650px){
+  .deck-images{gap:.4rem}
+  .deck-images .actions{padding:.4rem;gap:.38rem}
+  .deck-images .actions button{padding:.35rem .38rem;font-size:.88rem}
+  .coach,.entry-tip{padding:.18rem .55rem}
+}

@@ -131,6 +131,34 @@ function web(box,c,labels,update,repaired=false,applied=false){
   css.onchange=()=>draw(value)
   return draw
 }
+// Das Bild kommt von der Deckkamera. Nur die Meldung darunter ist bearbeitbar.
+function deckImages(frames,indices,choose){
+  const strip=el('div','','deck-images')
+  const buttons=[]
+  for(const index of indices){
+    const frame=frames[index],name='Bild '+(index+1)
+    const fig=figure(frame.pic,frame.description)
+    const img=fig.querySelector('img')
+    img.onerror=()=>fig.classList.add('missing')
+    fig.prepend(el('b',name,'frame-name'))
+    if(choose){
+      const picks=actions()
+      for(const value of ['AN','AUS']){
+        const b=button(indices.length===1?'solve '+value:value,()=>choose(index,value))
+        b.setAttribute('aria-label',name+' · '+b.textContent)
+        picks.append(b)
+        buttons.push({index,value,b})
+      }
+      fig.append(picks)
+    }
+    strip.append(fig)
+  }
+  return {strip,draw:raw=>{
+    const values=Soma.answer(raw).toUpperCase().split(' ')
+    for(const {index,value,b} of buttons)b.setAttribute('aria-pressed',String(values[index]===value))
+  }}
+}
+
 function raster(box,c,update){
   const hex=input('Hexwert',4),buttons=[]
   hex.id='hex'
@@ -235,5 +263,5 @@ function plan(box,labels,lever,cone=false){
   drawArrow(caption,lever)
   box.append(fig)
 }
-globalThis.Pult={$,el,button,actions,picture,figure,label,input,table,lookup,cameras,web,raster,drive,courseForm,plan}
+globalThis.Pult={$,el,button,actions,picture,figure,label,input,table,lookup,cameras,web,deckImages,raster,drive,courseForm,plan}
 })()

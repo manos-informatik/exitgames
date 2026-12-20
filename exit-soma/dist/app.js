@@ -1,16 +1,17 @@
 ;(()=>{
 'use strict'
 const {ids,available,fresh,valid,judge,clean,facts,courseFields,address}=Soma
-const {$,el,button,actions,figure,label,input,table,lookup,cameras,web,raster,drive,courseForm,plan}=Pult
+const {$,el,button,actions,figure,label,input,table,lookup,cameras,web,deckImages,raster,drive,courseForm,plan}=Pult
 const {intro,exercise,glossary,files,received}=Bord
 const main=$('main')
 const key='soma:'+location.pathname.replace(/index\.html$/,'')
 const cards={0:exercise},replies={},labels={...Bord.labels}
-const active=()=>screen==='tutorial'?0:s.active
+const training=()=>screen==='tutorial'
+const active=()=>training()?0:s.active
 const solved=i=>s.done.includes(i)
 const openIds=()=>available(s.done)
 const ctx=()=>({...facts(cards,s.answers),address:s.address})
-const draft=()=>active()?(s.drafts[s.active]??cards[s.active].initial??''):practice
+const draft=()=>active()?(s.drafts[s.active]??cards[s.active].initial??''):practice.text
 const history=()=>histories[active()]??={values:[],pos:0,back:''}
 
 function warning(){
@@ -72,12 +73,12 @@ async function boot(){
 }
 
 let s=fresh(),blocked=false,legacy=null,busy=true,screen='home'
-let histories={},practice='',lamp=false,draw=()=>{},resetting=false,interruption=null
+let histories={},practice,draw=()=>{},resetting=false,interruption=null
 let scroll,out,work,cmd,rail,editor,reading=false,anchor,tool='',toolArg=''
 let radio,provisional=null
 const small=matchMedia('(max-width: 990px), (max-height: 540px)')
 const playing=()=>screen==='play'
-const workshop=()=>screen==='tutorial'||playing()&&s.view==='play'&&!s.scene&&(!solved(s.active)||s.replay)
+const workshop=()=>training()?['first','pair'].includes(practice.step):playing()&&s.view==='play'&&!s.scene&&(!solved(s.active)||s.replay)
 const both=()=>solved(2)&&solved(3)
 const names=['funk','tiefe','kamera','archiv','pult','tafel','lotse']
 const prefix=()=> 'soma:/'+(playing()&&['pair','second'].includes(s.scene)?'pult':playing()&&s.view!=='play'?'deck':names[active()])+'>'
@@ -115,7 +116,7 @@ function home(){
   if(legacy)hero.append(actions(button('Bordbuch retten','export'),button('Neues Team','reset')))
   else hero.append(ongoing?actions(button('Weiterspielen','resume','primary'),button('Neues Team','reset')):
       actions(button('Tauchgang beginnen','prolog','primary'),button('Direkt ans Pult','start')),
-    actions(button('Funkprobe','tutorial','plain')))
+    actions(button('Funkprobe','tutorial'),el('span','Hier lernt ihr das Terminal kennen.','muted')))
   main.replaceChildren(hero)
 }
 
@@ -206,7 +207,7 @@ function begin(full){
   if(!full)startText()
   s.started=true;s.full=full;s.prolog=null;s.scene=null
   screen='play'
-  add(el('p',controls,'muted'))
+  add(el('p','help zeigt alle Befehle. Mit hint 1 bekommt ihr einen ersten Hinweis.','note'),el('p',controls,'muted'))
   task(1)
 }
 function task(i){
@@ -215,8 +216,19 @@ function task(i){
   if(c.directory)signal(c.directory)
   story(c.scene)
   radio=out.lastChild
-  if(i===0)signal(c.data)
-  if(i>0&&i<4)for(const data of c.tables)add(table(data))
+  const tip=el('p','','entry-tip')
+  if(i===4)tip.append('Wählt die sechs Felder oder schreibt die sechs Wörter hinter ',el('code','solve'),'. Drückt dann Enter.')
+  else{
+    if(i===6)tip.append('Markiert zuerst eine Meldung. Mit Enter seht ihr euren Kurs vor dem Senden. ')
+    else if(i===5)tip.append('Füllt das Raster und den Hexwert aus oder tippt beides unten ein. ')
+    else tip.append('Schreibt ',el('code','solve'),' vor eure Antwort und drückt Enter. ')
+    tip.append('Beispiel ',el('code','solve '+c.example))
+  }
+  const aids=['','plan','ascii','vorschau D','','hex','plan']
+  const uses=['','zeigt die Lage von SOMA','öffnet die Zeichentafel','testet die Belegung mit Film D','','zeigt die Zifferntafel','zeigt den Blick zum Meer']
+  if(aids[i])tip.append(' · ',el('code',aids[i]),' '+uses[i]+'.')
+  add(tip)
+  if(i<4)for(const data of c.tables)add(table(data))
   if(c.probe)signal('Werftprobe   '+c.probe)
   for(const note of c.notes||[])add(el('p',note,'note'))
 }
@@ -348,7 +360,7 @@ function resume(){
 }
 function setDraft(value){
   if(active())s.drafts[s.active]=value
-  else practice=value
+  else practice.text=value
   if(!interruption)cmd.value=value
   draw(value)
   save()
@@ -361,7 +373,7 @@ function update(value){
     markLive(true)
     if(previous!==out.lastChild)reveal(previous?.nextSibling||out.firstChild,reading)
   }
-  prompt()
+  promptLine()
 }
 function markLive(request){
   if(s.marked||solved(4))return
@@ -372,23 +384,152 @@ function markLive(request){
     save()
   }
 }
+// Eigene Aufgaben und Quellen für die Probe. Der Tauchgang behält seinen Stand.
+function startProbe(){
+  terminal('tutorial')
+  practice={step:'first',text:'',first:''}
+  delete histories[0]
+  add(el('h2','Funkprobe · Am Kran'))
+  story(exercise.scene)
+}
+function probeStep(step){
+  practice.step=step
+  tool=''
+}
+function probeCommands(){
+  const continuing=s.started||s.prolog!==null
+  return {
+    list:['status','So seht ihr, welche Aufgaben ihr schon gelöst habt und welche offen sind.'],
+    open:['open 2','Die Zahl hinter open ist die Nummer der Aufgabe, die ihr öffnen wollt.'],
+    fetch:['daten','So ruft ihr das Material zur aktuellen Aufgabe ab. Hier ist das Bild 2.'],
+    find:['quelle 1','Damit holt ihr Bild 1 aus der ersten Aufgabe zum Vergleich zurück.'],
+    ready:['senden','Damit schickt ihr die Meldung an Ida. Mit ändern kommt ihr vorher zurück zum Entwurf.'],
+    done:['weiter',continuing?'Ihr kehrt zu eurem Spielstand zurück.':'Am nächsten Morgen übernehmt ihr das Ersatzpult.']
+  }[practice.step]
+}
+function buildProbe(){
+  const step=practice.step
+  const prompt=el('div','','coach')
+  prompt.id='instruction'
+  if(step==='first'||step==='pair'){
+    const first=step==='first',indices=first?[0]:[0,1]
+    const {strip,draw:paint}=deckImages(exercise.frames,indices,(index,value)=>{
+      interruption=null;promptLine()
+      const values=Soma.answer(practice.text).toUpperCase().split(' ')
+      values[index]=value
+      setDraft('solve '+indices.map(n=>['AN','AUS'].includes(values[n])?values[n]:'?').join(' '))
+      focus()
+    })
+    draw=paint
+    work.append(strip)
+    if(first){
+      prompt.append('Mit ',el('code','solve'),' meldet ihr eure Antwort. Tippt unten ',
+        el('code','solve AN'),' oder ',el('code','solve AUS'),' und drückt ',el('kbd','Enter'),'.')
+    }else{
+      prompt.append('Tippt ',el('code','solve'),', dann den Zustand auf Bild 1 und zuletzt den auf Bild 2. Trennt die drei Wörter mit Leerzeichen und drückt ',el('kbd','Enter'),'.')
+    }
+    prompt.append(el('div',first?'Ihr könnt die Antwort auch unter dem Bild auswählen.':'Ihr könnt auch unter jedem Bild AN oder AUS wählen.','muted'))
+  }else{
+    if(step==='find')work.append(deckImages(exercise.frames,[1]).strip)
+    const [command,meaning]=probeCommands()
+    prompt.append('Tippt ',el('code',command),' und drückt ',el('kbd','Enter'),'. ',meaning)
+    const row=actions(button(command,command,'primary'))
+    if(step==='ready')row.prepend(button('ändern','ändern'))
+    if(step==='done')row.append(button('Noch einmal üben','tutorial'))
+    prompt.append(row)
+  }
+  work.append(prompt)
+  cmd.setAttribute('aria-describedby',prompt.id)
+}
+function probeStatus(){
+  add(actions(button('1 · Decklampe','open 1'),el('span',practice.first?'Bestätigt':'Offen')))
+  if(practice.first)add(actions(button('2 · Bildvergleich','open 2'),el('span',practice.step==='done'?'Bestätigt':'Offen')))
+  if(practice.step==='list')probeStep('open')
+}
+function probeCommand(word,arg,raw){
+  const step=practice.step
+  if(word==='weiter'){
+    if(step!=='done')return error('Folgt dem nächsten Schritt unter der Meldung. Mit home kommt ihr zum Startbild.')
+    return resume()
+  }
+  if(word==='status')return probeStatus()
+  if(word==='open'||word==='quelle'){
+    if(arg==='1'){
+      if(!practice.first&&word==='quelle')return error('Die erste Meldung fehlt noch. Prüft Bild 1.')
+      if(step==='find')probeStep('pair')
+      else if(step!=='first'&&step!=='pair')add(deckImages(exercise.frames,[0]).strip)
+      signal(practice.first?'Aufgabe 1 · Bild 1 · '+practice.first:'Aufgabe 1 · Decklampe')
+      return
+    }
+    if(arg!=='2'||!practice.first)return error('Mit status seht ihr die verfügbaren Aufgaben.')
+    if(word==='quelle'){
+      if(step!=='done')return error('Die zweite Meldung ist noch offen. Ruft die erste mit quelle 1 auf.')
+      signal('Bild 1 und Bild 2 · '+Soma.answer(practice.text).toUpperCase())
+      return
+    }
+    if(step==='list'||step==='open'){
+      probeStep('fetch')
+      delete histories[0]
+      story(exercise.second)
+    }else if(step==='done')add(deckImages(exercise.frames,[0,1]).strip)
+    else signal('Aufgabe 2 ist bereits offen.')
+    return
+  }
+  if(word==='daten'){
+    if(step==='fetch')probeStep('find')
+    else if(step==='list'||step==='open')add(deckImages(exercise.frames,[0]).strip)
+    else if(step==='ready'||step==='done')add(deckImages(exercise.frames,[0,1]).strip)
+    return
+  }
+  if(step==='ready'){
+    if(word==='ändern'&&!arg){probeStep('pair');return}
+    if(word==='senden'&&!arg)return solve(practice.text,true)
+    return error('Eure Meldung wartet. Gebt ändern oder senden ein.')
+  }
+  if(!workshop())return error('Nächster Befehl für die Funkprobe · '+probeCommands()[0])
+  if(commands.includes(word))return error('Dieser Befehl gehört zum Tauchgang. Mit help seht ihr die Befehle der Funkprobe.')
+  return solve(raw)
+}
+function probeAnswer(raw,send){
+  const first=practice.step==='first'
+  const result=judge(0,raw,exercise,{pair:!first})
+  if(!first&&!send&&!result.format){
+    const [one,two]=Soma.answer(raw).toUpperCase().split(' ')
+    probeStep('ready')
+    signal('Entwurf für Ida   ·   Bild 1 '+one+'   ·   Bild 2 '+two)
+    return
+  }
+  if(!result.ok){
+    if(send)probeStep('pair')
+    error(result.reason)
+    return 'select'
+  }
+  if(first){
+    if(!/^solve\s/i.test(clean(raw)))add(el('p',result.value+' ist die Kurzform von solve '+result.value+'.','note'))
+    practice.first=result.value
+    practice.text=''
+    probeStep('list')
+    signal('Bild 1 · '+result.value+' · bestätigt')
+    story(exercise.next)
+  }else{
+    probeStep('done')
+    story(exercise.success)
+    add(el('p','Im Spiel könnt ihr mit solve antworten oder die Antwort allein eingeben. Erst beim letzten Kurs braucht ihr wieder senden.','note'))
+  }
+}
+
+
 function buildWork(){
   work.replaceChildren()
   draw=()=>{}
+  if(training()){
+    buildProbe()
+    draw(practice.text)
+    return
+  }
   if(!workshop())return
   const i=active(),c=cards[i]
   switch(i){
-    case 0:{
-      const test=button('',()=>{lamp=!lamp;paint()},'lamp')
-      function paint(){
-        test.textContent=lamp?'1 · an':'0 · aus'
-        test.setAttribute('aria-pressed',String(lamp))
-      }
-      test.onkeydown=e=>{if(['0','1'].includes(e.key)){lamp=e.key==='1';paint()}}
-      paint()
-      work.append(actions(el('span','Prüflampe · 0, 1 oder Leertaste'),test))
-      break
-    }
     case 3:draw=drive(work,c);break
     case 4:draw=web(work,c,labels,update);break
     case 5:draw=raster(work,c,update);break
@@ -401,14 +542,14 @@ function buildWork(){
 }
 const hints=['1','2','3','alternativ']
 const help={
-  solve:'Direkt antworten oder solve voranstellen. Mit / einen Versuch kurz unterbrechen.',
+  solve:'Schreibt solve, ein Leerzeichen und eure Antwort. Dann Enter. Auch die Antwort allein ist möglich.',
   open:'Mit open und der Nummer aus status eine Station öffnen.',
   quelle:'Mit quelle und einer Nummer den Beleg lesen.',status:'Erreichbare Stationen und Funde.',
-  daten:'Aktuelle Daten als Text.',get:'Daten als Textdatei herunterladen.',clear:'Nur den sichtbaren Verlauf leeren.',
+  daten:'Die Daten der aktuellen Aufgabe anzeigen.',get:'Daten als Textdatei herunterladen.',clear:'Nur den sichtbaren Verlauf leeren.',
   hint:'Hinweis 1, 2, 3 oder alternativ.',begriffe:'Fachwörter zur Aufgabe.',plan:'Bauplan und Blickrichtung.',
   ascii:'Zeichentafel.',hex:'Hexziffern.',anzeigen:'Mit anzeigen aus oder anzeigen an die Tiefenkopie schalten.',
   vorschau:'Mit vorschau und Filmbuchstaben das Laufwerk testen.',boje:'Mit boje, Kennung und Tiefe eine Meldung wählen.',
-  ändern:'Kurs wieder bearbeiten.',senden:'Geprüften Kurs an Jona übermitteln.',
+  ändern:'Entwurf wieder bearbeiten.',senden:'Geprüfte Meldung abschicken.',
   log:'Ins Bordbuch schreiben.',export:'Bordbuch herunterladen.',settings:'Ansicht und Teamwechsel.',
   reset:'Neues Team. Löschen nur mit RESET JA.',tutorial:'Funkprobe.',home:'Startbild.',prolog:'Wachwechsel lesen.',
   weiter:'Weiterlesen oder Fahrt fortsetzen.',start:'Direkt ans Pult.',film:'Riffaufnahme öffnen.',
@@ -422,6 +563,9 @@ function navigation(){
     go(s.prolog===intro.length-1?'Ans Pult':'Weiterlesen','weiter')
     if(s.prolog)go('Zurück','zurück',false)
     go('Direkt ans Pult','start',false)
+  }else if(training()){
+    if(s.started||s.prolog!==null)go('Zurück zum Spiel','resume',false)
+    go('Startbild','home',false)
   }else if(!playing()){
     if(!legacy)go(s.started?'Weiterspielen':'Tauchgang beginnen',s.started?'resume':'prolog')
     go('Startbild','home',false)
@@ -454,8 +598,15 @@ function railContent(){
   const head=actions(el('h2','Lesehilfe','label'))
   if(playing()&&s.scene!=='passage')head.append(el('span',s.done.length+' / 6','muted'))
   rail.replaceChildren(head)
-  if(taskOpen){
-    rail.append(el('h3',c.title),el('p',c.goal,'goal'),el('p',c.format+(c.example?' · z. B. '+c.example:''),'format'))
+  if(training()&&!resetting){
+    const [title,goal]=exercise.steps[practice.step]
+    head.append(el('span','Funkprobe','muted'))
+    rail.append(el('h3',title),el('p',goal,'goal'))
+    const tips=actions(button('Hilfe · help','help'),button('Hinweis · hint 1','hint 1'))
+    rail.append(tips)
+    if(taskOpen)rail.append(el('p','Schon etwas getippt? Drückt / und gebt hint 1 ein. Nach Enter steht euer Versuch wieder da. Mit ↑ holt ihr den letzten Versuch zurück.','muted'))
+  }else if(taskOpen){
+    rail.append(el('h3',c.title),el('p',c.goal,'goal'),el('p',c.format,'format'))
   }else if(playing()&&!resetting){
     const status={course:'Kurs zur Freigabe',compare:'Tiefe gehalten',pair:'Am Hebel',second:'Am Umschalter',passage:'Durch das Gitter'}
     rail.append(el('h3',status[s.scene]||(s.view!=='play'?'An Deck':replies[i]?.fact[0])))
@@ -464,7 +615,7 @@ function railContent(){
   quick.replaceChildren()
   if(nav.childElementCount){
     rail.append(nav)
-    if(small.matches&&!taskOpen&&screen!=='options'){
+    if(small.matches&&!taskOpen&&!training()&&screen!=='options'){
       for(const b of nav.children)if(b.dataset.cmd!=='export')quick.append(b.cloneNode(true))
     }
   }
@@ -472,7 +623,12 @@ function railContent(){
     const found=actions(...s.done.map(n=>button(replies[n].fact[0]+(n===1?' · Bild '+ctx().frame:''),'quelle '+n)))
     rail.append(el('h3','Quellen','sub'),found)
   }
-  if(!resetting){
+  if(training()&&!resetting){
+    const links=actions(button('Daten','daten'),button('Aufgaben · status','status'))
+    if(practice.first)links.append(button('Bild 1 · quelle 1','quelle 1'))
+    rail.append(links)
+  }
+  if(!resetting&&!training()){
     const tools=actions()
     if(taskOpen)tools.append(button('Hinweise','hint'),button('Begriffe','begriffe'))
     if(playing()){
@@ -513,12 +669,13 @@ function railContent(){
           b.setAttribute('aria-pressed',String(s[prop]))
           panel.append(b)
         }
-        panel.append(actions(button('Neues Team','reset'),button('Startbild','home')))
-        if(!legacy)panel.append(actions(button('Prolog','prolog'),button('Funkprobe','tutorial')))
+        if(!training())panel.append(actions(button('Neues Team','reset'),button('Startbild','home')))
+        if(!legacy&&!training())panel.append(actions(button('Prolog','prolog'),button('Funkprobe','tutorial')))
         break
       case 'help':
         panel.append(el('p',controls))
         for(const [key,text] of Object.entries(help))if((!toolArg||key===toolArg)&&
+          (!training()||['solve','daten','get','status','open','quelle','hint','ändern','senden','weiter','home'].includes(key))&&
           (solved(6)||!['film','bilanz','bericht'].includes(key)))panel.append(el('p',key+' · '+text))
         break
     }
@@ -537,7 +694,7 @@ function railContent(){
   }
   $('toggle').setAttribute('aria-expanded',String(!small.matches||rail.classList.contains('expanded')))
 }
-function prompt(){
+function promptLine(){
   $('prefix').textContent=resetting?'reset>':interruption?'soma:/>':prefix()
 }
 function restore(){
@@ -545,13 +702,13 @@ function restore(){
   interruption=null
   provisional=null
   cmd.value=resetting||!workshop()?'':draft()
-  prompt()
+  promptLine()
   if(backup&&backup.id===active()&&backup.text===cmd.value)cmd.setSelectionRange(backup.from,backup.to)
 }
 function interrupt(){
   if(!interruption)interruption={id:active(),text:cmd.value,from:cmd.selectionStart,to:cmd.selectionEnd}
   cmd.value=''
-  prompt();focus()
+  promptLine();focus()
 }
 function typing(){
   if(interruption||resetting||!workshop())return
@@ -676,13 +833,13 @@ async function solve(raw,send=false){
       s.scene='course';tool='';review();return
     }
   }
+  if(!i)return probeAnswer(raw,send)
   const result=judge(i,raw,c,ctx())
   if(!result.ok){
     if(send)s.scene=null
     error(result.reason)
     return 'select'
   }
-  if(!i){story(c.success);return 'select'}
   if(solved(i)){
     s.scene=null
     signal('Probelauf beendet. Gespeicherte Einstellung unverändert.')
@@ -710,7 +867,7 @@ function clearSave(){
   try{localStorage.removeItem(key);blocked=false}catch{
     if(legacy||!blocked){error('Der gespeicherte Stand konnte nicht gelöscht werden.');return}
   }
-  s=fresh();legacy=null;histories={};practice=''
+  s=fresh();legacy=null;histories={};practice=null
   home()
 }
 function display(on){
@@ -752,11 +909,17 @@ async function dispatch(raw,typed){
     out.replaceChildren()
     reading=false;anchor=null
     if(playing()&&s.scene==='course')review()
+    if(training()&&practice.step==='ready')signal('Entwurf für Ida   ·   '+Soma.answer(practice.text).toUpperCase())
     return
   }
-  if(!cleanText)return
+  if(!cleanText){
+    if(training())error(workshop()?'Wählt unter dem Bild eine Antwort oder tippt sie hinter solve ein.':'Gebt '+probeCommands()[0]+' ein und drückt Enter.')
+    return
+  }
   if(word!=='reset'||!legacy)echo(cleanText)
   if(legacy&&!['settings','ansicht','reset','export','tools'].includes(word))return
+  if(training()&&!['settings','ansicht','help','tools','hilfe','hint','tutorial','resume','start','prolog','get','befehl'].includes(word))
+    return probeCommand(word,arg,raw)
   switch(word){
     case 'reset':
       resetting=true;tool=''
@@ -773,9 +936,7 @@ async function dispatch(raw,typed){
       if(!c[word])return error('Diese Tafel ist hier nicht verfügbar.')
       tool=word;return 'panel'
     case 'befehl':return 'interrupt'
-    case 'tutorial':
-      terminal('tutorial');practice='';lamp=false;delete histories[0]
-      task(0);return
+    case 'tutorial':startProbe();return
     case 'prolog':
       if(s.started){intro.forEach((_,n)=>introPage(n));return}
       terminal('intro');s.prolog=0;introPage(0);return
@@ -793,7 +954,6 @@ async function dispatch(raw,typed){
     case 'get':download('SOMA-'+String(i).padStart(2,'0')+'.txt',c.data+'\n');return
   }
   if(!playing()){
-    if(screen==='tutorial')return solve(raw)
     return error('Mit „weiter“ fortsetzen.')
   }
   switch(word){
@@ -843,12 +1003,12 @@ async function run(raw,typed=false){
   try{
     if(editor&&!editor.hidden&&screen!=='home')closeEditor()
     const previous=out?.lastChild,hold=reading,field=document.activeElement
-    const layout=()=>[screen,s.active,s.view,s.scene,workshop()].join()
+    const layout=()=>[screen,s.active,s.view,s.scene,workshop(),training()&&practice.step].join()
     const before=layout()
     const result=await dispatch(raw,typed)
     if(screen==='home')return
     const changed=before!==layout()
-    if(changed||!previous)buildWork()
+    if(changed||!previous?.isConnected)buildWork()
     else if(workshop())draw(draft())
     if(changed&&small.matches)rail.classList.remove('expanded')
     if(!previous||!editor.hidden)anchor=null
@@ -885,7 +1045,8 @@ document.addEventListener('keydown',e=>{
       if(interruption){restore();focus();return}
       if(tool||rail.contains(e.target)||small.matches&&rail.classList.contains('expanded')){
         tool='';rail.classList.remove('expanded');railContent()
-      }else if(screen==='tutorial'){run(s.started?'resume':'home');return}
+      }else if(training()&&practice.step==='ready'){run('ändern');return}
+      else if(training()){run(s.started||s.prolog!==null?'resume':'home');return}
       else if(s.scene==='course'){run('ändern');return}
     }
     focus()

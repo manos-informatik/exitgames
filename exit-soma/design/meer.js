@@ -115,6 +115,45 @@ const svg=(body,h=144)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36
 <rect width="360" height="100%" fill="url(#depth)"/>${body}</svg>`
 const rock=(y,tone,seed)=>path(tone,'M0 160'+many(60,i=>'V'+Math.floor(y+9*Math.sin(i/4+seed)+8*Math.cos(i/6)+(i*seed)%6)+'h6')+'V160Z')
 const specks=many(85,i=>path(i%2?'#4a90a4':'#437989','M'+(i*137%360)+' '+((i*97)%139)+'h1v1h-1Z'))
+// Die fest montierte Deckkamera bleibt zwischen beiden Aufnahmen am selben Ort.
+function deckLamp(lit){
+  const rail='#081c31',steel='#274861',rim=lit?'#ffd36a':'#5f8295'
+  const sky=many(25,i=>path('#8fbbd1',`M${(41*i+27)%360} ${(67*i+12)%46}h1v1h-1Z`))
+  const water=many(80,i=>path(i%3?'#285777':'#438295',
+    `M${(i*137)%360} ${82+(i*29%30)}h${3+(i*3%13)}v1h-9Z`))
+  const flash=lit?`<circle cx="180" cy="61" r="85" fill="url(#glow)"/>
+    ${path('#fff0a1','M122 59h18v4h-18Z M220 59h18v4h-18Z M178 6h4v11h-4Z')}
+    ${[0,1].map(n=>`<g transform="translate(${360*n} 0) scale(${n?-1:1} 1)">
+      ${path('#ffe880','M131 22h6v4h5v4h5v5h-6v-4h-5v-4h-5Z M132 95h5v-4h5v-4h5v5h-5v4h-5v4h-5Z')}
+    </g>`).join('')}`:''
+  return svg(`<defs>
+    <linearGradient id="twilight" x2="0" y2="1">
+      <stop stop-color="#08152f"/><stop offset=".65" stop-color="#165078"/><stop offset="1" stop-color="#99809b"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffeb73"/><stop offset=".33" stop-color="#ffaf24" stop-opacity=".85"/><stop offset="1" stop-color="#ff6c17" stop-opacity="0"/></radialGradient>
+    </defs>
+    ${path('url(#twilight)','M0 0H360V81H0Z')}${sky}
+    ${path('#486588','M20 46h14v-4h18v4h16v3H20Z M256 51h14v-3h26v-4h21v5h19v4h-80Z')}
+    ${path('#233b59','M0 58h31v5h12v-5h12v-5h19v6h12v5h10v4h15v6h12v9H0Z M360 55h-34v5h-12v9h-22v-4h-18v6h-15v5h-20v6h121Z')}
+    ${path('#154264','M0 81H360V117H0Z')}${water}
+    <g stroke="${rail}" fill="none">
+      <path d="M-25 87L100 0H67L0 47 M3 75L9 42L30 55L33 24L57 37L60 6L83 16" stroke-width="5"/>
+      <path d="M83 11V54M90 6V54 M274 0L337 89 M302 0L360 77" stroke-width="2"/>
+    </g>
+    ${path(rail,'M78 52h17v9h-5v5h-2v5h-8v-6h3v3h2v-7h-7Z M0 91h360v5H0Z M0 105h360v3H0Z M0 115h360v29H0Z'+many(6,i=>`M${13+i*65} 90h6v27h-6Z`))}
+    ${path(steel,'M0 90h360v2H0Z M0 114h360v3H0Z M12 127h97v2H12Z M246 127h102v2H246Z')}
+    ${flash}
+    ${path('#051426','M146 32h6v-6h13v-5h30v5h13v6h6v10h-5v47h7v10h-5v9h10v11h11v25H128v-25h11v-11h10v-9h-5V89h7V42h-5Z')}
+    ${path(steel,'M152 32h56v6h-56Z M160 28h40v4h-40Z M150 92h60v4h-60Z M156 100h48v9h-48Z M144 111h72v7h-72Z M133 122h94v20h-94Z')}
+    ${path(rim,'M156 42h48v46h-48Z M145 111h70v2h-70Z M132 122h96v2h-96Z')}
+    ${path(lit?'#fffbd3':'#18394e','M161 44h38v42h-38Z')}
+    ${path(lit?'#fff':'#3e6578','M164 46h4v35h-4Z M171 46h3v11h-3Z')}
+    ${path(lit?'#bd6f18':'#081e2f','M155 51h50v4h-50Z M155 74h50v4h-50Z M159 40h3v49h-3Z M198 40h3v49h-3Z')}
+    ${path('#101c29','M139 127h82v12h-82Z')}
+    ${many(5,i=>path(lit?'#ffbf39':'#947945',`M${140+i*16} 138l6-10h8l-6 10Z`))}`)
+}
+
+
 function reef(n){
   const lights=[[154,77],[164,72],[181,55],[198,52],[229,31],[237,75],[283,58],[112,61],[89,97],[59,77],[22,104],[318,97],[118,107],[271,111]]
   const lines='M0 105H22V104H36V98H55V94H71V97H89V89H102V82H129V77H154V72H164V66H177V55H181V52H207V44H217V31H229V27H245 M129 82V92H118V112H98V125H83 M177 66H214V75H237V86H251V99H271V111H301V117H360 M237 75H261V66H271V58H298V65H315V75H332V88H318V97H306 M129 77V61H112V53H91V47H82 M71 97V77H59V69H52'
@@ -172,6 +211,7 @@ export function illustrations(){
   return {
     ...Object.fromEntries(['archiv','sand','film','stand','tafel','tang'].map(key=>[key,posts(key)])),
     ...Object.fromEntries(['plan','blick','karte'].map(key=>[key,section(key)])),
+    decklicht:deckLamp(true),deckdunkel:deckLamp(false),
     riff1:reef(1),riff2:reef(2),riff3:reef(3),tor:tor(false),kegel:tor(true),
     fels:svg(`${specks}${rock(23,'#124152',4)}${rock(55,'#082a40',2)}${rock(81,'#031a2d',3)}
       ${path('#ffcd56','M0 113h168v15H0Z M21 128h21v16H21Z')}

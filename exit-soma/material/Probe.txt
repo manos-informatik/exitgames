@@ -1,2 +1,5 @@
-Decklampe AN
-Motor     AUS
+Deckkamera · Bild 1
+Die Lampe strahlt. Helle Streifen reichen weit über das Glas hinaus.
+
+Deckkamera · Bild 2
+Das Glas ist dunkel. Um die Lampe sind keine Lichtstrahlen zu sehen.

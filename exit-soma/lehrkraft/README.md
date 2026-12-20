@@ -11,9 +11,16 @@
 
 ## Einstieg zum Vorlesen
 
+**Funkprobe vor dem Wachwechsel**
+
+1. Ida prüft mit euch, ob das Bild der Deckkamera eingefroren ist. Lasst die Gruppe am ersten Bild selbst entscheiden. Mit `solve AN` und Enter bestätigt sie den Lichtschein. Ein Klick unter dem Bild füllt die Eingabe aus.
+2. `status` zeigt die offenen Aufgaben. Mit `open 2` öffnet die Gruppe den Vergleich. `daten` ruft die neue Aufnahme ab, `quelle 1` stellt das erste Bild daneben.
+3. `solve AN AUS` bereitet beide Zustände für Ida vor. Lasst die Gruppe vor `senden` mit `ändern` zum Entwurf zurückkehren. Bei Bedarf `/` drücken, `hint 1` eingeben und den erhaltenen Entwurf weiterbearbeiten. Weshalb hätte Ida ein einziges Bild nicht gereicht?
+4. `weiter` führt zum Wachwechsel oder zurück zum vorhandenen Spielstand. Die Probe vergibt keine Freigaben im Tauchgang. Auf Seite 1 zuerst das rechte Bild abdecken. Nach der zweiten Meldung Idas Antwort aus den [Karten](Karten.md) vorlesen. Auf Seite 2 beginnt die Frühwache.
+
 > Auf dem Forschungsschiff übernehmt ihr das Ersatzpult. Jona steuert von hier das unbemannte Tauchboot SOMA. An Bord des Boots liegt die einzige vollständige Aufnahme der Nachtwache.
 
-**Tauchgang beginnen** öffnet die drei Bilder am Beamer. Mit ← und → blättern. **Direkt ans Pult** zeigt die Kurzfassung. Eine Vermutung zur 76 sammeln und offenlassen. Bei der Funkprobe die Gruppe selbst antworten lassen. Bei einer Verwechslung mit dem Motor per ↑ zurückholen und korrigieren. Die Lampe mit der Leertaste umschalten und mit 0 zurücksetzen. Die Übung ist getrennt von der Mission.
+**Tauchgang beginnen** öffnet den Prolog direkt. Mit ← und → blättern. **Direkt ans Pult** zeigt die Kurzfassung. Eine Vermutung zur 76 sammeln und offenlassen.
 
 **Am Terminal** bleibt die Eingabe direkt unter dem Verlauf. Die Frage und die Quellen stehen in der Lesehilfe. Bei schmalem Fenster lässt sie sich oben aufklappen. Mit `/` den Versuch unterbrechen, etwa für `hint 1`. Mit Esc zurück zur Eingabe, mit F2 direkt dorthin. Die Kursvorschau wartet auch nach einer Unterbrechung auf `ändern` oder `senden`.
 
@@ -23,8 +30,8 @@
 
 | Minuten | Ablauf | Beobachtung |
 |---|---|---|
-| 0–5 | Einstieg und Vermutung | Welche Angabe fehlt der Zahl? |
-| 5–15 | Funkprobe, Hilfe, Entwurf, Rollen | Kann jede Person einen Versuch ändern? |
+| 0–5 | Funkprobe, Hilfe und Entwurf | Kann jede Person einen Versuch ändern? |
+| 5–15 | Wachwechsel, Vermutung und Rollen | Welche Angabe fehlt der Zahl? |
 | 15–19 | Tiefenreihe | Welches Bild zeigt den ersten Schub? |
 | 19–34 | Kamera und Film in beliebiger Reihenfolge | Erkennt die Gruppe die Quelle der Testzeile und den Unterschied zwischen MB und MiB? |
 | 34–44 | Bilder vergleichen und Anzeige reparieren | Wer kann die Treffer der Regel vorhersagen? |
@@ -41,7 +48,7 @@ Zu Beginn nur die erste Etappe verteilen. Frühere Blätter bleiben beim Team. J
 
 | Freigabe | Paket und Druckseiten | Handgriff und Übergang |
 |---|---|---|
-| Start | [01](etappen/01_SOMA.zip) · S. 1–5 | Einstieg, Glossar, freiwilliges Bordbuch, Bordschreiber und Streifen. Nach der Zuordnung nur die Tiefenzeile abdecken und den nächsten Empfang auflegen. Erst jetzt Jonas Reaktion vorlesen. |
+| Start | [01](etappen/01_SOMA.zip) · S. 1–5 | Funkprobe und Glossar, Wachwechsel, Bordbuch, Bordschreiber und Streifen. Nach der Zuordnung nur die Tiefenzeile abdecken und den nächsten Empfang auflegen. Erst jetzt Jonas Reaktion vorlesen. |
 | Tiefe bestätigt | [02](etappen/02_SOMA.zip) · S. 6 und 7 | Bild- und Filmkarte getrennt reichen. Nach jedem Treffer nur den zugehörigen Übergang aus [Karten.md](Karten.md) lesen. Das Team notiert Bild 18 und den Befund der jeweiligen Karte. |
 | Beide Bilder vorhanden | [03](etappen/03_SOMA.zip) · S. 8 und 9 | Die beiden gestrichelten Kästen vorab abtrennen. Nach Jonas abgebrochenem Satz pausieren. Erst dann „Zweiter Blick“ ausgeben, die Quellen auf Nachfrage. Auf dem Bildschirm sind beide Teile einzeln aufklappbar. |
 | Anzeige repariert | [04](etappen/04_SOMA.zip) · S. 10 | Nur die Fragezeichen ergänzen. Zeile 4 und ihren Hexwert einreichen. |
