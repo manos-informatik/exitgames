@@ -1,14 +1,10 @@
-Bordschreiber    vor dem Stoß → jetzt
-Kanal        1      2      3      4
-  A         78     77     76     76
-  B         70     72     74     74
-  C         72     74     76     76
-  D         72     74     76     78
+Bordschreiber · Bildnummern
+Kanal  14  15  16  17  18
+A      78  77  76  76  76
+B      70  72  72  74  74
+C      72  74  74  76  76
+D      72  72  74  76  76
 
-Fahrtenbuch von Jona
-„Von 72 m zweimal 2 m abgetaucht,
-dann auf gleicher Höhe gewartet.“
-
-Kabeltest der Werft
-A und B messen am Akku. C oder D misst
-die Tiefe. Beim Halt bleibt sie gleich.
+Fahrtenbuch · 72 m · 2 m tiefer · Halt · 2 m tiefer · Halt
+Anschlüsse · A und B am Akku. C und D am Messblock.
+Werftprobe · Beim ersten Schub reagiert der Tiefenmesser sofort.

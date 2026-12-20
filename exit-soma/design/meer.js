@@ -104,3 +104,77 @@ export function surface() {
  <path fill="#dbfff2" d="M263 146h16v2h-16Zm15 3h19v2h-19Zm20-3h24v2h-24Zm24 3h17v2h-17Zm32-5h18v2h-18Zm18 5h20v2h-20Z"/>
  ${ripple}</svg>`
 }
+
+// Dieselben Motive stehen im Pult und in der Papierreserve.
+const many=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
+const path=(fill,d)=>`<path fill="${fill}" d="${d}"/>`
+const text=(x,y,label,size=13)=>`<text x="${x}" y="${y}" fill="#efffff" font-family="monospace" font-size="${size}" font-weight="bold" text-anchor="middle">${label}</text>`
+const svg=(body,h=144)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 ${h}" shape-rendering="crispEdges">
+<defs><linearGradient id="depth" x2="0" y2="1"><stop stop-color="#10617a"/><stop offset="1" stop-color="#031423"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#b9ffff"/><stop offset=".25" stop-color="#24b8ff" stop-opacity=".85"/><stop offset="1" stop-color="#1869e7" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="100%" fill="url(#depth)"/>${body}</svg>`
+const rock=(y,tone,seed)=>path(tone,'M0 160'+many(60,i=>'V'+Math.floor(y+9*Math.sin(i/4+seed)+8*Math.cos(i/6)+(i*seed)%6)+'h6')+'V160Z')
+const specks=many(85,i=>path(i%2?'#4a90a4':'#437989','M'+(i*137%360)+' '+((i*97)%139)+'h1v1h-1Z'))
+function reef(n){
+  const lights=[[154,77],[164,72],[181,55],[198,52],[229,31],[237,75],[283,58],[112,61],[89,97],[59,77],[22,104],[318,97],[118,107],[271,111]]
+  const lines='M0 105H22V104H36V98H55V94H71V97H89V89H102V82H129V77H154V72H164V66H177V55H181V52H207V44H217V31H229V27H245 M129 82V92H118V112H98V125H83 M177 66H214V75H237V86H251V99H271V111H301V117H360 M237 75H261V66H271V58H298V65H315V75H332V88H318V97H306 M129 77V61H112V53H91V47H82 M71 97V77H59V69H52'
+  return svg(`${specks}${rock(47,'#0a3b54',4)}${rock(61,'#082b42',3)}${rock(88,'#031526',2)}
+    ${n===3?`<path d="${lines}" stroke="#047fff" fill="none" stroke-width="5" opacity=".6"/><path d="${lines}" stroke="#86faff" fill="none" stroke-width="1.8"/>`:''}
+    ${lights.slice(0,[0,1,3,lights.length][n]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="url(#light)"/><rect x="${x-1}" y="${y-1}" width="3" height="3" fill="white"/>`).join('')}
+    <path d="M170 68Q158 56 143 64Q130 74 141 88Q154 99 168 86Q176 77 165 65" fill="none" stroke="#3595ff" stroke-width="3" shape-rendering="geometricPrecision"/>
+    ${path('#fff','M332 14h2v2h-2Z')}<rect x="2" y="2" width="356" height="140" stroke="#041320" stroke-width="5" fill="none"/>`)
+}
+function posts(kind){
+  const film=kind==='film'||kind==='stand', open=kind==='tang'
+  const gate=x=>path('#162735',`M${x} 23h140v7h-140Z M${x} 110h140v6h-140Z`+many(11,i=>`M${x+5+12*i} 30h5v80h-5Z`))
+  return svg(`${path('#7499a4','M0 17H360V122H0Z')}${rock(90,'#3f6b78',2)}
+    ${film||open?gate(film?40:180):''}
+    ${open?path('#2b543c','M90 24v23h-4V31h-5v28h7v10h6V40h6V25Z'):''}
+    ${!film&&!open?path('#638394','M0 18H360V119H0Z'):''}
+    <g opacity=".76">${many(28,i=>path(i%2?'#7398a5':'#88a4aa',`M${(i*47)%360} ${(91*i)%95+19}h${20+i%7*4}v${3+i%11}h-48Z`))}</g>
+    ${rock(118,'#224358',4)}${rock(132,'#0b2232',3)}
+    ${[20,171,325].map((x,i)=>`<g transform="translate(${x} 0) skewX(${i===0?4:-4})">${path('#132836','M0 8h14v124H0Z M-3 15h20v7H-3Z M-4 108h22v6H-4Z')}${path('#a5b7ba','M3 9h3v96H3Z M0 17h15v2H0Z M2 112h14v2H2Z')}</g>`).join('')}
+    ${specks}${kind==='film'?'<style>@media(prefers-reduced-motion:no-preference){.cloud{animation:drift 3s 2 ease-in-out}@keyframes drift{0%,100%{transform:translate(0,0)}45%{transform:translate(-23px,10px)}70%{transform:translate(-12px,7px)}}}</style>':''}
+    <g class="cloud">${film?path('#c4d6d4','M211 46h13v-5h19v-5h27v6h25v8h14v5h-35v4h-43v-5h-20Z'):''}</g>
+    ${kind==='tafel'?`<rect fill="#061827" x="195" y="53" width="64" height="45"/>${many(40,i=>path(i%4?'#6ca8ab':'#c4fff3',`M${200+7*(i%8)} ${58+7*Math.floor(i/8)}h4v4h-4Z`))}`:''}
+    ${kind==='archiv'?text(180,28,'14. AUG · VORJAHR'):''}`)
+}
+function section(kind){
+  const source=sea()
+  const boat=source.slice(source.indexOf('<!-- Kufen'),source.indexOf('</g>',source.indexOf('<!-- Kufen')))
+  return svg(`${specks}${rock(122,'#062435',3)}${rock(136,'#031726',5)}
+    ${path('#062537','M0 0h360v144h-47v-17h-18V98h12V86h-21V53h15V29h-58v-7h-63v-5h-70v12H0Z')}
+    ${path('#124257','M287 48h23V34h22v28h-28V80h-17Z M293 104h33v25h-33Z')}
+    ${path('#458798','M45 32h6v90h-6Z M79 29h6v88h-6Z M43 32h44v5H43Z M43 110h44v5H43Z'+many(4,i=>`M${53+i*7} 36h3v74h-3Z`))}
+    <path d="M0 77H302" stroke="#a4fff7" stroke-dasharray="5 6" opacity=".6"/>
+    ${kind==='blick'?path('#459a9e','M164 77L85 44v64Z'):''}
+    ${kind==='karte'?`<path d="M149 77H9" stroke="#fff" stroke-dasharray="5 3" stroke-width="2"/>${text(126,45,'Vorjahr',11)}`:''}
+    <g transform="translate(159 42) scale(.86)">${boat}</g>
+    ${text(61,20,'Gitter')}${text(306,20,'Fels')}${text(208,136,'SOMA · Bug →')}`)
+}
+function tor(cone){
+  return svg(`${path('#092839','M0 100H360V251H0Z')}
+    ${path('#23677a','M35 54h290v15H35Z M35 54h7v45h-7Z M318 54h7v45h-7Z M176 54h8v45h-8Z')}
+    ${text(180,18,'MEER · außen')}${many(8,i=>text(53+36*i,43,8-i)+(i?text(35+36*i,43,'←'):''))}
+    ${many(8,i=>path('#d8fffb',`M${49+i*36} 57h9v9h-9Z`))}
+    ${many(8,i=>text(53+36*i,89,i+1)+(i?text(35+36*i,89,'→'):''))}
+    ${cone?path('#216573','M180 144L91 100H269Z'):''}
+    ${path('#52efda','M57 179v-53h-8l11-18 11 18h-8v53Z')}
+    ${text(60,200,'Lotse')}${text(180,122,'Heck')}
+    ${path('#ffca58','M165 144h30v10h6v36h-7v9h-28v-9h-7v-36h6Z M162 130h36v6h-36Z M177 136h6v8h-6Z')}
+    ${path('#095677','M168 171h24v13h-24Z')}${text(180,219,'Bug ↓')}${text(180,242,'INNENBECKEN')}`,250)
+}
+export function illustrations(){
+  return {
+    ...Object.fromEntries(['archiv','sand','film','stand','tafel','tang'].map(key=>[key,posts(key)])),
+    ...Object.fromEntries(['plan','blick','karte'].map(key=>[key,section(key)])),
+    riff1:reef(1),riff2:reef(2),riff3:reef(3),tor:tor(false),kegel:tor(true),
+    fels:svg(`${specks}${rock(23,'#124152',4)}${rock(55,'#082a40',2)}${rock(81,'#031a2d',3)}
+      ${path('#ffcd56','M0 113h168v15H0Z M21 128h21v16H21Z')}
+      ${path('#6a8a91','M101 113v-10h6v-8h14v9h6v9Z M70 69h6v6h-6Z M165 60h8v8h-8Z')}`),
+    bojen:svg(`${text(136,23,'Messstation')}${text(276,23,'Nachbarhöhle')}
+      ${[72,76].map((d,i)=>`<g transform="translate(0 ${i*49})">${text(38,63,d+' m')}
+        <path d="M74 58H350" stroke="#79cfc5" stroke-dasharray="5 5"/>
+        ${['2D','53'].map((v,j)=>`<rect x="${111+j*140}" y="39" width="50" height="36" rx="8" fill="#083043" stroke="#6bede1"/>${text(136+j*140,63,v,17)}`).join('')}</g>`).join('')}`)
+  }
+}

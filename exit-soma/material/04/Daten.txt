@@ -1,18 +1,10 @@
-Webseite · zwei Bausteine
-<… class="licht">BUG</…>
-<… class="licht">HECK</…>
+<p class="licht">HECK FB</p>
+<p class="licht">HECK SW</p>
+.licht { background-color: #ffb347; }
 
-HTML · wählt für jede Zeile
-h1 = Hauptüberschrift    p = Absatz
-Klasse = licht oder still
-
-CSS · genau eine Regel
-SELEKTOR { EIGENSCHAFT: #ffb347; }
-h1 oder p wählt nach Elementtyp.
-.licht oder .still wählt nach Klasse.
-color färbt Text, background-color
-färbt den Hintergrund. #ffb347 ist Orange.
-
-Ohne Treffer bleibt der Text weiß
-auf dunklem Grund. Probiert eigene
-Kombinationen in der Vorschau.
+Empfänger · Bild 18 · HECK SW · Schwarzweißbild
+Archiv · 14. August, Vorjahr · Film C · HECK FB · Farbbild
+Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.
+HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.
+CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.
+color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.

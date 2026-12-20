@@ -1,25 +1,27 @@
-Lotsenfunk · Boje in Hex, Tiefe in m
-Boje   Tiefe   Bildseite (ASCII dezimal)
- 53      76       82
- 2D      72       82
- 2D      76       76
- 53      72       76
+Lotsenanlage · Messstation
+Boje  Tiefe  Torleiste innen  Seite (ASCII)
+53    76 m   1010 0011        82
+2D    72 m   0100 1101        82
+2D    76 m   0011 0101        76
+53    72 m   0110 0011        76
 
-L = links, R = rechts im Kamerabild.
-Das Pult blickt zum Bug. Bei Blick
-nach hinten sind links und rechts
-gegenüber dem Pult vertauscht.
-Die ASCII-Tafel steht in Station 2.
+Werftprobe · innen 0011 · außen 1100
 
-Antwort an die Boje
-Spiegelt die acht Bits der Kennung
-links ↔ rechts. Sendet dieses Echo
-als zwei Hexziffern. Beispiel für
-vier Bits allein: 0011 → 1100.
+Der Lotse blickt aus der Höhle zum Meer. L und R bezeichnen links und rechts in seiner Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
+Das Nahfenster zeigt das letzte Feld der Boje vor der Kamera. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
+Sensoren melden, wo kein Geröll liegt. Erst nach Bestätigung hebt sich dort das Schutzgitter vor den Messgeräten.
+Die Torleiste ist durchsichtig. Jede Seite zählt die Lampen von links nach rechts. Der Empfänger außen erwartet das Muster von seiner Seite aus gelesen. Oben bleibt oben.
+Viererblock · 8 4 2 1. Addiert die Stellen mit einer 1. Die erste Hexziffer zählt Sechzehner, die zweite Einer.
+Ganzes Byte · 128 64 32 16 8 4 2 1
 
-Werfttest · bei Blick nach hinten
-Pult links  → Bild R → 82
-Pult rechts → Bild L → 76
-Spiegelpaare für einzelne Hexziffern
-0↔0  1↔8  2↔4  3↔C  5↔A  6↔6
-7↔E  9↔9  B↔D  F↔F
+ASCII · Dezimalwerte
+A 65   B 66   C 67   D 68   E 69   F 70
+G 71   H 72   I 73   J 74   K 75   L 76
+M 77   N 78   O 79   P 80   Q 81   R 82
+S 83   T 84   U 85   V 86   W 87   X 88
+Y 89   Z 90
+
+Hex · Dezimalwerte
+0 0   1 1   2 2   3 3   4 4   5 5
+6 6   7 7   8 8   9 9   A 10   B 11
+C 12   D 13   E 14   F 15

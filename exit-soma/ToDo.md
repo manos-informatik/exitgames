@@ -1,8 +1,16 @@
 # SOMA · Das Signal aus der Tiefe
 
-**Überarbeitung für Klasse 7 · 90 Minuten · 2–3 Personen pro Team · Stand 19.12.2026**
+**Überarbeitung für Klasse 7 · 90 Minuten · 2–3 Personen pro Team · Stand 20.12.2026**
 
-**Enthält Lösungen.** Für die spielbare Fassung gelten die [Lösungskarte](lehrkraft/README.md#lösungskarte) und die [aktuellen Rätselkarten](lehrkraft/Karten.md). Die neuen Szenen, Daten und Antworten auf dieser Seite sind Entwürfe.
+**Enthält Lösungen.** Für die spielbare Fassung gelten die [Lösungskarte](lehrkraft/README.md#lösungskarte) und die [aktuellen Rätselkarten](lehrkraft/Karten.md). Die Abschnitte „Heute“ und der Vergleich mit LUMA beschreiben die Erstausgabe vom 18.12.2026. Die verlinkten Arbeitsblätter zeigen jetzt die überarbeitete Fassung.
+
+## Umsetzungsstand vom 20.12.2026
+
+**Umgesetzt** sind die neue Geschichte, die sechs Aufgaben, das Ersatzpult und die fünf Papieretappen. Die [Druckreserve](lehrkraft/Reserve.html) hat in der Druckprobe 21 A4-Seiten. [Handreichung und Beobachtungsbogen](lehrkraft/README.md) enthalten den Ablauf und die Freigaben. Die Einträge zur Unterrichtsplanung kennzeichnen vorbereitete Materialien.
+
+**Lokal geprüft** wurden beide Wege bis zur Riffaufnahme einschließlich Neuladen und der Rückkehr zur Konsole, die getrennten Freigaben, Text- und Werkstatteingaben, Hilfen, Notizen und die Offlinekopie. Die Logiktests prüfen je 128 Webentwürfe, 65 536 Kombinationen aus Bits und Hexwert sowie die vier Adressen in beiden Bootslagen. Die Materialprüfung vergleicht die Ausgaben und rechnet mit zwölf Reihenfolgen der kopierten Daten.
+
+**Noch offen** sind die Erprobung mit drei bis fünf Teams am PC und auf Papier, das Vorlesen in der Klasse sowie der Test unter einem Schülerkonto im Schulnetz. Die Zeiten bleiben Planwerte.
 
 [Prioritäten](#prioritaeten) · [Drehbuch](#drehbuch) · [Sechs Stationen](#stationen) · [Bordpult](#bordpult) · [Textredaktion](#redaktion) · [Unterricht](#unterricht) · [Abnahme](#abnahme)
 
@@ -100,13 +108,13 @@ EMPFANG    … 76
 >
 > „Hinter uns sind die beiden Gitter der alten Messstation. Zum Umdrehen ist es zu eng. Wir müssen rückwärts raus. Ich hab noch die Steuerung. Was kriegt ihr auf eurer Seite rein?“
 
-- [ ] **Direktstart absichern.** Neben dem Auftrag von 1 einmalig die Kurzfassung zeigen. Vom Spiel aus bleibt der ganze Prolog erreichbar.
+- [x] **Direktstart absichern.** Neben dem Auftrag von 1 einmalig die Kurzfassung zeigen. Vom Spiel aus bleibt der ganze Prolog erreichbar.
 
 > Ein Felssturz hat SOMA den Rückweg versperrt. Jona muss das unbemannte Boot rückwärts durch die alte Messstation steuern. Vom Film an Bord haben wir hier oben ein einziges Bild. Ida hat den hellen Punkt eingekreist. Sie sagt, das Riff leuchtet. Jona tippt auf einen kaputten Pixel.
 
 Beim Direktstart den Bildausschnitt mit dem Kreis daneben zeigen. Die drei empfangenen Zeilen stehen bereits im Pult.
 
-- [ ] **Den ersten Auftritt der 76 begrenzen.** Keine Einheit ans Empfangsfenster setzen. Im Einstieg weder die Seite des freien Tors noch das spätere Zeichen oder den Blick der aktiven Kamera verraten. Auch bei ausgeschalteten Bildern bleiben alle drei Zeilen lesbar.
+- [x] **Den ersten Auftritt der 76 begrenzen.** Keine Einheit ans Empfangsfenster setzen. Im Einstieg weder die Seite des freien Tors noch das spätere Zeichen oder den Blick der aktiven Kamera verraten. Auch bei ausgeschalteten Bildern bleiben alle drei Zeilen lesbar.
 
 ### Wie die Spannung über beide Spielwege hält
 
@@ -128,7 +136,7 @@ Die Riffaufnahme gehört zum gemeinsamen Ende.
 
 [01 Tiefenreihe](#s01) · [02 ASCII](#s02) · [03 Speicher](#s03) · [04 Webwerkstatt](#s04) · [05 Leuchttafel](#s05) · [06 Lotsenfunk](#s06)
 
-Die Angaben unter **Heute** beziehen sich auf die verlinkten Daten. Alle weiteren Texte und Tabellen sind für die neue Fassung gedacht. Pro Station stehen die vier Hilfen in der Reihenfolge **Beobachtung · Zusammenhang · erster Schritt · anderer Weg**. Sie lassen sich einzeln aufrufen. Rechnungen und Gegenproben bleiben bei der Lehrkraft.
+Die Angaben unter **Heute** beziehen sich auf die Daten der Erstausgabe. Alle weiteren Texte und Tabellen sind für die neue Fassung gedacht. Pro Station stehen die vier Hilfen in der Reihenfolge **Beobachtung · Zusammenhang · erster Schritt · anderer Weg**. Sie lassen sich einzeln aufrufen. Rechnungen und Gegenproben bleiben bei der Lehrkraft.
 
 <a id="s01"></a>
 
@@ -136,7 +144,7 @@ Die Angaben unter **Heute** beziehen sich auf die verlinkten Daten. Alle weitere
 
 **Heute** enthält der [Bordschreiber](material/01/Daten.txt) vier Reihen. 76 ist schon bekannt. Der Kabeltest nennt C und D, nur C endet mit 76. Wer nur den letzten Wert vergleicht, kommt ohne Fahrt und Halt ans Ziel.
 
-- [ ] **Den Zwischenhalt sichtbar machen.** Die beiden möglichen Anschlüsse sollen denselben Anfang, dieselbe Endtiefe und denselben letzten Halt haben. Nach der Zuordnung lässt sich die Tiefenkopie am Pult kurz ausblenden.
+- [x] **Den Zwischenhalt sichtbar machen.** Die beiden möglichen Anschlüsse sollen denselben Anfang, dieselbe Endtiefe und denselben letzten Halt haben. Nach der Zuordnung lässt sich die Tiefenkopie am Pult kurz ausblenden.
 
 > **Jona** · „Als der Brocken runterkam, waren wir schon beim zweiten Halt. Ich kann die Tiefe halten lassen, wenn ihr mir sagt, an welcher Leitung der Tiefenmesser hängt.“
 >
@@ -177,7 +185,7 @@ Die Reaktion von Jona erst nach dem Vergleich zeigen. Wer den Schalter überspri
 
 **Heute** ergibt die [einzige Paketzeile](material/02/Daten.txt) `HECK`. Die Frage nach der Blickrichtung, vier Buchstaben und die Erklärung von Bug und Heck im Glossar reichen für eine naheliegende Vermutung. Das Rätsel braucht eine zweite Information, die später benutzt wird.
 
-- [ ] **Bildnummer und Bildart entscheiden lassen.** Neben dem Kameranamen die Spur auslesen. Am Ersatzpult kommen beim Umschalten zwei verschiedene Aufnahmen derselben Kamera an. Die Werftzeile ist ein Testmuster.
+- [x] **Bildnummer und Bildart entscheiden lassen.** Neben dem Kameranamen die Spur auslesen. Am Ersatzpult kommen beim Umschalten zwei verschiedene Aufnahmen derselben Kamera an. Die Werftzeile ist ein Testmuster.
 
 > **Jona** · „Ich seh zwei Pfosten. Wenn ich näher ranzoome, seh ich zwei dickere Pfosten. Kriegt ihr raus, welche Kamera mir das schickt?“
 >
@@ -213,7 +221,7 @@ Nur den Blickkegel ergänzen. Ein bereits geladener Film bleibt im Archiv. Der V
 
 **Heute** bleiben in der [Speicheraufgabe](material/03/Daten.txt) genau 1000 MB für den Film. Selbst mit der falschen Annahme „MiB und MB sind gleich groß“ scheiden 1024 MiB aus. Mit diesem Zahlenpaar bleibt eine falsche Umrechnung unbemerkt. Weshalb der größte Film gebraucht wird, erfährt die Gruppe ebenfalls nicht.
 
-- [ ] **Vier Fassungen desselben Films anbieten.** Je mehr Bildpunkte, desto besser sind die Streben am Gitter zu erkennen. Alle Fassungen zeigen dieselbe Kamerafahrt und dauern gleich lang. Die Auflösung steht dabei. Das Riffvideo ist schreibgeschützt. Eine Vorschau der Speicherbelegung lässt sich vor dem Laden zurücknehmen.
+- [x] **Vier Fassungen desselben Films anbieten.** Je mehr Bildpunkte, desto besser sind die Streben am Gitter zu erkennen. Alle Fassungen zeigen dieselbe Kamerafahrt und dauern gleich lang. Die Auflösung steht dabei. Das Riffvideo ist schreibgeschützt. Eine Vorschau der Speicherbelegung lässt sich vor dem Laden zurücknehmen.
 
 > **Jona** · „Letzten Sommer sind wir die Strecke abgefahren. Im kleinen Bild laufen die Stäbe der beiden Gitter zu einem grauen Fleck zusammen.“
 >
@@ -259,8 +267,8 @@ Das Archiv zeigt das Datum und ein Standbild der schiefen Pfosten. Auf der Karte
 >
 > „Moment. Welches davon läuft gerade in der Schleife?“
 
-- [ ] Den Ausschnitt mit der wiederkehrenden Wolke dem **Archivfilm** zuordnen. Das Livebild zeigt dichten Sand. Das Team kann die zwei Standbilder auch ohne Bewegung vergleichen. Die beiden Bilder auf demselben Graustufenmonitor zeigen. Im Archiv steht `Film C · HECK FB · Farbbild`, im Empfänger `Bild 18 · HECK SW`. Beides bleibt in 4 abrufbar. Die Kennung FB in Bild 17 gehört zur vorigen Einstellung der Bordkamera. Erst die Quelle unterscheidet sie vom Film.
-- [ ] Die Szene erst nach der zweiten Einzelantwort auslösen, in beiden Reihenfolgen genau einmal. Nach dem Neuladen an der offenen Stelle weiterlesen. Der Rücksprung zu 2 oder 3 spielt sie nicht erneut ab.
+- [x] Den Ausschnitt mit der wiederkehrenden Wolke dem **Archivfilm** zuordnen. Das Livebild zeigt dichten Sand. Das Team kann die zwei Standbilder auch ohne Bewegung vergleichen. Die beiden Bilder auf demselben Graustufenmonitor zeigen. Im Archiv steht `Film C · HECK FB · Farbbild`, im Empfänger `Bild 18 · HECK SW`. Beides bleibt in 4 abrufbar. Die Kennung FB in Bild 17 gehört zur vorigen Einstellung der Bordkamera. Erst die Quelle unterscheidet sie vom Film.
+- [x] Die Szene erst nach der zweiten Einzelantwort auslösen, in beiden Reihenfolgen genau einmal. Nach dem Neuladen an der offenen Stelle weiterlesen. Der Rücksprung zu 2 oder 3 spielt sie nicht erneut ab.
 
 <a id="s04"></a>
 
@@ -268,8 +276,8 @@ Das Archiv zeigt das Datum und ein Standbild der schiefen Pfosten. Auf der Karte
 
 **Heute** bietet die [Webwerkstatt](material/04/Daten.txt) 128 Kombinationen und sechs gültige Ergebnisse. Beim Öffnen ist `p licht p licht h1 color` voreingestellt. Im Browser genügte es, bei HECK einmal `h1` zu wählen. Dann stimmten schon Selektor und Eigenschaft. Die Aufgabe lässt sich ohne Arbeit an CSS lösen.
 
-- [ ] **Die wirklichen Bilder vom Pult beschriften.** Den alten Film und das Livebild zunächst gleich groß zeigen. Die Kennungen sind lesbar. Die falsche Anfangsregel färbt beide Hintergründe. Jede Änderung aktualisiert genau das Pult, an dem Jona arbeitet.
-- [ ] **HTML und CSS einzeln erkennbar machen.** Neben dem Bild den vollständigen HTML-Ausschnitt mit beiden End-Tags sowie die wirksame CSS-Regel anzeigen. Markieren, welche Elemente der Selektor trifft. Die Vorschau beschreibt die Wirkung auch mit Worten. Anwenden nur auf ausdrückliche Eingabe.
+- [x] **Die wirklichen Bilder vom Pult beschriften.** Den alten Film und das Livebild zunächst gleich groß zeigen. Die Kennungen sind lesbar. Die falsche Anfangsregel färbt beide Hintergründe. Jede Änderung aktualisiert genau das Pult, an dem Jona arbeitet.
+- [x] **HTML und CSS einzeln erkennbar machen.** Neben dem Bild den vollständigen HTML-Ausschnitt mit beiden End-Tags sowie die wirksame CSS-Regel anzeigen. Markieren, welche Elemente der Selektor trifft. Die Vorschau beschreibt die Wirkung auch mit Worten. Anwenden nur auf ausdrückliche Eingabe.
 
 > **Jona** · „Könnt ihr mir die Kamera, die jetzt läuft, groß drüberschreiben? Wenn die Sonne hier reinscheint, kann ich die Farben kaum auseinanderhalten.“
 >
@@ -312,7 +320,7 @@ Das Ziel aus der Kennung des Livebilds ableiten. Im Test die Bildpositionen vert
 
 **Heute** kann die Gruppe Zeile 2 der [Leuchttafel](material/05/Daten.txt) vollständig in Zeile 4 abschreiben. Die Umrechnung in Hex bleibt nötig. Das dritte Hilfekärtchen rechnet allerdings schon mit dem ersten richtigen Viererblock.
 
-- [ ] **Die Lücken auf zwei Zeilen verteilen.** Der Empfänger hat an unterschiedlichen Stellen Daten verloren. `?` steht für einen fehlenden Bildpunkt, `0` für eine nachweislich dunkle Lampe. Auf dem Bauplan der Werft sind die waagerechte Spiegelachse durch Zeile 3 und die Anzahl leuchtender Punkte je Spalte angegeben. Die beiden Viererblöcke mit `8 4 2 1` beschriften. Die Hex-Tafel und die Stellenwerte des ganzen Bytes bleiben daneben aufrufbar.
+- [x] **Die Lücken auf zwei Zeilen verteilen.** Der Empfänger hat an unterschiedlichen Stellen Daten verloren. `?` steht für einen fehlenden Bildpunkt, `0` für eine nachweislich dunkle Lampe. Auf dem Bauplan der Werft sind die waagerechte Spiegelachse durch Zeile 3 und die Anzahl leuchtender Punkte je Spalte angegeben. Die beiden Viererblöcke mit `8 4 2 1` beschriften. Die Hex-Tafel und die Stellenwerte des ganzen Bytes bleiben daneben aufrufbar.
 
 > **Jona** · „Die Fragezeichen bleiben, auch wenn ich das Bild noch mal lade. Auf der Rückseite vom Plan hat jemand die Lampen nachgezählt.“
 >
@@ -351,9 +359,9 @@ Der Plan wechselt in die Seitenansicht. Die Tiefen beider Bojen stehen in der fo
 
 **Heute** liegt der beste Einfall auf der [letzten Karte](material/06/Daten.txt). In der Zeile `2D 76 76` stehen dieselben Ziffern für zwei verschiedene Dinge. Der Werfttest weiter unten liefert gleich die passende Hebelrichtung mit. Für `L rechts B4` kann man die Zuordnung dort abschreiben und das bereits bekannte Byte spiegeln. Sobald das Echo feststeht, bleiben nur zwei sinnvolle Richtungspaare.
 
-- [ ] **Dem Tor ein eigenes Leuchtmuster geben.** Die Kennung aus 5 identifiziert zusammen mit der Tiefe die richtige Boje. Ihre Meldung enthält das Muster des zugehörigen Tors. Jetzt hängt auch das Echo von der Auswahl genau dieser Meldung ab.
-- [ ] **Die Blickrichtungen durch den Bauplan erklären.** Ein Pfeil vom Innenbecken zum Meer markiert die Sicht des Lotsen. Der Hebel bewegt das Boot relativ zum Bug. Die Lampen sitzen in einer durchscheinenden Leiste. Die Werft nummeriert sie auf jeder Seite des Tors von links nach rechts. Innen steht die erste Lampe dort, wo außen die achte steht. Auf dem Plan beide Ablesepfeile einzeichnen.
-- [ ] **Den Werfttest ersetzen.** Die Werft zeigt an einem anderen Tor nur das Prinzip des Rückkanals. Die ASCII-Tafel, die gesicherten Befunde und der Lageplan lassen sich direkt neben den Daten öffnen.
+- [x] **Dem Tor ein eigenes Leuchtmuster geben.** Die Kennung aus 5 identifiziert zusammen mit der Tiefe die richtige Boje. Ihre Meldung enthält das Muster des zugehörigen Tors. Jetzt hängt auch das Echo von der Auswahl genau dieser Meldung ab.
+- [x] **Die Blickrichtungen durch den Bauplan erklären.** Ein Pfeil vom Innenbecken zum Meer markiert die Sicht des Lotsen. Der Hebel bewegt das Boot relativ zum Bug. Die Lampen sitzen in einer durchscheinenden Leiste. Die Werft nummeriert sie auf jeder Seite des Tors von links nach rechts. Innen steht die erste Lampe dort, wo außen die achte steht. Auf dem Plan beide Ablesepfeile einzeichnen.
+- [x] **Den Werfttest ersetzen.** Die Werft zeigt an einem anderen Tor nur das Prinzip des Rückkanals. Die ASCII-Tafel, die gesicherten Befunde und der Lageplan lassen sich direkt neben den Daten öffnen.
 
 > **Jona** · „Der Sand ist jetzt überall. Ich sehe gerade noch die Spitze vom linken Pfosten. Wenn ich hier am Hebel nach links drücke, wo landet SOMA dann bei euch im Bild?“
 >
@@ -418,7 +426,7 @@ Werftprobe     innen 0011    außen 1100
 >
 > „Ich muss den Kreis größer machen.“
 
-- [ ] Den Punkt im ersten und letzten Bild an dieselbe Stelle setzen. Die Folge auch als drei blätterbare Standbilder mit kurzem Bildtext anbieten. Im letzten Bild bleibt oben rechts der einzelne defekte Bildpunkt stehen. Den Befund zur 76 erst in der Bilanz besprechen. Nach der eigenen Erklärung kann das Team die beiden Anzeigen des Ersatzpults nebeneinander einblenden.
+- [x] Den Punkt im ersten und letzten Bild an dieselbe Stelle setzen. Die Folge auch als drei blätterbare Standbilder mit kurzem Bildtext anbieten. Im letzten Bild bleibt oben rechts der einzelne defekte Bildpunkt stehen. Den Befund zur 76 erst in der Bilanz besprechen. Nach der eigenen Erklärung kann das Team die beiden Anzeigen des Ersatzpults nebeneinander einblenden.
 
 ```text
 Bordschreiber    C     Bild 18         76 m    Tiefe beim Halt
@@ -445,11 +453,11 @@ Bei 1366 × 768 in Chrome mit normaler Schrift waren in den Stationen 4 bis 6 je
 
 ### P1 · Eine sichtbare Handlung pro Station
 
-- [ ] **Start.** Das gelbe Boot und den Schriftzug behalten. „Tauchgang beginnen“ führt über die drei kurzen Szenen. „Direkt ans Pult“ zeigt die Kurzfassung. „Funkprobe“ steht mit der Erklärung „Eingabe ausprobieren“ daneben. Bei vorhandenem Stand zuerst „Weiterspielen · Station 04“ und „Neues Team“ anbieten. Letzteres führt zur bestätigten Rücksetzung.
-- [ ] **Kopfzeile.** Die doppelte SOMA-Marke und die separate Zeile voller Nummern verkleinern. Im Spiel stehen dort Ort, Fortschritt, Logbuch und Einstellungen. Freigegebene Stationen bekommen kurze Namen. Nach 1 stehen „Kamera“ und „Kartenarchiv“ gleichrangig nebeneinander. Nach dem ersten Treffer bleibt der offene Weg sichtbar. Zukünftige Aufgaben erscheinen ohne Titel.
-- [ ] **Arbeitsfläche.** Oben eine Zeile von Jona und darunter die Frage. Links bekommt das Instrument den meisten Platz, rechts stehen die dazugehörigen Belege und Werkzeuge. In 4 und 5 darf die Szene einklappen. Die aktuelle Blickrichtung bleibt sichtbar. Das Pult merkt sich je Station aufgeklappte Belege und Leseposition.
-- [ ] **Antwort.** Ein gemeinsamer Bereich am unteren Rand enthält das erwartete Format, die aktuelle Eingabe, genau eine Hauptaktion und die jüngste Rückmeldung. In der Werkstatt zeigt die Hauptaktion eindeutig, welchen Entwurf sie übernimmt. `solve` bleibt optional. Ältere Meldungen lassen sich aufklappen.
-- [ ] **Hilfen.** Den doppelten Einstieg über die linke Hinweisleiste und die rechte Schaltfläche zusammenführen. „Bedienung“ erklärt Tasten und Befehle. „Hinweise“ öffnet die vier Hilfen der aktuellen Aufgabe. „Begriffe“ erklärt nur die betreffenden Fachwörter und führt bei Bedarf ins vollständige Glossar. Die Frage bleibt beim Lesen einer Hilfe sichtbar.
+- [x] **Start.** Das gelbe Boot und den Schriftzug behalten. „Tauchgang beginnen“ führt über die drei kurzen Szenen. „Direkt ans Pult“ zeigt die Kurzfassung. „Funkprobe“ steht mit der Erklärung „Eingabe ausprobieren“ daneben. Bei vorhandenem Stand zuerst „Weiterspielen · Station 04“ und „Neues Team“ anbieten. Letzteres führt zur bestätigten Rücksetzung.
+- [x] **Kopfzeile.** Die doppelte SOMA-Marke und die separate Zeile voller Nummern verkleinern. Im Spiel stehen dort Ort, Fortschritt, Logbuch und Einstellungen. Freigegebene Stationen bekommen kurze Namen. Nach 1 stehen „Kamera“ und „Kartenarchiv“ gleichrangig nebeneinander. Nach dem ersten Treffer bleibt der offene Weg sichtbar. Zukünftige Aufgaben erscheinen ohne Titel.
+- [x] **Arbeitsfläche.** Oben eine Zeile von Jona und darunter die Frage. Links bekommt das Instrument den meisten Platz, rechts stehen die dazugehörigen Belege und Werkzeuge. In 4 und 5 darf die Szene einklappen. Die aktuelle Blickrichtung bleibt sichtbar. Das Pult merkt sich je Station aufgeklappte Belege und Leseposition.
+- [x] **Antwort.** Ein gemeinsamer Bereich am unteren Rand enthält das erwartete Format, die aktuelle Eingabe, genau eine Hauptaktion und die jüngste Rückmeldung. In der Werkstatt zeigt die Hauptaktion eindeutig, welchen Entwurf sie übernimmt. `solve` bleibt optional. Ältere Meldungen lassen sich aufklappen.
+- [x] **Hilfen.** Den doppelten Einstieg über die linke Hinweisleiste und die rechte Schaltfläche zusammenführen. „Bedienung“ erklärt Tasten und Befehle. „Hinweise“ öffnet die vier Hilfen der aktuellen Aufgabe. „Begriffe“ erklärt nur die betreffenden Fachwörter und führt bei Bedarf ins vollständige Glossar. Die Frage bleibt beim Lesen einer Hilfe sichtbar.
 
 **Beispiel für das Finale vor der Auswahl** · Die Werte oben stammen aus gelösten Stationen. Die drei Antworten sind leer.
 
@@ -474,11 +482,11 @@ Die vier echten Meldungen stehen im Spiel vollständig in der Tabelle. Eine Zeil
 
 ### P1 · Eingabe, Entwurf und Fehler
 
-- [ ] **Einen gemeinsamen Entwurf verwenden.** Die Werkstatt füllt das Textfeld. Änderungen im Textfeld kommen bisher in der Werkstatt nicht an. Im Test stand nach Eingabe und Neuladen `0010 1101 0x2d` in der Zeile, das Raster zeigte acht Nullen und das Hexfeld war leer. Gültige Schreibweisen beim Tippen, Einfügen, Aufrufen aus dem Verlauf und Laden gleich behandeln. Ein unvollständiger Entwurf darf keinen alten Wert senden.
-- [ ] **Befehle vom Versuch trennen.** `C 7` blieb beim Anklicken von „Hinweis 1“ erhalten. Beim Eintippen von `hint 1` war das Feld nachher leer. Für Befehle eine eigene Eingabezeile über „Befehl“ anbieten oder den letzten Antwortentwurf vor dem Wechsel sichern. Zurück mit Esc stellt Feld, Cursor und Fokus wieder her. Auch nach ↑ und ↓ zum eigenen Entwurf zurückkehren.
-- [ ] **„Versuch löschen“ präzisieren.** „Entwurf zurücksetzen“ betrifft nur die aktuelle Werkstatt. Eine Rücknahme anbieten. Beim erneuten Experimentieren an gelösten Stationen bleibt der erste gültige Befund im Logbuch. Über „Gelösten Stand anzeigen“ lässt er sich von der aktuellen Probe unterscheiden.
-- [ ] **Eingabefehler von falschen Entscheidungen unterscheiden.** Ein einzelnes `C` in 1 meldet derzeit „Unbekannter Befehl“. Im Finale ergeben falscher Kurs und falsch gespiegeltes Byte dieselbe Meldung. Erst auf Vollständigkeit prüfen. Die fachliche Rückmeldung beschreibt eine beobachtbare Folge. Sie verrät keine einzelnen richtigen Zeichen.
-- [ ] **Keine Sackgasse nach Erfolg.** Die Antwort von Jona und der nächste mögliche Schritt bleiben im Pult stehen. Ein Druck auf Enter nach dem Senden überspringt keine neue Szene. Wer am Ende „Zur Konsole“ wählt und neu lädt, landet wieder an Station 6. Heute erscheint erneut die Schlussseite.
+- [x] **Einen gemeinsamen Entwurf verwenden.** Die Werkstatt füllt das Textfeld. Änderungen im Textfeld kommen bisher in der Werkstatt nicht an. Im Test stand nach Eingabe und Neuladen `0010 1101 0x2d` in der Zeile, das Raster zeigte acht Nullen und das Hexfeld war leer. Gültige Schreibweisen beim Tippen, Einfügen, Aufrufen aus dem Verlauf und Laden gleich behandeln. Ein unvollständiger Entwurf darf keinen alten Wert senden.
+- [x] **Befehle vom Versuch trennen.** `C 7` blieb beim Anklicken von „Hinweis 1“ erhalten. Beim Eintippen von `hint 1` war das Feld nachher leer. Für Befehle eine eigene Eingabezeile über „Befehl“ anbieten oder den letzten Antwortentwurf vor dem Wechsel sichern. Zurück mit Esc stellt Feld, Cursor und Fokus wieder her. Auch nach ↑ und ↓ zum eigenen Entwurf zurückkehren.
+- [x] **„Versuch löschen“ präzisieren.** „Entwurf zurücksetzen“ betrifft nur die aktuelle Werkstatt. Eine Rücknahme anbieten. Beim erneuten Experimentieren an gelösten Stationen bleibt der erste gültige Befund im Logbuch. Über „Gelösten Stand anzeigen“ lässt er sich von der aktuellen Probe unterscheiden.
+- [x] **Eingabefehler von falschen Entscheidungen unterscheiden.** Ein einzelnes `C` in 1 meldet derzeit „Unbekannter Befehl“. Im Finale ergeben falscher Kurs und falsch gespiegeltes Byte dieselbe Meldung. Erst auf Vollständigkeit prüfen. Die fachliche Rückmeldung beschreibt eine beobachtbare Folge. Sie verrät keine einzelnen richtigen Zeichen.
+- [x] **Keine Sackgasse nach Erfolg.** Die Antwort von Jona und der nächste mögliche Schritt bleiben im Pult stehen. Ein Druck auf Enter nach dem Senden überspringt keine neue Szene. Wer am Ende „Zur Konsole“ wählt und neu lädt, landet wieder an Station 6. Heute erscheint erneut die Schlussseite.
 
 ### P2 · Bild, Schrift und Zugänglichkeit
 
@@ -491,11 +499,11 @@ Die vier echten Meldungen stehen im Spiel vollständig in der Tabelle. Eine Zeil
 | Nach 5 | Nahansicht der zwei übereinanderliegenden Bojen. | Kennung und Tiefen nennen, Auswahl offenlassen. |
 | Nach 6 | Tang am Gitter, Oberfläche, danach Idas Monitor mit dem ursprünglichen Kreis. | Drei kurze Bildtexte in derselben Reihenfolge. |
 
-- [ ] **Die vorhandene [Pixelgrafik](design/meer.js) weiterzeichnen.** Kufe, Lampe und die schiefen Pfosten geben Maßstab und Richtung. Den orangegelben Ton für die jeweils wichtigste Aktion reservieren, Türkis für Messdaten. Für die beiden Schulungsbilder in 4 eine klar begrenzte Vorschau mit eigener Farblegende verwenden. Keine richtige Seite durch Helligkeit, Farbe oder einen vorgezeichneten Weg hervorheben.
-- [ ] **Schrift nach Inhalt wählen.** Jona und Arbeitsfragen in der Systemschrift, Tabellenwerte und Code in fester Zeichenbreite. Fließtext aus den `pre`-Blöcken lösen. Messreihen mit echten Zeilen- und Spaltenköpfen darstellen. Tiefe und Seite müssen beim Vorlesen derselben Zahl unterscheidbar bleiben. In 5 die Lücken mit Zeile, Spalte und Zustand ansagen.
-- [ ] **Kleine Fenster.** „Auftrag“, „Daten“ und „Werkstatt“ als direkt erreichbare Ansichten mit gemeinsamem Entwurf. Den letzten Hinweis über der Eingabe auf eine Zeile einklappen. Keine verdeckten Felder bei Bildschirmtastatur oder 200 % Zoom. Nur breite Tabellen dürfen horizontal scrollen. Für Überlänge einen sichtbaren Hinweis wie „Weitere Zeilen unten“ geben.
-- [ ] **Tastatur und Fokus.** Mit Tab alle Funktionen erreichen, F2 zur Eingabe, Esc aus Dialogen zurück zum Auslöser. Zifferntasten 0 und 1 sowie Leertaste im Raster unterstützen. Bei „Große Schrift“ und „Hoher Kontrast“ bleibende Zustände auch als Text zeigen. Fokusrahmen niemals am Spaltenrand abschneiden. Keine Pflichtanimation und kein Ton als einziger Hinweis.
-- [ ] **Ruhe beim Lesen.** In der Ansicht „Nur Instrumente“ blendet sich die Illustration aus. Neue Informationen einmal als kurze Statusmeldung ausgeben. Die letzte Rückmeldung bleibt sichtbar, ohne jedes Mal den ganzen Verlauf vorzulesen.
+- [x] **Die vorhandene [Pixelgrafik](design/meer.js) weiterzeichnen.** Kufe, Lampe und die schiefen Pfosten geben Maßstab und Richtung. Den orangegelben Ton für die jeweils wichtigste Aktion reservieren, Türkis für Messdaten. Für die beiden Schulungsbilder in 4 eine klar begrenzte Vorschau mit eigener Farblegende verwenden. Keine richtige Seite durch Helligkeit, Farbe oder einen vorgezeichneten Weg hervorheben.
+- [x] **Schrift nach Inhalt wählen.** Jona und Arbeitsfragen in der Systemschrift, Tabellenwerte und Code in fester Zeichenbreite. Fließtext aus den `pre`-Blöcken lösen. Messreihen mit echten Zeilen- und Spaltenköpfen darstellen. Tiefe und Seite müssen beim Vorlesen derselben Zahl unterscheidbar bleiben. In 5 die Lücken mit Zeile, Spalte und Zustand ansagen.
+- [x] **Kleine Fenster.** „Auftrag“, „Daten“ und „Werkstatt“ als direkt erreichbare Ansichten mit gemeinsamem Entwurf. Den letzten Hinweis über der Eingabe auf eine Zeile einklappen. Keine verdeckten Felder bei Bildschirmtastatur oder 200 % Zoom. Nur breite Tabellen dürfen horizontal scrollen. Für Überlänge einen sichtbaren Hinweis wie „Weitere Zeilen unten“ geben.
+- [x] **Tastatur und Fokus.** Mit Tab alle Funktionen erreichen, F2 zur Eingabe, Esc aus Dialogen zurück zum Auslöser. Zifferntasten 0 und 1 sowie Leertaste im Raster unterstützen. Bei „Große Schrift“ und „Hoher Kontrast“ bleibende Zustände auch als Text zeigen. Fokusrahmen niemals am Spaltenrand abschneiden. Keine Pflichtanimation und kein Ton als einziger Hinweis.
+- [x] **Ruhe beim Lesen.** In der Ansicht „Nur Instrumente“ blendet sich die Illustration aus. Neue Informationen einmal als kurze Statusmeldung ausgeben. Die letzte Rückmeldung bleibt sichtbar, ohne jedes Mal den ganzen Verlauf vorzulesen.
 
 <a id="redaktion"></a>
 
@@ -522,8 +530,8 @@ Jona darf sich irren. Das Pult zeigt, was es misst oder was bei einer Eingabe fe
 | Speicher gesperrt | „Euer Stand bleibt nur in diesem Tab. Speichert das Logbuch, bevor ihr ihn schließt.“ |
 | Neues Team | „Beim Löschen gehen die Notizen und der Spielstand auf diesem Gerät verloren. Ihr könnt das Logbuch vorher speichern.“ |
 
-- [ ] **Die Funkprobe um einen Handgriff ergänzen.** Am Deckpult einmal die falsche Zeile wählen, eine Rückmeldung lesen, den Versuch mit ↑ zurückholen und korrigieren. In einer zweiten kurzen Probe eine Lampe im Raster umschalten und per Tastatur zurücksetzen. Direktes `AN` bleibt möglich. Die Probe ändert weder den Spielstand noch die Entwürfe der Mission.
-- [ ] **Beispiele von Lösungen trennen.** Das sichtbare Format zum Beispiel mit `B 18 m`, `MAST UV`, `A 12 MB`, `1010 0001 A1` und `R links 0F` zeigen. In der Webwerkstatt genügt der beschriftete Baukasten. Die Schreibweise mit sechs Wörtern steht in der Bedienhilfe.
+- [x] **Die Funkprobe um einen Handgriff ergänzen.** Am Deckpult einmal die falsche Zeile wählen, eine Rückmeldung lesen, den Versuch mit ↑ zurückholen und korrigieren. In einer zweiten kurzen Probe eine Lampe im Raster umschalten und per Tastatur zurücksetzen. Direktes `AN` bleibt möglich. Die Probe ändert weder den Spielstand noch die Entwürfe der Mission.
+- [x] **Beispiele von Lösungen trennen.** Das sichtbare Format zum Beispiel mit `B 18 m`, `MAST UV`, `A 12 MB`, `1010 0001 A1` und `R links 0F` zeigen. In der Webwerkstatt genügt der beschriftete Baukasten. Die Schreibweise mit sechs Wörtern steht in der Bedienhilfe.
 
 ### Was bei einem Fehlversuch erscheint
 
@@ -547,23 +555,24 @@ Diese Rückmeldungen nur ausgeben, wenn der konkrete Versuch dazu passt. Bei meh
 
 ### Begleittexte kürzen
 
-- [ ] **[README](README.md), Spielbeschreibung und Vorlesekarte** auf denselben Einstieg bringen.
+- [x] **[README](README.md), Spielbeschreibung und Vorlesekarte** auf denselben Einstieg bringen.
 
 > Beim Rückweg durch eine Basalthöhle stürzt vor dem unbemannten Tauchboot SOMA eine Felswand ein. Jona sitzt auf dem Forschungsschiff am Steuer. Auf eurem Bildschirm steht dreimal die 76. An der alten Messstation gibt es einen Weg hinaus. Welche Anzeige bringt euch dorthin?
 
-- [ ] **[Konzept](KONZEPT.md), Unterrichtsbezug.** Die Bemerkung über einen früheren Wunsch streichen. Als fachliche Einordnung genügt folgender Absatz.
+- [x] **[Konzept](KONZEPT.md), Unterrichtsbezug.** Die Bemerkung über einen früheren Wunsch streichen. Als fachliche Einordnung genügt folgender Absatz.
 
 > Die Klasse übt, wie aus Zahlen Messwerte, Zeichen und Bildpunkte werden. ASCII-Tafel, Stellenwerte und HTML/CSS-Bausteine liegen im Spiel bereit. Die Teams brauchen Erfahrung mit Tabellen, Dezimalzahlen und Spiegelungen.
 
-- [ ] **[Konzept](KONZEPT.md), Auswahlprotokoll.** Den Vergleich mit dem Nachbarspiel und die Zahl der verworfenen Entwürfe aus dem Unterrichtsteil nehmen. Stattdessen die Abhängigkeit der beiden Wege nennen.
+- [x] **[Konzept](KONZEPT.md), Auswahlprotokoll.** Den Vergleich mit dem Nachbarspiel und die Zahl der verworfenen Entwürfe aus dem Unterrichtsteil nehmen. Stattdessen die Abhängigkeit der beiden Wege nennen.
 
 > Nach dem Tiefentest entscheidet das Team, ob es zuerst die Kamera oder das Kartenarchiv prüft. Beide Aufgaben liefern ein Bild für das Ersatzpult. Erst wenn beide vorliegen, lässt sich die Anzeige einrichten.
 
-- [ ] **[Handreichung](lehrkraft/README.md), Nachbesprechung.** Das Lob für genaues Spaltenlesen aus dem Dialog streichen. Die Lehrkraft kann die Frage stellen, sobald alle das Gitter passiert haben.
+- [x] **[Handreichung](lehrkraft/README.md), Nachbesprechung.** Das Lob für genaues Spaltenlesen aus dem Dialog streichen. Die Lehrkraft kann die Frage stellen, sobald alle das Gitter passiert haben.
 
 > Deckt die Überschriften der Lotsenmeldung ab. Was wisst ihr jetzt noch über die beiden Zahlen 76? Legt die Überschriften wieder dazu. Welche davon würdet ihr in Metern angeben?
 
-- [ ] **Schlussredaktion.** Prolog, Aufträge, vier Hilfen, Fehlerfälle, Übergänge, Bilanz, Export, Papierkarten und Bildtexte laut lesen. Anmerkungen zum Arbeitsauftrag, zur Erzeugung der Texte und zur Veröffentlichung aus dem Spiel und den Unterrichtstexten entfernen. Technische Betriebshinweise bleiben in der Anleitung. Die Klasse soll weder interne Stationsnummern im Dialog noch fertige Deutungen vor dem eigenen Versuch hören.
+- [ ] **Vorleseprobe.** Prolog, Aufträge, vier Hilfen, Fehlerfälle, Übergänge, Bilanz, Export, Papierkarten und Bildtexte laut lesen.
+- [x] **Schlussredaktion.** Anmerkungen zum Arbeitsauftrag, zur Erzeugung der Texte und zur Veröffentlichung aus dem Spiel und den Unterrichtstexten entfernen. Technische Betriebshinweise bleiben in der Anleitung. Die Klasse soll weder interne Stationsnummern im Dialog noch fertige Deutungen vor dem eigenen Versuch hören.
 
 <a id="unterricht"></a>
 
@@ -585,15 +594,15 @@ Die Zeitangaben sind Planwerte. Die beiden frei wählbaren Stationen kosten am g
 | 82–87 | Kurzer Einzelauftrag | Kann jede Person auf eine geänderte Lage reagieren? |
 | 87–90 | Logbuch auf Wunsch speichern, Spielstand beim Teamwechsel löschen | Bleiben Notizen des vorigen Teams verborgen? |
 
-- [ ] **Rollen nach jeder Station tauschen.** Eine Person bedient das Pult. Die zweite sucht in den Daten eine Stelle, an der der Vorschlag scheitern könnte. Im Dreierteam zeichnet die dritte den Weg oder hält den Befund fest. Die Person am Hebel erklärt vor der Fahrt, was sie im Heckbild erwartet.
-- [ ] **Bei Zeitnot um Minute 55** die bis dahin fehlenden Zwischenstände am Papierplan nachtragen. Bereitlegen lassen sich `Kanal C · 76 m · Bild 18`, `HECK SW`, `Film C · HECK FB · 40 MB frei`, die reparierte Liveüberschrift und `0010 1101 · 2D`. Nur die fehlenden Befunde austeilen. Meldungswahl, Hebelrichtung und Echo bleiben bei der Klasse. Der elektronische Stand bleibt erhalten.
-- [ ] **Schnelle Teams** drehen die Bootsschablone auf dem Plan um 180°. Jetzt blickt die Bugkamera zum Meer. Die Meldung bleibt gleich. Was ändert sich am Hebel und was am Echo? Gegenprobe für die Lehrkraft · `L links AC`. Die Ableserichtung am Tor hängt vom Montageort des Empfängers ab.
-- [ ] **Einzelauftrag.** „In der Meldung einer anderen Boje steht im letzten Feld 82. Die Bugkamera blickt zum Meer. Zeichne den Schub ein. Gib 82 außerdem als acht Bits und als Hexzahl an. Woran erkennst du, dass die Zahl keine Tiefe ist?“ Erwartet werden R, rechts, `0101 0010`, `52` und der Spaltenkopf für die Bildseite.
-- [ ] **Papierfassung.** Fünf Etappen beibehalten. In Paket 1 zwei abdeckbare Streifen, in Paket 2 Bild- und Filmkarte getrennt, in Paket 3 die gemeinsame Szene und verschiebbare HTML/CSS-Bausteine, in Paket 4 das beschädigte Raster, in Paket 5 Bootsplan und durchscheinender Lampenstreifen. Die Riffbilder hält die Lehrkraft bis zur Rückkehr zurück. Seitenzahlen erst nach der neuen Druckprobe eintragen.
+- [x] **Rollen nach jeder Station tauschen.** Eine Person bedient das Pult. Die zweite sucht in den Daten eine Stelle, an der der Vorschlag scheitern könnte. Im Dreierteam zeichnet die dritte den Weg oder hält den Befund fest. Die Person am Hebel erklärt vor der Fahrt, was sie im Heckbild erwartet.
+- [x] **Bei Zeitnot um Minute 55** die bis dahin fehlenden Zwischenstände am Papierplan nachtragen. Bereitlegen lassen sich `Kanal C · 76 m · Bild 18`, `HECK SW`, `Film C · HECK FB · 40 MB frei`, die reparierte Liveüberschrift und `0010 1101 · 2D`. Nur die fehlenden Befunde austeilen. Meldungswahl, Hebelrichtung und Echo bleiben bei der Klasse. Der elektronische Stand bleibt erhalten.
+- [x] **Schnelle Teams** drehen die Bootsschablone auf dem Plan um 180°. Jetzt blickt die Bugkamera zum Meer. Die Meldung bleibt gleich. Was ändert sich am Hebel und was am Echo? Gegenprobe für die Lehrkraft · `L links AC`. Die Ableserichtung am Tor hängt vom Montageort des Empfängers ab.
+- [x] **Einzelauftrag.** „In der Meldung einer anderen Boje steht im letzten Feld 82. Die Bugkamera blickt zum Meer. Zeichne den Schub ein. Gib 82 außerdem als acht Bits und als Hexzahl an. Woran erkennst du, dass die Zahl keine Tiefe ist?“ Erwartet werden R, rechts, `0101 0010`, `52` und der Spaltenkopf für die Bildseite.
+- [x] **Papierfassung.** Fünf Etappen beibehalten. In Paket 1 zwei abdeckbare Streifen, in Paket 2 Bild- und Filmkarte getrennt, in Paket 3 die gemeinsame Szene und verschiebbare HTML/CSS-Bausteine, in Paket 4 das beschädigte Raster, in Paket 5 Bootsplan und durchscheinender Lampenstreifen. Die Riffbilder hält die Lehrkraft bis zur Rückkehr zurück. Seitenzahlen erst nach der neuen Druckprobe eintragen.
 
 ### Praxistest mit drei bis fünf Teams
 
-Beide Reihenfolgen mindestens einmal beobachten. Pro Station Start, Ende, gewählte Hilfe, selbstständigen Lösungsweg und verlorene Zeit durch Bedienung getrennt erfassen. Kürzel genügen. Kein Team vorab auf den Unterschied zwischen Archivbild und Livebild hinweisen.
+- [ ] Beide Reihenfolgen am PC und auf Papier mit der Klasse erproben. Beide Reihenfolgen mindestens einmal beobachten. Pro Station Start, Ende, gewählte Hilfe, selbstständigen Lösungsweg und verlorene Zeit durch Bedienung getrennt erfassen. Kürzel genügen. Kein Team vorab auf den Unterschied zwischen Archivbild und Livebild hinweisen.
 
 | Situation | Woran die nächste Überarbeitung ansetzen soll |
 |---|---|
@@ -622,38 +631,38 @@ Beide Reihenfolgen mindestens einmal beobachten. Pro Station Start, Ende, gewäh
 
 ### Technische Punkte, die beim Umbau leicht verloren gehen
 
-- [ ] Das Raster als Datenfeld speichern. Heute liest `builder()` fünf feste Zeilen aus dem formatierten Kartentext. Schon eine zusätzliche Überschrift kann die Werkstatt verschieben. Auch die Werftprobe, die Tabelle des Lotsen und die ASCII-Tafel getrennt von den Erklärtexten ablegen.
-- [ ] Den Zustand für ungelesene Szenen und die Rückkehr zur Konsole mitspeichern. Die feste Grenze von drei Prologseiten in `valid()` und die neuen Szenen getrennt behandeln. Den Fortschritt beim Laden erst übernehmen, wenn die benötigten Karten verfügbar sind.
-- [ ] Alte Spielstände erkennen. Die Antworten der bisherigen Version passen in 2, 3 und 6 nicht mehr. Beim Wechsel die alte Fassung benennen, Export der dortigen Notizen ermöglichen und erst nach Bestätigung neu beginnen. Keine alten Antworten stillschweigend als neue Befunde ausgeben.
-- [ ] Beim Öffnen am gemeinsam genutzten PC zuerst den Wiedereinstieg anbieten. Heute öffnet ein Neuladen im Logbuch direkt den Text. Erst nach „Weiterspielen“ wieder zum Entwurf springen. Bei blockiertem Speicher im Tab weiterspielen und den Export erreichbar halten.
-- [ ] Den Bericht freiwillig lassen. In der Bilanz pro Station Quelle, knappe Beobachtung und Konsequenz statt der unbearbeiteten Eingabe mit langem Übergangstext zeigen. Bericht, Kürzel und eigene Notizen nur lokal speichern. Beim Export keine späteren Spuren, Lösungskarten oder verworfenen Befehle aufnehmen.
-- [ ] Webordner und Lehrkraftpaket getrennt halten. Der bestehende Pages-Ablauf kopiert für SOMA bereits nur `dist/`. Die Freigaben schützen im normalen Spiel vor verfrühten Hinweisen. Wer die lokalen Skripte untersucht, kann spätere Inhalte finden. Für die Beurteilung einer Begründung bleibt das Unterrichtsgespräch nötig.
+- [x] Das Raster als Datenfeld speichern. Heute liest `builder()` fünf feste Zeilen aus dem formatierten Kartentext. Schon eine zusätzliche Überschrift kann die Werkstatt verschieben. Auch die Werftprobe, die Tabelle des Lotsen und die ASCII-Tafel getrennt von den Erklärtexten ablegen.
+- [x] Den Zustand für ungelesene Szenen und die Rückkehr zur Konsole mitspeichern. Die feste Grenze von drei Prologseiten in `valid()` und die neuen Szenen getrennt behandeln. Den Fortschritt beim Laden erst übernehmen, wenn die benötigten Karten verfügbar sind.
+- [x] Alte Spielstände erkennen. Die Antworten der bisherigen Version passen in 2, 3 und 6 nicht mehr. Beim Wechsel die alte Fassung benennen, Export der dortigen Notizen ermöglichen und erst nach Bestätigung neu beginnen. Keine alten Antworten stillschweigend als neue Befunde ausgeben.
+- [x] Beim Öffnen am gemeinsam genutzten PC zuerst den Wiedereinstieg anbieten. Heute öffnet ein Neuladen im Logbuch direkt den Text. Erst nach „Weiterspielen“ wieder zum Entwurf springen. Bei blockiertem Speicher im Tab weiterspielen und den Export erreichbar halten.
+- [x] Den Bericht freiwillig lassen. In der Bilanz pro Station Quelle, knappe Beobachtung und Konsequenz statt der unbearbeiteten Eingabe mit langem Übergangstext zeigen. Bericht, Kürzel und eigene Notizen nur lokal speichern. Beim Export keine späteren Spuren, Lösungskarten oder verworfenen Befehle aufnehmen.
+- [x] Webordner und Lehrkraftpaket getrennt halten. Der bestehende Pages-Ablauf kopiert für SOMA bereits nur `dist/`. Die Freigaben schützen im normalen Spiel vor verfrühten Hinweisen. Wer die lokalen Skripte untersucht, kann spätere Inhalte finden. Für die Beurteilung einer Begründung bleibt das Unterrichtsgespräch nötig.
 
 ### Prüfliste für die neue Fassung
 
-Alle folgenden Punkte sind offen. Ein bestandener Test der Erstausgabe sagt noch nichts über die neuen Daten aus.
+Die Häkchen beziehen sich auf die überarbeitete Fassung. Die lokale Prüfung ersetzt keinen Klassenversuch.
 
 **P1 · Geschichte und Rätsel**
 
-- [ ] Mit und ohne Prolog starten. In beiden Fällen kennen die Teams Jona, den Standort der Steuerung, den Felssturz und den Wert der Aufnahme. Den Prolog erneut lesen, ohne die Mission zu verändern.
-- [ ] `1–2–3–4–5–6` und `1–3–2–4–5–6` bis zur Riffaufnahme spielen. Nach jeweils nur einer Parallelaufgabe neu laden. Weder der Dialog noch die Grafik oder der Export dürfen den anderen Befund verraten.
-- [ ] In [game.test.js](tests/game.test.js) alle neuen richtigen Antworten, Schreibweisen, Größen und Gegenbeispiele prüfen. In 4 alle 128 Kombinationen je Bildreihenfolge testen. Je sechs gültige Ergebnisse, kein Treffer durch eine einzige Änderung am Anfang.
-- [ ] In [material.py](tests/material.py) die Antworten unabhängig aus den kopierten Messreihen, ASCII-Werten, Dateigrößen, Spaltensummen und Meldungen berechnen. Zeilen umsortieren. Keine Lösung darf von ihrer Tabellenposition abhängen.
-- [ ] Alle vier Lotsenmeldungen als Testfall verwenden. Die vier Echos lauten in der Reihenfolge des Entwurfs `C5`, `B2`, `AC` und `C6`. Bei geändertem Tiefenwert eine andere Zeile wählen. Bei gedrehtem Boot ändert sich nur die Hebelrichtung.
-- [ ] Die Lösung muss ohne Logbuch, Teamkürzel, Ton und Farberkennung erreichbar sein. Nach einer falschen Antwort stehen Pult, Belege und Entwurf weiterhin zur Verfügung.
+- [x] Mit und ohne Prolog starten. In beiden Fällen kennen die Teams Jona, den Standort der Steuerung, den Felssturz und den Wert der Aufnahme. Den Prolog erneut lesen, ohne die Mission zu verändern.
+- [x] `1–2–3–4–5–6` und `1–3–2–4–5–6` bis zur Riffaufnahme spielen. Nach jeweils nur einer Parallelaufgabe neu laden. Weder der Dialog noch die Grafik oder der Export dürfen den anderen Befund verraten.
+- [x] In [game.test.js](tests/game.test.js) alle neuen richtigen Antworten, Schreibweisen, Größen und Gegenbeispiele prüfen. In 4 alle 128 Kombinationen je Bildreihenfolge testen. Je sechs gültige Ergebnisse, kein Treffer durch eine einzige Änderung am Anfang.
+- [x] In [material.py](tests/material.py) die Antworten unabhängig aus den kopierten Messreihen, ASCII-Werten, Dateigrößen, Spaltensummen und Meldungen berechnen. Zeilen umsortieren. Keine Lösung darf von ihrer Tabellenposition abhängen.
+- [x] Alle vier Lotsenmeldungen als Testfall verwenden. Die vier Echos lauten in der Reihenfolge des Entwurfs `C5`, `B2`, `AC` und `C6`. Bei geändertem Tiefenwert eine andere Zeile wählen. Bei gedrehtem Boot ändert sich nur die Hebelrichtung.
+- [x] Die Lösung muss ohne Logbuch, Teamkürzel, Ton und Farberkennung erreichbar sein. Nach einer falschen Antwort stehen Pult, Belege und Entwurf weiterhin zur Verfügung.
 
 **P1 · Bedienung**
 
-- [ ] [browser.js](tests/browser.js) um Sichtprüfungen innerhalb der Spalten ergänzen. Bei 1366 × 768 müssen Frage, Hauptaktion, aktuelle Eingabe und Zugang zu den nötigen Belegen ohne vorheriges Scrollen sichtbar sein. Die Breite des Gesamtdokuments allein reicht als Prüfkriterium nicht aus.
-- [ ] Einmal über die Werkstätten, einmal nur mit der Tastatur lösen. Text und Vorschau in beiden Richtungen ändern. Hilfe aufrufen, Station wechseln, neu laden und den tatsächlich gesendeten Wert vergleichen. Gruppierte Bits und `0x` ausdrücklich testen.
-- [ ] Große Schrift, hohen Kontrast, 200 % Zoom, reduzierte Bewegung und 390 × 844 prüfen. Mit Tastatur durch alle Tabellen und Diagramme gehen. Bei Vorlesen der Zellen müssen Zeile, Spalte und Wert erkennbar bleiben.
-- [ ] Fehler beim Nachladen, gesperrten Speicher, unbekannte Version, Wechsel des Pfads, mehrzeiligen Export mit Umlauten, Abbruch des Löschens und `RESET JA` prüfen.
+- [x] [browser.js](tests/browser.js) um Sichtprüfungen innerhalb der Spalten ergänzen. Bei 1366 × 768 müssen Frage, Hauptaktion, aktuelle Eingabe und Zugang zu den nötigen Belegen ohne vorheriges Scrollen sichtbar sein. Die Breite des Gesamtdokuments allein reicht als Prüfkriterium nicht aus.
+- [x] Einmal über die Werkstätten, einmal nur mit der Tastatur lösen. Text und Vorschau in beiden Richtungen ändern. Hilfe aufrufen, Station wechseln, neu laden und den tatsächlich gesendeten Wert vergleichen. Gruppierte Bits und `0x` ausdrücklich testen.
+- [x] Große Schrift, hohen Kontrast, 200 % Zoom, reduzierte Bewegung und 390 × 844 prüfen. Mit Tastatur durch alle Tabellen und Diagramme gehen. Bei Vorlesen der Zellen müssen Zeile, Spalte und Wert erkennbar bleiben.
+- [x] Fehler beim Nachladen, gesperrten Speicher, unbekannte Version, Wechsel des Pfads, mehrzeiligen Export mit Umlauten, Abbruch des Löschens und `RESET JA` prüfen.
 
 **P2 · Materialien und Unterricht**
 
-- [ ] Nach `npm test` und `npm run test:browser` die erzeugten Dateien mit der Webausgabe und allen fünf Etappen vergleichen. Eine frisch entpackte Spielkopie ohne Netz sowie die Bereitstellung im Unterpfad testen.
-- [ ] [SOMA-Lehrkraft.zip](SOMA-Lehrkraft.zip) vor der Ausgabe neu packen. In der geprüften Archivfassung weicht die README beim Pages-Hinweis vom Projektstand ab. Die Prüfung aller beigepackten Anleitungen einschließlich dieser Liste auch vor einem Neubau ausführen, damit veraltete Archive auffallen.
-- [ ] Druckreserve in Farbe und Graustufen prüfen. Jede Aufgabe mit den bis dahin ausgeteilten Blättern lösen. Keiner der beiden Wege darf eine spätere Karte voraussetzen.
+- [x] Nach `npm test` und `npm run test:browser` die erzeugten Dateien mit der Webausgabe und allen fünf Etappen vergleichen. Eine frisch entpackte Spielkopie ohne Netz sowie die Bereitstellung im Unterpfad testen.
+- [x] [SOMA-Lehrkraft.zip](SOMA-Lehrkraft.zip) vor der Ausgabe neu packen. In der geprüften Archivfassung weicht die README beim Pages-Hinweis vom Projektstand ab. Die Prüfung aller beigepackten Anleitungen einschließlich dieser Liste auch vor einem Neubau ausführen, damit veraltete Archive auffallen.
+- [x] Druckreserve in Farbe und Graustufen prüfen. Jede Aufgabe mit den bis dahin ausgeteilten Blättern lösen. Keiner der beiden Wege darf eine spätere Karte voraussetzen.
 - [ ] Unter einem Schülerkonto im Schulnetz testen. Dateizugriff, lokale Speicherung, Downloads, Projektion aus der letzten Reihe und die tatsächlich verwendeten Hilfsmittel prüfen. Erst nach dem Probelauf die Zeitplanung festschreiben.
 
 ### Bisherige Abnahme vom 18.12.2026 und Nachprüfung am 19.12.2026
@@ -665,6 +674,6 @@ Zur ersten Fassung gehören die getrennten Freigaben, zwei Lösungswege und vier
 | Spiellogik und Material | `npm test` bestand nach frischem Bau in einer Projektkopie. Sechs Testgruppen, 128 Webentwürfe mit sechs Treffern, 65 536 Kombinationen aus Bits und Hexwert sowie 1024 Funksprüche. Die fünf Etappen, die Gesamtmappe und die neu erzeugten Archive bestanden den Vergleich. |
 | Browser | `node tests/browser.js` lief in Chrome 159 unter Linux durch. Beide Reihenfolgen, Direktstart ohne Netz, lokaler Unterpfad, sieben Datenkopien, Hilfeabrufe, Notizen, Export, Speicherfehler, Nachladen und Zurücksetzen wurden geprüft. |
 | Darstellung | Start, Pult, beide Werkstätten, Finale, Ende und vergrößerte Schrift wurden anhand der Browseransichten geprüft. Das Protokoll vom 18.12. nennt 15 A4-Seiten für die erste Druckreserve. Die oben beschriebenen verdeckten Aktionen und abweichenden Entwürfe wurden gesondert nachvollzogen. |
-| Grenzen | Zeitbedarf, Wirkung der Geschichte, Verständlichkeit der Hilfen und Papierdurchlauf mit echten Teams sind offen. Die neuen Stationen sind noch nicht im Spiel erprobt. |
+| Grenzen | Zeitbedarf, Wirkung der Geschichte, Verständlichkeit der Hilfen und Papierdurchlauf mit echten Teams sind offen. Die damalige Prüfung umfasste nur die Erstausgabe. |
 
 **Rechenprobe zum Entwurf.** Die neue Messreihe ergibt auf beiden Wegen Kanal C. Das Kamerapaket ergibt `HECK SW`. Für Film C bleiben nach dem Laden 40 MB frei. Bei beiden Bildreihenfolgen erfüllen jeweils sechs von 128 Webentwürfen die Vorgaben. Vom vorgeschlagenen Anfangszustand müssen mindestens drei Einstellungen geändert werden. Spiegelachse und Spaltensummen ergeben übereinstimmend `2D`. Nur die Meldung dieser Boje auf 76 m liefert zusammen `L` und das Echo `AC`.

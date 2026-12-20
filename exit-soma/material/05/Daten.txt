@@ -1,21 +1,19 @@
-Boje · 8 Spalten, 5 Zeilen
-1      0 0 0 1 1 0 0 0
-2      0 0 1 0 1 1 0 1
-3      1 1 1 1 1 1 1 1
-4      ? ? ? ? ? ? ? ?
-5      0 0 0 1 1 0 0 0
-Summe  1 1 3 3 5 3 1 3
+Bauplan · Leuchttafel
+Spalte   1  2  3  4  5  6  7  8
+Zeile 1  0  0  0  1  1  0  0  0
+Zeile 2  0  ?  1  0  ?  ?  0  1
+Zeile 3  1  1  1  1  1  1  1  1
+Zeile 4  ?  0  ?  ?  1  1  ?  ?
+Zeile 5  0  0  0  1  1  0  0  0
+Summe    1  1  3  3  5  3  1  3
+Gewicht  8  4  2  1  8  4  2  1
 
-1 = an, 0 = aus. Die Summe zählt
-leuchtende Pixel pro Spalte. Die
-Mittellinie in Zeile 3 ist eine
-Spiegelachse für oben und unten.
-
-Hex · pro Viererblock von links
-Gewichte 8 4 2 1 · addiert nur die
-Gewichte an Stellen mit einer 1.
-A=10 B=11 C=12 D=13 E=14 F=15
-Beispiel 1010 0001 wird A1.
+1 = an · 0 = aus · ? = in der Bildkopie verloren. Die Lampen selbst funktionieren.
+Die Spiegelachse verläuft waagerecht durch Zeile 3. Die Summe zählt die leuchtenden Punkte jeder Spalte.
+Viererblock · 8 4 2 1. Addiert die Stellen mit einer 1. Die erste Hexziffer zählt Sechzehner, die zweite Einer.
 Ganzes Byte · 128 64 32 16 8 4 2 1
-Erste Hexziffer zählt Sechzehner,
-zweite Hexziffer die Einer.
+
+Hex · Dezimalwerte
+0 0   1 1   2 2   3 3   4 4   5 5
+6 6   7 7   8 8   9 9   A 10   B 11
+C 12   D 13   E 14   F 15

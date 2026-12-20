@@ -1,17 +1,15 @@
-Bordspeicher · jeweils exakte Größen
-Kapazität     1 TB
-Belegt      998 GB
-Karte       650 MB
-Sonarbild   350 000 kB
+Arbeitslaufwerk · Riffvideo schreibgeschützt
+Kapazität  Belegt  Karte   Sonar
+1 TB       998 GB  650 MB  350 000 kB
 
-Clips für die Navigation
-A    900 MB           B    1,1 GB
-C    1 000 000 kB     D    1024 MiB
+Vergleichsfahrt · gleicher Ausschnitt und gleiche Dauer
+Film  Bildbreite  Speicher
+A     1280 Pixel  900 MB
+B     2560 Pixel  1,1 GB
+C     1600 Pixel  960 000 kB
+D     1920 Pixel  960 MiB
 
-SI · je Schritt nach rechts × 1000
-TB → GB → MB → kB → B
-Tera, Giga, Mega, Kilo, Byte
-
-Achtung bei „i“ im Kürzel
+Je mehr Bildpunkte, desto klarer die Streben.
+Je Schritt × 1000 · TB → GB → MB → kB → B
+1 MB = 1000 kB = 1 000 000 B
 1 MiB = 1024 KiB = 1 048 576 B
-1 MB  = 1000 kB  = 1 000 000 B

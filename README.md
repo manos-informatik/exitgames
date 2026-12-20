@@ -6,4 +6,4 @@ Bei Exitgames im Informatikunterricht lösen Schülerinnen und Schüler gemeinsa
   Nach einem Ausfall der Straßenbeleuchtung untersuchen die Teams Protokolle, Bilder und Funksprüche. So rekonstruieren sie, was in Falkenbrück geschah und welche Rolle die Stadt-KI LUMA dabei spielte.
 
 - **[Exitgame Soma](https://manos-informatik.github.io/exitgames/exit-soma/dist/) – Informationen und Daten (Klasse 7)**
-  Ein Felssturz hat dem Tauchboot SOMA den Rückweg versperrt. Um es aus der Höhle zu lotsen, decodieren die Teams ASCII-Nachrichten, vergleichen Speichergrößen und reparieren eine Webseite mit HTML und CSS. Eine Pixelgrafik führt sie vom Binär- ins Hexadezimalsystem. [Spiel als ZIP herunterladen](exit-soma/SOMA-Spiel.zip)
+  Beim Rückweg durch eine Basalthöhle stürzt vor dem unbemannten Tauchboot SOMA eine Felswand ein. Jona sitzt auf dem Forschungsschiff am Steuer. Auf eurem Bildschirm steht dreimal die 76. An der alten Messstation gibt es einen Weg hinaus. Welche Anzeige bringt euch dorthin? [Spiel als ZIP herunterladen](exit-soma/SOMA-Spiel.zip)

@@ -1,233 +1,260 @@
-# SOMA · Sichtbare Rätselkarten und Übergänge
+# SOMA · Rätselkarten und Übergänge
 
-Nur für die Lehrkraft. Die vier Hilfen stehen in der Reihenfolge 1, 2, 3 und alternativ.
+Nur für die Lehrkraft.
 
-## 01 · Die fehlenden Etiketten
+## 01 · Zwei Anzeigen
 
-„76 … 76 … 76. Hört ihr das auch?“ Jona schiebt euch vier Messreihen zu. „Der Tiefenmesser muss noch laufen.“
+„Als der Brocken runterkam, waren wir schon beim zweiten Halt. Ich kann die Tiefe halten lassen, wenn ihr mir sagt, an welcher Leitung der Tiefenmesser hängt.“
 
-Findet den Kanal des Tiefenmessers. Sendet seinen Buchstaben und die aktuelle Tiefe in Metern.
+Welcher Kanal misst die Tiefe? Gebt den Buchstaben und die Tiefe beim letzten Halt ein.
 
 ```text
-Bordschreiber    vor dem Stoß → jetzt
-Kanal        1      2      3      4
-  A         78     77     76     76
-  B         70     72     74     74
-  C         72     74     76     76
-  D         72     74     76     78
+Bordschreiber · Bildnummern
+Kanal  14  15  16  17  18
+A      78  77  76  76  76
+B      70  72  72  74  74
+C      72  74  74  76  76
+D      72  72  74  76  76
 
-Fahrtenbuch von Jona
-„Von 72 m zweimal 2 m abgetaucht,
-dann auf gleicher Höhe gewartet.“
-
-Kabeltest der Werft
-A und B messen am Akku. C oder D misst
-die Tiefe. Beim Halt bleibt sie gleich.
+Fahrtenbuch · 72 m · 2 m tiefer · Halt · 2 m tiefer · Halt
+Anschlüsse · A und B am Akku. C und D am Messblock.
+Werftprobe · Beim ersten Schub reagiert der Tiefenmesser sofort.
 ```
 
-Kanal und Tiefe in m · Beispiel `solve B 18 m`
+Kanal und Tiefe · Beispiel `B 18 m`
 
-- Welche Reihen enden mit zwei gleichen Werten?
-- Beim Abtauchen nimmt die Tiefe zu.
-- Beginnt im Fahrtenbuch bei 72. Wie groß ist die Tiefe nach dem ersten Schritt?
-- Nutzt nur den Kabeltest und den letzten Abschnitt der Fahrt. Welcher Anschluss scheidet aus?
+- Welche Reihen sehen am Ende genau gleich aus?
+- Beim Abtauchen wächst die Zahl. Während eines Halts bleibt sie stehen.
+- Schreibt 72 unter Bild 14. Bei Bild 15 ist SOMA zwei Meter tiefer. Was steht dann unter Bild 16?
+- Welche Leitungen gehen zum Messblock? Vergleicht nur den ersten Schub mit der Werftprobe.
 
 **Nach Erfolg**
 
-Der Tiefenmesser zeigt 76 m. Jona hält die Höhe. „Merkwürdig. Selbst bei abgezogenem Tiefenmesser funkt da noch etwas die 76.“ Kamera und Speicher sind erreichbar.
+Jona · „Die Tiefe halte ich jetzt. Guckt mal unten. Schon wieder eine 76.“
+Pult · Bild 18 liegt vor. Kamera und Kartenarchiv sind erreichbar.
 
-## 02 · Ein stummes Bild
+## 02 · Das letzte Standbild
 
-Eine Kamera sendet wieder. Auf dem Bild steht ein Felsen. Jona will wissen, in welche Richtung die Kamera schaut.
+„Ich seh zwei Pfosten. Wenn ich näher ranzoome, seh ich zwei dickere Pfosten. Kriegt ihr raus, welche Kamera mir das schickt?“
 
-Lest die vier Zeichen der Kamerakennung. Sendet das Wort in der Reihenfolge des empfangenen Pakets.
+Sucht das Bordbild vom letzten Halt. Lest den Namen der Kamera und das Kürzel der Bildspur. Gebt beides ein.
 
 ```text
-Empfänger · Textmodus ASCII
-Paket      72   69   67   75
-Testbild   72   79   67   72   HOCH
+Empfänger · ASCII
+Bild  Quelle  Kamera       Spur
+17    Bord    72 69 67 75  70 66
+18    Test    72 79 67 72  84 86
+18    Bord    72 69 67 75  83 87
 
-ASCII-Tafel · Dezimalwerte
-A 65   B 66   C 67   D 68   E 69
-F 70   G 71   H 72   I 73   J 74
-K 75   L 76   M 77   N 78   O 79
-P 80   Q 81   R 82   S 83   T 84
-U 85   V 86   W 87   X 88   Y 89
-Z 90
+Werftprobe · H O C H   T V
 
-Jede Zahl steht für ein Zeichen.
-Ein Schritt vorwärts im Alphabet
-erhöht den ASCII-Wert hier um eins.
+ASCII · Ein Schritt vorwärts im Alphabet erhöht den Zahlenwert um eins.
+
+ASCII · Dezimalwerte
+A 65   B 66   C 67   D 68   E 69   F 70
+G 71   H 72   I 73   J 74   K 75   L 76
+M 77   N 78   O 79   P 80   Q 81   R 82
+S 83   T 84   U 85   V 86   W 87   X 88
+Y 89   Z 90
 ```
 
-Vier Buchstaben A–Z · Beispiel `solve MAST`
+Kamera und Spur · Beispiel `MAST UV`
 
-- Wo stimmen Testbild und Paket überein?
-- ASCII ist eine Zuordnung. Sucht die Zahlen in der Tafel.
-- 72 steht für H. Lest auch die drei übrigen Zahlen von links nach rechts.
-- Startet beim Testwort. Um wie viele Alphabetplätze ändern sich die zweite und vierte Stelle?
+- Welche zwei Zeilen tragen dieselbe Bildnummer? Woher kommen sie?
+- In der ASCII-Tafel gehört zu jeder Zahl ein Zeichen. Haltet die beiden letzten Zahlen als Paar zusammen.
+- Sucht die erste Zahl des Bordbilds in der Tafel. Schreibt den Buchstaben direkt unter die Zahl.
+- Legt die Werftprobe unter die Testzeile. Wie weit müsst ihr jeden Buchstaben im Alphabet verschieben, damit sein Zahlenwert zur Bordzeile passt?
 
 **Nach Erfolg**
 
-Die Kamera sitzt am Heck und schaut nach hinten. Jona markiert die Blickrichtung auf dem Bootsplan. „Mein Steuerpult schaut aber nach vorn.“
+Pult · Bild 18 · HECK SW · Schwarzweißbild
+Jona · „Die Kamera sitzt hinten. Ich zeichne euch den Blickwinkel ein.“
 
-## 03 · Platz für die Karte
+## 03 · Die Aufnahme vom letzten Sommer
 
-Das Riffvideo belegt fast das ganze Laufwerk. Löschen ist tabu. Für die Heimfahrt braucht Jona die Karte, das Sonarbild und genau einen Kameraclip.
+„Letzten Sommer sind wir die Strecke abgefahren. Im kleinen Bild laufen die Stäbe der beiden Gitter zu einem grauen Fleck zusammen.“
 
-Wie viel Platz bleibt nach Karte und Sonarbild für den Clip? Wählt den größten passenden Clip. Sendet den freien Platz vor dem Clip und seinen Buchstaben.
+Ladet die Karte, das Sonarbild und die schärfste Filmfassung, die noch passt. Wie viel Platz bleibt danach frei? Gebt den Buchstaben des Films und den Rest mit Einheit ein.
 
 ```text
-Bordspeicher · jeweils exakte Größen
-Kapazität     1 TB
-Belegt      998 GB
-Karte       650 MB
-Sonarbild   350 000 kB
+Arbeitslaufwerk · Riffvideo schreibgeschützt
+Kapazität  Belegt  Karte   Sonar
+1 TB       998 GB  650 MB  350 000 kB
 
-Clips für die Navigation
-A    900 MB           B    1,1 GB
-C    1 000 000 kB     D    1024 MiB
+Vergleichsfahrt · gleicher Ausschnitt und gleiche Dauer
+Film  Bildbreite  Speicher
+A     1280 Pixel  900 MB
+B     2560 Pixel  1,1 GB
+C     1600 Pixel  960 000 kB
+D     1920 Pixel  960 MiB
 
-SI · je Schritt nach rechts × 1000
-TB → GB → MB → kB → B
-Tera, Giga, Mega, Kilo, Byte
-
-Achtung bei „i“ im Kürzel
+Je mehr Bildpunkte, desto klarer die Streben.
+Je Schritt × 1000 · TB → GB → MB → kB → B
+1 MB = 1000 kB = 1 000 000 B
 1 MiB = 1024 KiB = 1 048 576 B
-1 MB  = 1000 kB  = 1 000 000 B
 ```
 
-Platz mit Einheit und Clip A–D · Beispiel `solve 2,5 GB A`
+Film und Rest mit Einheit · Beispiel `A 12 MB`
 
-- Welche Einheiten stehen in den vier Speicherzeilen?
-- Rechnet alles in MB. Die Zahl wächst beim Wechsel von GB zu MB.
-- 1 TB entspricht 1000 GB. Zieht zuerst die belegten 998 GB ab.
-- Prüft vom größten Clip aus, ob alle Dateien zusammen auf das Laufwerk passen. Vergleicht dazu in Byte.
+- Welche Dateien braucht ihr bei jeder Fahrt, egal welchen Film ihr wählt?
+- Bei MB und kB liegt zwischen zwei Stufen der Faktor 1000. Was ändert sich bei MiB?
+- Schreibt für 1 TB zuerst 1000 GB. Zieht die 998 GB ab. Wie viel davon brauchen Karte und Sonar zusammen?
+- Beginnt beim schärfsten Film. Addiert alle Dateien zur bisherigen Belegung in Byte. Wann bleibt die Summe erstmals unter der Kapazität?
 
 **Nach Erfolg**
 
-Karte, Sonarbild und Clip C sind an Bord. Der Speicher ist bis zum letzten Byte voll. Auf der Karte liegt ein zweiter Tunnel hinter dem Boot.
+Archiv · Vergleichsfahrt · 14. August, Vorjahr · Film C · 40 MB frei
+Jona · „Den Pfosten kenn ich. Wir haben damals eine halbe Stunde versucht, den gerade zu kriegen. Und dann kam die Flut.“
 
-## 04 · Zwei vertauschte Anzeigen
+## Die Hand am Hebel · nach beiden Bildern
 
-Der Clip läuft, aber auf der Webseite des Steuerpults sehen beide Beschriftungen gleich aus. „Wenn ich jetzt den falschen Blick wähle, fahre ich gegen die Wand.“
+Das Pult stellt die beiden Bilder nebeneinander. Über dem einen steht „HECK FB“, über dem anderen „HECK SW“. Beide Bilder zeigen dieselben schiefen Pfosten. Auf einem steht das rechte Gitter offen. Dahinter schimmert das Meer. Eine milchige Wolke zieht vorbei.
 
-Baut die Anzeige so um, dass die aktive Kamera aus Station 2 die einzige Hauptüberschrift mit orangem Text ist. Die andere bleibt ein weißer Absatz. Beide Hintergründe bleiben dunkel.
+Jona legt die Hand auf den Hebel. „Rechts zwischen den …“
+
+Die Wolke zieht noch einmal genau denselben Bogen.
+
+„Moment. Welches davon läuft gerade in der Schleife?“
+
+## 04 · Welches Bild läuft gerade?
+
+„Könnt ihr mir die Kamera, die jetzt läuft, groß drüberschreiben? Wenn die Sonne hier reinscheint, kann ich die Farben kaum auseinanderhalten.“
+
+Macht die Kennung des Livebilds zur einzigen Hauptüberschrift. Ihre Schrift soll orange sein. Setzt die Kennung der Aufnahme aus dem Archiv als Absatz in weißer Schrift. Beide Hintergründe bleiben dunkel.
 
 ```text
-Webseite · zwei Bausteine
-<… class="licht">BUG</…>
-<… class="licht">HECK</…>
+<p class="licht">HECK FB</p>
+<p class="licht">HECK SW</p>
+.licht { background-color: #ffb347; }
 
-HTML · wählt für jede Zeile
-h1 = Hauptüberschrift    p = Absatz
-Klasse = licht oder still
-
-CSS · genau eine Regel
-SELEKTOR { EIGENSCHAFT: #ffb347; }
-h1 oder p wählt nach Elementtyp.
-.licht oder .still wählt nach Klasse.
-color färbt Text, background-color
-färbt den Hintergrund. #ffb347 ist Orange.
-
-Ohne Treffer bleibt der Text weiß
-auf dunklem Grund. Probiert eigene
-Kombinationen in der Vorschau.
+Empfänger · Bild 18 · HECK SW · Schwarzweißbild
+Archiv · 14. August, Vorjahr · Film C · HECK FB · Farbbild
+Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.
+HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.
+CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.
+color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.
 ```
 
-BUG-Tag Klasse HECK-Tag Klasse Selektor Eigenschaft · Beispiel `solve h1 licht p still .still color`
+Entwurf am Pult
 
-- Was muss sich auch ohne Farbe unterscheiden?
-- Setzt zuerst h1 und p. Prüft die Struktur in der Vorschau.
-- Gebt den Zeilen unterschiedliche Klassen. Wählt per Punkt die Klasse der aktiven Kamera aus. Welche Eigenschaft färbt Buchstaben?
-- Braucht ihr die Klassen überhaupt? Ein Selektor kann direkt einen HTML-Elementtyp ansprechen.
+- Welche Kennung findet ihr beim letzten Bordbild? Welche beim Film vom letzten Sommer?
+- Schaltet in der Vorschau die Farbe aus. Welche Zeile bleibt als Überschrift erkennbar?
+- Gebt den beiden Zeilen verschiedene Klassen. Wählt eine Klasse mit einem Punkt davor. Was ist jetzt orange?
+- Wenn nur eine Zeile eine Überschrift ist, wie könnt ihr genau diese Zeile über ihren Elementtyp auswählen?
 
 **Nach Erfolg**
 
-Die Überschrift HECK leuchtet orange. Jona schaltet auf das richtige Bild. Am Rand des Tunnels taucht eine Boje auf. Eine ihrer Pixelzeilen flackert.
+Jona · „Die freie Durchfahrt war auf dem alten Film.“ Jona nimmt die Hand vom Hebel. „Da, zwischen den Pfosten. Könnt ihr die kleinen Lampen größer machen?“
 
-## 05 · Die Lücke im Licht
+## 05 · Löcher im Bild
 
-Eine Reihe der Leuchtpunkte fehlt im Kamerabild. Zum Glück hat die Werft die Bauzeichnung der Boje auf der Karte hinterlegt.
+„Die Fragezeichen bleiben, auch wenn ich das Bild noch mal lade. Auf der Rückseite vom Plan hat jemand die Lampen nachgezählt.“
 
-Repariert Zeile 4 von links nach rechts. Sendet die acht Bits und dieselbe Kennung als zwei Hexziffern.
+Ergänzt die fehlenden Punkte. Die vierte Zeile ist die Kennung der Boje. Übertragt sie als acht Bits und zwei Hexziffern.
 
 ```text
-Boje · 8 Spalten, 5 Zeilen
-1      0 0 0 1 1 0 0 0
-2      0 0 1 0 1 1 0 1
-3      1 1 1 1 1 1 1 1
-4      ? ? ? ? ? ? ? ?
-5      0 0 0 1 1 0 0 0
-Summe  1 1 3 3 5 3 1 3
+Bauplan · Leuchttafel
+Spalte   1  2  3  4  5  6  7  8
+Zeile 1  0  0  0  1  1  0  0  0
+Zeile 2  0  ?  1  0  ?  ?  0  1
+Zeile 3  1  1  1  1  1  1  1  1
+Zeile 4  ?  0  ?  ?  1  1  ?  ?
+Zeile 5  0  0  0  1  1  0  0  0
+Summe    1  1  3  3  5  3  1  3
+Gewicht  8  4  2  1  8  4  2  1
 
-1 = an, 0 = aus. Die Summe zählt
-leuchtende Pixel pro Spalte. Die
-Mittellinie in Zeile 3 ist eine
-Spiegelachse für oben und unten.
-
-Hex · pro Viererblock von links
-Gewichte 8 4 2 1 · addiert nur die
-Gewichte an Stellen mit einer 1.
-A=10 B=11 C=12 D=13 E=14 F=15
-Beispiel 1010 0001 wird A1.
+1 = an · 0 = aus · ? = in der Bildkopie verloren. Die Lampen selbst funktionieren.
+Die Spiegelachse verläuft waagerecht durch Zeile 3. Die Summe zählt die leuchtenden Punkte jeder Spalte.
+Viererblock · 8 4 2 1. Addiert die Stellen mit einer 1. Die erste Hexziffer zählt Sechzehner, die zweite Einer.
 Ganzes Byte · 128 64 32 16 8 4 2 1
-Erste Hexziffer zählt Sechzehner,
-zweite Hexziffer die Einer.
+
+Hex · Dezimalwerte
+0 0   1 1   2 2   3 3   4 4   5 5
+6 6   7 7   8 8   9 9   A 10   B 11
+C 12   D 13   E 14   F 15
 ```
 
-8 Bits und 2 Hexziffern · Beispiel `solve 10100001 A1`
+8 Bits und 2 Hexziffern · Beispiel `1010 0001 A1`
 
-- Was passiert beim Spiegeln an einer waagerechten Linie?
-- Zeile 4 ist genauso weit von Zeile 3 entfernt wie Zeile 2. Die Spalten bleiben stehen.
-- Teilt eure Reihe nach vier Bits. Aus 0010 wird 0 + 0 + 2 + 0. Was ergibt der zweite Block?
-- Zieht die bekannten Einsen von jeder Spaltensumme ab. Berechnet den ganzen Bytewert und teilt ihn mit Rest durch 16.
+- Liegen in einer Spalte jemals zwei Fragezeichen?
+- Legt ein Lineal auf die mittlere Reihe. Welche Punkte liegen gleich weit darüber und darunter?
+- Deckt eine Hälfte der fertigen Zeile ab. Die vier Stellen zählen 8, 4, 2 und 1. Bei 1010 leuchten die 8 und die 2.
+- Zählt die sichtbaren Einsen einer Spalte. Wie viele fehlen bis zur Zahl darunter? Den Wert der fertigen Zeile könnt ihr auch durch 16 teilen und den Rest bestimmen.
 
 **Nach Erfolg**
 
-Die Boje mit Kennung 2D leuchtet vollständig. Ihr Empfänger meldet mehrere Wegsignale vom Riff. Jona hält SOMA vor der Abzweigung.
+Pult · Bild ergänzt · Boje 2D
+Jona · „Auf dem Plan steht zweimal 2D. Die eine hängt vier Meter über der anderen.“
 
 ## 06 · Das Echo der 76
 
-„Da ist sie wieder, die 76!“ Jona zeigt auf den Empfänger. „Diesmal steht sie in einer ganz anderen Spalte. Welche Seite ist frei?“
+„Der Sand ist jetzt überall. Ich sehe gerade noch die Spitze vom linken Pfosten. Wenn ich hier am Hebel nach links drücke, wo landet SOMA dann bei euch im Bild?“
 
-Findet das Signal eurer Boje auf eurer Tiefe. Sendet das ASCII-Zeichen, die Seite am Steuerpult und das Echo als Hexwert. Damit öffnet ihr das Gitter am Ausgang.
+Wählt die Meldung zu eurer Boje und Tiefe. Welches Zeichen steht für die Durchfahrt? In welche Richtung muss Jona den Hebel schieben? Sendet das Zeichen, die Hebelrichtung und das Echo in Hex.
 
 ```text
-Lotsenfunk · Boje in Hex, Tiefe in m
-Boje   Tiefe   Bildseite (ASCII dezimal)
- 53      76       82
- 2D      72       82
- 2D      76       76
- 53      72       76
+Lotsenanlage · Messstation
+Boje  Tiefe  Torleiste innen  Seite (ASCII)
+53    76 m   1010 0011        82
+2D    72 m   0100 1101        82
+2D    76 m   0011 0101        76
+53    72 m   0110 0011        76
 
-L = links, R = rechts im Kamerabild.
-Das Pult blickt zum Bug. Bei Blick
-nach hinten sind links und rechts
-gegenüber dem Pult vertauscht.
-Die ASCII-Tafel steht in Station 2.
+Werftprobe · innen 0011 · außen 1100
 
-Antwort an die Boje
-Spiegelt die acht Bits der Kennung
-links ↔ rechts. Sendet dieses Echo
-als zwei Hexziffern. Beispiel für
-vier Bits allein: 0011 → 1100.
+Der Lotse blickt aus der Höhle zum Meer. L und R bezeichnen links und rechts in seiner Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
+Das Nahfenster zeigt das letzte Feld der Boje vor der Kamera. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
+Sensoren melden, wo kein Geröll liegt. Erst nach Bestätigung hebt sich dort das Schutzgitter vor den Messgeräten.
+Die Torleiste ist durchsichtig. Jede Seite zählt die Lampen von links nach rechts. Der Empfänger außen erwartet das Muster von seiner Seite aus gelesen. Oben bleibt oben.
+Viererblock · 8 4 2 1. Addiert die Stellen mit einer 1. Die erste Hexziffer zählt Sechzehner, die zweite Einer.
+Ganzes Byte · 128 64 32 16 8 4 2 1
 
-Werfttest · bei Blick nach hinten
-Pult links  → Bild R → 82
-Pult rechts → Bild L → 76
-Spiegelpaare für einzelne Hexziffern
-0↔0  1↔8  2↔4  3↔C  5↔A  6↔6
-7↔E  9↔9  B↔D  F↔F
+ASCII · Dezimalwerte
+A 65   B 66   C 67   D 68   E 69   F 70
+G 71   H 72   I 73   J 74   K 75   L 76
+M 77   N 78   O 79   P 80   Q 81   R 82
+S 83   T 84   U 85   V 86   W 87   X 88
+Y 89   Z 90
+
+Hex · Dezimalwerte
+0 0   1 1   2 2   3 3   4 4   5 5
+6 6   7 7   8 8   9 9   A 10   B 11
+C 12   D 13   E 14   F 15
 ```
 
-Bildzeichen L/R, Pultseite links/rechts, Echo in Hex · Beispiel `solve R links 0F`
+Bildzeichen, Hebel und Echo in Hex · Beispiel `R links 0F`
 
-- Vergleicht beide ersten Spalten mit den gesicherten Werten aus Station 1 und 5.
-- Diesmal ist die letzte Zahl ein Zeichen. Wohin blickt die Kamera? Und wohin blickt Jona?
-- Schreibt die letzte Stelle der Bitreihe als erste auf, die vorletzte als zweite und so weiter. Teilt erst danach in Viererblöcke.
-- Prüft vom Pult aus mit dem Werfttest. Beim Echo könnt ihr die beiden Hexziffern einzeln spiegeln. Was passiert mit ihren Plätzen?
+- Welche Zeilen passen zur Boje? Welche davon liegt auf Höhe des Boots?
+- Lest die Überschriften über den beiden Zahlen. Für welche Spalte braucht ihr die Zeichentabelle?
+- Legt einen Stift mit der Spitze zum Bug auf den Plan. Stellt euch ans stumpfe Ende und schaut zum Meer. Wo liegt jetzt die linke Seite des Bildes?
+- Nehmt eine Hebelrichtung an. Welches Zeichen müsste dazu im Bild stehen? Vergleicht alle Meldungen mit diesem Zeichen. Dreht für das Echo einen Streifen mit den acht Lampen um.
 
 **Nach Erfolg**
 
-Das Gitter hebt sich. Jona schiebt den Hebel nach rechts. Erst zieht der Fels am Fenster vorbei, dann fällt Sonnenlicht auf das Deck. SOMA ist frei. Das Riffvideo ist gerettet. „76 Meter tief und ein L im Kamerabild. Zum Glück habt ihr auf die Spalten geschaut.“
+Das Gitter links im Heckbild ruckt. Ein Büschel Tang hängt an der untersten Strebe und fährt mit nach oben.
+
+„Ein Stück nach rechts“, sagt Jona leise. „Und jetzt rückwärts.“
+
+Der Pfosten wandert an den Bildrand. Für einen Augenblick füllt der Tang den ganzen Monitor aus. Dann wird das Wasser hell.
+
+Oben an der Reling pfeift jemand. Die gelbe Nase von SOMA stößt durch die Oberfläche.
+
+## Riffaufnahme
+
+Eine halbe Stunde später hängt SOMA im Kran. Jona öffnet die Datei von letzter Nacht.
+
+Das erste Bild kennt ihr schon. Der helle Punkt sitzt genau in Idas Kreis.
+
+Im nächsten Bild leuchtet ein zweiter Punkt knapp daneben. Dann einer weiter oben, noch einer.
+
+Eine blaue Linie läuft über den Fels, verzweigt sich und zieht sich über das ganze Riff.
+
+Jona greift zum Bordtelefon.
+
+„Ida? Ich bin’s. Hast du den blauen Stift noch?“
+
+„Der liegt doch neben deiner Tastatur.“
+
+„Ich muss den Kreis größer machen.“
+
+Ida möchte wissen, warum Jona nach rechts gesteuert hat. Zeigt ihr zwei Stellen am Pult, die das erklären.

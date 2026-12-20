@@ -1,27 +1,31 @@
 <!doctype html><html lang="de"><meta charset="utf-8">
 <title>SOMA · Bordmappe</title>
-<style>@page{size:A4;margin:16mm}
-body{max-width:175mm;margin:auto;font:12pt/1.4 Arial,sans-serif;color:#092738}
-h1{font-size:19pt;border-bottom:3px solid #176a78}h2{font-size:14pt}
-pre{font:11pt/1.28 monospace;white-space:pre-wrap}p{margin:8pt 0}
+<style>@page{size:A4;margin:15mm}
+body{max-width:178mm;margin:auto;font:12pt/1.35 Arial,sans-serif;color:#092738}
+h1{font-size:18pt;border-bottom:3px solid #176a78}h2{font-size:14pt}
+pre{font:10.8pt/1.28 monospace;white-space:pre-wrap}p{margin:7pt 0}
 summary{cursor:pointer;font-weight:bold}details{margin:12pt 0}
 article{break-before:page}article:first-child{break-before:auto}
-aside{border-top:1px dashed;padding:14pt 0;break-inside:avoid}
-</style><body><article><h1>SOMA · 4 · Zwei vertauschte Anzeigen</h1><p>Der Clip läuft, aber auf der Webseite des Steuerpults sehen beide Beschriftungen gleich aus. „Wenn ich jetzt den falschen Blick wähle, fahre ich gegen die Wand.“</p><h2>Auftrag</h2><p>Baut die Anzeige so um, dass die aktive Kamera aus Station 2 die einzige Hauptüberschrift mit orangem Text ist. Die andere bleibt ein weißer Absatz. Beide Hintergründe bleiben dunkel.</p><pre>Webseite · zwei Bausteine
-&lt;… class=&quot;licht&quot;&gt;BUG&lt;/…&gt;
-&lt;… class=&quot;licht&quot;&gt;HECK&lt;/…&gt;
+aside{border:1px dashed;padding:10pt;margin:10pt 0;break-inside:avoid}
+figure{margin:0;text-align:center;flex:1}
+img{width:100%;max-height:53mm;object-fit:contain}
+figcaption{font-size:10pt}section>b{flex:1;text-align:center}section{display:flex;gap:4mm;align-items:center;margin:5mm 0}
+.gray img{filter:grayscale(1)}
+span{display:inline-block;border:1px dashed;padding:3mm 4mm;margin:1mm;font:12pt monospace}
+table{width:100%;border-collapse:collapse;font:13pt monospace}
+th,td{text-align:center;border:1px solid;padding:2mm}
+td:nth-child(6){border-left:3px double}
+.strip{text-align:center;font:12pt monospace;width:100mm;padding:2mm}
+.strip i{display:inline-block;width:10mm;line-height:10mm;font-style:normal}
+.boat{width:26mm;padding:1mm;text-align:center;font:bold 10pt/1.1 monospace}
+.blueprint figure:last-child{flex:0 0 100mm}.blueprint img{max-height:70mm}
+</style><body><article><h1>SOMA · 4 · Welches Bild läuft gerade?</h1><p>Jona · „Könnt ihr mir die Kamera, die jetzt läuft, groß drüberschreiben? Wenn die Sonne hier reinscheint, kann ich die Farben kaum auseinanderhalten.“</p><h2>Auftrag</h2><p>Macht die Kennung des Livebilds zur einzigen Hauptüberschrift. Ihre Schrift soll orange sein. Setzt die Kennung der Aufnahme aus dem Archiv als Absatz in weißer Schrift. Beide Hintergründe bleiben dunkel.</p><pre>&lt;p class=&quot;licht&quot;&gt;HECK FB&lt;/p&gt;
+&lt;p class=&quot;licht&quot;&gt;HECK SW&lt;/p&gt;
+.licht { background-color: #ffb347; }
 
-HTML · wählt für jede Zeile
-h1 = Hauptüberschrift    p = Absatz
-Klasse = licht oder still
-
-CSS · genau eine Regel
-SELEKTOR { EIGENSCHAFT: #ffb347; }
-h1 oder p wählt nach Elementtyp.
-.licht oder .still wählt nach Klasse.
-color färbt Text, background-color
-färbt den Hintergrund. #ffb347 ist Orange.
-
-Ohne Treffer bleibt der Text weiß
-auf dunklem Grund. Probiert eigene
-Kombinationen in der Vorschau.</pre><p>Schreibt zwei HTML-Zeilen und eine CSS-Regel mit den Bausteinen. Unterstreicht die Treffer. Die Lehrkraft zeigt auf Wunsch die Wirkung eures Entwurfs.</p><p>BUG-Tag Klasse HECK-Tag Klasse Selektor Eigenschaft · Formatbeispiel h1 licht p still .still color</p></article>
+Empfänger · Bild 18 · HECK SW · Schwarzweißbild
+Archiv · 14. August, Vorjahr · Film C · HECK FB · Farbbild
+Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.
+HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.
+CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.
+color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.</pre><p>Legt die Bausteine für beide Zeilen und die CSS-Regel. Unterstreicht die Treffer. Gebt Textfarbe und Fläche für jede Zeile an.</p><p>Entwurf am Pult</p><span>p</span><span>h1</span><span>licht</span><span>still</span><span>p</span><span>h1</span><span>licht</span><span>still</span><span>p</span><span>h1</span><span>.licht</span><span>.still</span><span>color</span><span>background-color</span></article>

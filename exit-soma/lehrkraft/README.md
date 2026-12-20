@@ -1,83 +1,94 @@
 # SOMA im Unterricht · enthält Lösungen
 
-**Klasse 7 · Doppelstunde · 2–3 Personen pro Team.** Wiederholung am Ende der Einheit „Informationen und Daten“. Die Zeiten sind Planwerte. Die [ausführlichen Lösungswege](../KONZEPT.md) und die [Karten im Wortlaut](Karten.md) gehören zu dieser Anleitung.
+**Klasse 7 · Doppelstunde · zwei bis drei Personen pro Team.** Zum Nachschlagen gibt es die [Rätselkarten mit beiden Lösungswegen](../KONZEPT.md#rätselkarten) und die [Dialoge, Aufträge und Hilfen im Wortlaut](Karten.md).
 
-## Vor der Stunde
+## Vorbereitung
 
-- [SOMA-Spiel.zip](../SOMA-Spiel.zip) probeweise unter einem Schülerkonto vollständig entpacken und `index.html` öffnen. Alternativ nur [dist/](../dist/) im Schulnetz bereitstellen. Testet die Funkprobe, Tastatur, Speichern, Export und die Projektion. Den Probestand über Einstellungen zurücksetzen.
-- Je Team Papier und Stift bereitlegen, am besten kariertes Papier für die Pixel. Ein einfacher Taschenrechner ist möglich. Terminal, ASCII, Hex und CSS brauchen keine eigenen Programme. Voraussetzungen sind Tabellenlesen, Alphabet, einfache Rechnungen, Dezimalzahlen und Spiegelung.
-- Die [Druckreserve](Reserve.html) im Browser öffnen und A4 mit ausgeschalteten Kopf- und Fußzeilen wählen. Seiten 1–3 enthalten Einstieg, Glossar und freiwilliges Logbuch. Seiten 4–9 sind die Stationen 1–6. Seiten 10–15 enthalten je vier abtrennbare Hilfen. Blätter für spätere Stationen und Hilfezettel getrennt halten.
-- Für den Webbetrieb genügen die Spieldateien. [SOMA-Material.zip](../SOMA-Material.zip), Lösungskarten und gesamte Reserve bei der Lehrkraft behalten. Nur fiktive Kürzel nutzen. Eigene Einträge bleiben im Profil und im optionalen Download.
+- [SOMA-Spiel.zip](../SOMA-Spiel.zip) unter einem Schülerkonto vollständig entpacken und `index.html` öffnen. Alternativ nur [dist/](../dist/) im Schulnetz bereitstellen. Funkprobe, Tastatur, Speicherung, Download, Beamerbild aus der letzten Reihe und die verfügbaren Hilfsmittel prüfen. Den Probestand über **Ansicht → Neues Team** zurücksetzen.
+- Je Team Stifte, Papier, Lineal, Schere und einen Streifen Transparentpapier bereitlegen. Ein einfacher Taschenrechner ist möglich. Die Teams benötigen Tabellenlesen, Alphabet, Dezimalzahlen und Spiegelung. Alle digitalen Hilfsmittel sind eingebaut.
+- Die [Druckreserve](Reserve.html) auf A4 mit 100 % Skalierung ohne Kopf- und Fußzeilen drucken. Die Seitennummern unten beziehen sich auf die Druckprobe mit Chrome. Vor dem Verteilen die Überschriften vergleichen. Die [Gesamtmappe](../SOMA-Material.zip), die gesamte Reserve und das Lehrkraftpaket bei der Lehrkraft behalten.
+- Fiktive Kürzel genügen. Notizen, Bericht und Kürzel sind freiwillig. Es gibt keine Uhr und kein Versuchslimit.
 
 ## Einstieg zum Vorlesen
 
-> Ein Felssturz hat unserem Tauchboot SOMA den Rückweg versperrt. Niemand sitzt darin, aber an Bord liegt die erste Aufnahme eines leuchtenden Riffs. Wir hören immer wieder die Zahl 76. Jona könnte das Boot steuern, wenn die Anzeigen wieder lesbar wären. Ihr habt das Ersatzpult. Findet die Boje, die den zweiten Ausgang markiert, und holt SOMA zurück.
+> Beim Rückweg durch eine Basalthöhle stürzt vor dem unbemannten Tauchboot SOMA eine Felswand ein. Jona sitzt auf dem Forschungsschiff am Steuer. Auf eurem Bildschirm steht dreimal die 76. An der alten Messstation gibt es einen Weg hinaus. Welche Anzeige bringt euch dorthin?
 
-Alternativ im Startbild den Prolog aufrufen und mit den Pfeiltasten lesen. Vermutungen zur 76 sammeln, vorerst offenlassen. Bei der Funkprobe `daten` aufrufen, mit Esc schließen, dann `solve AUS` und `solve AN` vergleichen. Zur Mission wechseln. Die Antwort kann direkt ins Feld oder mit `solve` gesendet werden. Beim Einstieg **Daten** und **Hinweise** zeigen.
+**Tauchgang beginnen** öffnet die drei Bilder am Beamer. Mit ← und → blättern. **Direkt ans Pult** zeigt die Kurzfassung. Eine Vermutung zur 76 sammeln und offenlassen. Bei der Funkprobe AUS eingeben, mit ↑ zurückholen und zu AN ändern. Die Lampe mit der Leertaste umschalten und mit 0 zurücksetzen. Die Übung ist getrennt von der Mission.
 
-| Minute | Ablauf und Beobachtung |
-|---|---|
-| 0–5 | Einstieg und Vermutungen. Was müsste neben der Zahl stehen? |
-| 5–15 | Probe, Glossar, Teamrollen. Eine Person bedient, eine prüft, die dritte notiert freiwillig. Im Zweierteam verbindet die zweite Person Prüfen und Notieren. Nach jeder Station wechseln. |
-| 15–19 | Station 1. Einen ersten Messwert begründen lassen. |
-| 19–34 | Station 2 und 3 in beliebiger Reihenfolge. Beide zählen. |
-| 34–44 | Station 4. Vor dem Farbwechsel die Treffer vorhersagen. |
-| 44–55 | Station 5. Zwischen Raster und Zahlenfolge wechseln. |
-| 55–70 | Finale. Die Lehrkraft achtet auf die verwendete Blickrichtung. |
-| 70–75 | Puffer. Schnellere Teams erklären einen zweiten Weg. |
-| 75–82 | Methodenvergleich im Plenum. |
-| 82–87 | Individuelle Aufgabe ohne Pult. |
-| 87–90 | Ergebnisse sichern, optional `export`. Dann `reset` und genau `RESET JA` am geteilten PC. |
+**Nach jeder Station die Rollen tauschen.** Eine Person bedient das Pult. Die zweite sucht in den Daten eine Stelle, an der der Vorschlag scheitern könnte. Im Dreierteam zeichnet die dritte den Weg oder hält den Befund fest. Die Person am Hebel erklärt vor der Fahrt, was sie im Heckbild erwartet.
 
-## Ohne Internet und Terminal
+### Zeitplan zur Erprobung
 
-Nur das jeweils freigegebene Paket aushändigen und entpacken. Mit einem Browser lokal `Einstieg.html`, dann je Station `Auftrag.html` öffnen. `Daten.txt` ist eine identische Textkopie, `Hilfen.html` enthält vier einzeln aufklappbare Karten. Ohne PC die angegebenen Seiten ausgeben und auf Wunsch jeweils einen Hilfezettel reichen. Alle früheren Blätter behalten. Ergebnisse auf Papier oder mündlich einreichen. Nach Prüfung den Übergang vorlesen. Die Webversion zeigt die vollständigen [Übergangstexte](Karten.md).
+| Minuten | Ablauf | Beobachtung |
+|---|---|---|
+| 0–5 | Einstieg und Vermutung | Welche Angabe fehlt der Zahl? |
+| 5–15 | Funkprobe, Hilfe, Entwurf, Rollen | Kann jede Person einen Versuch ändern? |
+| 15–19 | Tiefenreihe | Welches Bild zeigt den ersten Schub? |
+| 19–34 | Kamera und Film in beliebiger Reihenfolge | Erkennt die Gruppe die Quelle der Testzeile und den Unterschied zwischen MB und MiB? |
+| 34–44 | Bilder vergleichen und Anzeige reparieren | Wer kann die Treffer der Regel vorhersagen? |
+| 44–55 | Leuchtbild und Hexwert | Erkennt das Team den Unterschied zwischen einer Null und einer Lücke? |
+| 55–70 | Meldung, Kurs und Auftauchen | Können zwei Personen die Blickrichtungen erklären? |
+| 70–75 | Puffer und Riffaufnahme | Was ändert sich im Vergleich zum ersten Bild? |
+| 75–82 | Lösungswege und beide Anzeigen | Welches Gerät liefert welche Angabe? |
+| 82–87 | Einzelauftrag | Gelingt die Übertragung auf die neue Lage? |
+| 87–90 | Auf Wunsch Logbuch speichern, Stand beim Teamwechsel löschen | Sind die Notizen des vorigen Teams verborgen? |
 
-| Bedingung | Paket und Druckseiten | Prüfkriterium für die nächste Freigabe | Übergang nach Erfolg |
-|---|---|---|---|
-| Beginn | [01](etappen/01_SOMA.zip) · S. 1–4 | Kanal und Tiefe stimmen | „Jona hält die Tiefe. Selbst bei abgezogenem Tiefenmesser funkt da noch etwas. Kamera und Speicher sind erreichbar.“ |
-| 1 gelöst | [02](etappen/02_SOMA.zip) · S. 5–6 | Je Station separat Wort bzw. freier Platz und größter Clip. Beide abwarten. | Nach 2 „Die Kamera schaut nach hinten, das Pult nach vorn.“ Nach 3 „Der Speicher ist voll. Auf der Karte liegt ein zweiter Tunnel hinter dem Boot.“ Nach beiden „Beschriftet das Pult.“ |
-| 2 und 3 gelöst | [03](etappen/03_SOMA.zip) · S. 7 | Die aktive Kamera ist als einzige Überschrift orange, der andere Text weiß. Beide Flächen dunkel. | „Jetzt sehen wir das richtige Bild. Eine Reihe der Boje flackert.“ |
-| 4 gelöst | [04](etappen/04_SOMA.zip) · S. 8 | Acht Pixel und Hexwert stimmen überein und erfüllen den Bauplan | „Die Boje leuchtet vollständig. Mehrere Signale vom Riff treffen ein.“ |
-| 5 gelöst | [05](etappen/05_SOMA.zip) · S. 9 | Zeichen, Pultseite und gespiegeltes Echo stimmen | Den Schluss unten vorlesen, dann gemeinsam auswerten. |
+## Papierfassung und Ausfall während der Fahrt
 
-> Das Gitter hebt sich. Jona schiebt den Hebel nach rechts. Erst zieht der Fels am Fenster vorbei, dann fällt Sonnenlicht auf das Deck. SOMA ist frei. Das Riffvideo ist gerettet. „76 Meter tief und ein L im Kamerabild. Zum Glück habt ihr auf die Spalten geschaut.“
+Zu Beginn nur die erste Etappe verteilen. Frühere Blätter bleiben beim Team. Jede Station hat eine `Auftrag.html` mit den Daten, eine identische Textkopie `Daten.txt` und vier einzeln aufklappbare Hilfen. Für die Papierfassung die Hinweise von **S. 13–18** ausschneiden und einzeln auf Anfrage geben. Auch die vierte Hilfe „Anderer Weg“ kann zuerst gewählt werden.
 
-**Ausfall mitten im Spiel.** Mit `status` oder anhand der Notizen den Stand bestimmen. Alle bis dahin freigegebenen Blätter einschließlich früherer Funde ausgeben. Bei nur einer gelösten Aufgabe aus Paket 02 bleibt die andere offen. In der Papierfassung ist kein Nachspielen erforderlich. Bei fehlenden Downloads stehen die Daten direkt im Spiel. Bei fehlendem Skript den Ordner wiederherstellen und die Eingabe erneut senden.
+| Freigabe | Paket und Druckseiten | Handgriff und Übergang |
+|---|---|---|
+| Start | [01](etappen/01_SOMA.zip) · S. 1–5 | Einstieg, Glossar, freiwilliges Logbuch, Bordschreiber und Streifen. Nach der Zuordnung nur die Tiefenzeile abdecken und den nächsten Empfang auflegen. Erst jetzt Jonas Reaktion vorlesen. |
+| Tiefe bestätigt | [02](etappen/02_SOMA.zip) · S. 6 und 7 | Bild- und Filmkarte getrennt reichen. Nach jedem Treffer nur den zugehörigen Übergang aus [Karten.md](Karten.md) lesen. Das Team notiert Bild 18 und den Befund der jeweiligen Karte. |
+| Beide Bilder vorhanden | [03](etappen/03_SOMA.zip) · S. 8 und 9 | Einmal „Die Hand am Hebel“ lesen und beide Bilder vergleichen. Die HTML- und CSS-Teile ausschneiden, legen und prüfen. |
+| Anzeige repariert | [04](etappen/04_SOMA.zip) · S. 10 | Nur die Fragezeichen ergänzen. Zeile 4 und ihren Hexwert einreichen. |
+| Kennung bestätigt | [05](etappen/05_SOMA.zip) · S. 11 und 12 | Seitenansicht, Meldungen, Bootsschablone und Torleiste. Die acht Lampen auf durchscheinendes Papier übertragen. Adresse, Bildzeichen, Schub und Echo gemeinsam prüfen. |
+| Gitter passiert | S. 19 und 20 aus der Reserve | Die Rückkehr vorlesen. Die drei Bilder bis zum Öffnen der Aufnahme abdecken. Danach die Auswertung und den Einzelauftrag geben. |
+| Bei Zeitnot | S. 21, nur für die Lehrkraft | Die fehlenden Befunde einzeln ausschneiden. |
 
-**Webvorschau auf Papier.** Das Team bestimmt beide Tags, die beiden Klassen, einen Selektor und die Eigenschaft selbst. Bei jeder gewünschten Probe schreibt die Lehrkraft hinter beide Zeilen groß oder normal gemäß h1 oder p. Ohne Punkt trifft der Selektor alle Zeilen mit gleichem Tag, mit Punkt alle Zeilen mit der genannten Klasse. Nur bei Treffern den Text oder die Fläche entsprechend der Eigenschaft orange markieren. Sonst stehen dort „Text weiß“ und „Fläche dunkel“. Beliebig neu versuchen. Die Entscheidung erst nach einer ausdrücklich abgegebenen Lösung treffen. Bei der Pixelwerkstatt genügen acht umdrehbare Zettel mit 0 und 1. Jede Reihe ist erlaubt. Die Lehrkraft nennt auf Wunsch die entstehenden Spaltensummen.
+**Webwerkstatt auf Papier.** Das Team legt zwei Elemente, zwei Klassen, Selektor und Eigenschaft. Für jede Probe die Überschrift groß und den Absatz normal zeigen. Ein Selektor mit Punkt trifft alle Elemente der Klasse, sonst gilt der Elementtyp. Bei Treffern die gewählte Eigenschaft mit „Schrift orange“ oder „Fläche orange“ markieren. Sonst bleiben die Schrift weiß und die Fläche dunkel. Die Gruppe darf beliebig oft umlegen. Erst beim ausdrücklichen Abgeben entscheiden.
+
+**Wechsel auf Papier.** Unter **Funde** die Freigaben ablesen. Die bis dahin verfügbaren Blätter ausgeben und bestätigte Befunde eintragen. Ist nur eine Aufgabe aus Etappe 02 gelöst, bleibt die andere offen. Bei einem Ladefehler den Spielordner vervollständigen und **Erneut laden** wählen. Bei gesperrtem Speicher den Tab offen lassen und die Notizen vor dem Schließen sichern.
 
 ## Lösungskarte
 
-Die Antwortbeispiele lassen sich nach `solve` eingeben. Die vollständigen [Rätselkarten mit Gegenproben und Zwischenwerten](../KONZEPT.md#rätselkarten) ergänzen die Kurzkarte.
-
-| Station und Ergebnis | Weg A und B mit Fundstelle | Fehlerbild und Diagnosefrage |
+| Station | Ergebnis und zwei Wege | Diagnosefrage |
 |---|---|---|
-| 1 · `C 76 m` | Fahrtenbuch 72 + 2 + 2, Halt. Oder Kabeltest C/D, nur C bleibt bei 76. | A endet auch bei 76. Passt der erste Schritt? |
-| 2 · `HECK` | Tafel 72/69/67/75. Oder HOCH um 0/−10/0/+3 verschieben. | HOCH gehört zum Testbild. Welche Zeile wurde empfangen? |
-| 3 · `1 GB C` | 2000 − 650 − 350 = 1000 MB. Oder 999 GB Grundlast mit jedem Clip vergleichen, C füllt exakt auf. | D ist größer als 1 GB. Wie viele Byte hat ein MiB? |
-| 4 · `p licht h1 licht h1 color` | Struktur vorgeben und h1 anwählen. Oder Klassen trennen und nur die HECK-Klasse treffen, z. B. `p still h1 licht .licht color`. | Beide Texte orange oder falsche Fläche. Welche Zeilen trifft die Regel und was färbt sie? |
-| 5 · `00101101 2D` | Zeile 2 spiegeln und 2/13 lesen. Oder Spaltenreste bilden, 45 = 2 × 16 + 13. | Bei D2 fragen, wo die 128 steht. |
-| 6 · `L rechts B4` | Funkzeile 3, 76 = L, Heckblick umkehren, 10110100. Oder Pult links verlangt 82 und scheitert an Tiefe oder Kennung. D→B, 2→4 in umgekehrter Blockfolge. | 4B spiegelt nur innerhalb der Blöcke. Wohin gehört das letzte Bit? |
+| 1 | `C 76 m` · Fahrt 72, 74, 74, 76, 76. Oder C und D am Messblock beim ersten Schub vergleichen. Bild 18 vormerken. | Warum reicht der Endwert nicht? |
+| 2 | `HECK SW` · ASCII des letzten Bordbilds oder von HOCH TV um 0, −10, 0, +3 und −1, +1 verschieben. | Welche Bildnummer und welche Quelle stehen vor der Zeile? |
+| 3 | `C 40 MB` · 2000 − 650 − 350 − 960 MB. Oder nach Bildbreite sortieren und zur Grundbelegung von 999 GB addieren. D überschreitet die Kapazität um 6 632 960 B. | Wie viele Byte stehen für ein MiB? |
+| 4 | `p licht h1 licht h1 color` oder `p licht h1 still .still color`. Vier Lösungen über den Elementtyp und zwei über die Klasse. | Woran ist das Livebild zu erkennen, wenn die Farbe aus ist? |
+| 5 | `0010 1101 2D` · Spiegelung um Zeile 3 oder Spaltenreste. 45 = 2 × 16 + 13. | Was wisst ihr über eine dunkle Lampe und was über ein Fragezeichen? |
+| 6 | `2D · 76 m` markieren und `L rechts AC` senden. Der Lotse liest 76 als L. Der Hebel richtet sich nach dem Bug. Oder die mögliche Hebelrichtung mit den Meldungen prüfen. Die Torleiste wird außen zu 1010 1100. | Welches Muster liest der Empfänger? Wo ist für ihn die erste Lampe? |
 
-**Bei Zeitnot ab Minute 55** nur fehlende Zwischenbefunde nennen und jeweils eine Gegenprobe machen lassen. Für das gemeinsame Finale auf Papier reichen die Werte C mit 76 m, HECK, volle Karte mit Clip C, orange Überschrift HECK sowie die Kennung 00101101 bzw. 2D. Die ASCII-Tafel von S. 5 und S. 9 mitgeben. Die letzte Deutung bleibt dem Team. Es gibt keinen Sprungcode.
+**Bei Zeitnot um Minute 55** nur fehlende Zwischenstände auf dem Papierplan ergänzen. Die Streifen enthalten `Kanal C · 76 m · Bild 18`, `HECK SW`, `Film C · HECK FB · 40 MB frei`, die reparierte Liveüberschrift und `0010 1101 · 2D`. Auf S. 11–12 weiterarbeiten. Meldungswahl, Hebelrichtung und Echo bleiben beim Team. Der elektronische Stand bleibt erhalten.
+
+**Schnelle Teams** drehen die Bootsschablone um 180°. Die Bugkamera blickt jetzt zum Meer. Die Meldung bleibt gleich. Was ändert sich am Hebel und was am Echo? Gegenprobe `L links AC`. Die Ableserichtung am Tor hängt vom Montageort des Empfängers ab.
 
 ## Auswertung und Lernnachweis
 
-Zwei Teams stellen zur Pixelzeile den Spiegelweg und den Weg über die Spaltensummen vor. Wo ließ sich Zeit sparen? Welches Indiz braucht jeder Ansatz zwingend? Was würde sich bei einer beschädigten Spaltensumme ändern? Als Vertiefung können schnelle Teams an Station 4 beide Klassen angleichen und den Erfolg zweier vorher funktionierender Entwürfe vorhersagen.
+> Deckt die Überschriften der Lotsenmeldung ab. Was wisst ihr jetzt noch über die beiden Zahlen 76? Legt die Überschriften wieder dazu. Welche davon würdet ihr in Metern angeben?
 
-**Beispiel für einen tragfähigen Bericht.** „Kanal C folgt laut Fahrtenbuch beiden Tauchschritten und bleibt beim Halt auf 76 m. Beim Lotsenfunk steht die zweite 76 in der Spalte für die Bildseite. Laut ASCII-Tafel ist das L. Wegen der Heckkamera steuern wir am Pult nach rechts. Ohne den Spaltenkopf könnten wir die Zahl nicht eindeutig deuten.“
+Zuerst die Gruppen erklären lassen. Danach in der Bilanz **Beide Anzeigen vergleichen** öffnen. Zwei Teams können Spiegelung und Spaltensummen gegenüberstellen. Woran erkennt man, dass der Lichtpunkt im Kreis zum Riff gehört? Welcher Punkt bleibt unverändert?
 
-**Unzureichend** wäre „Wir haben rechts geraten und es ging.“ Achtet auf eine passende Entscheidung, zwei nachvollziehbare Belege, die Verbindung zwischen Daten und Bedeutung und eine benannte Grenze. Die Software beurteilt keinen Freitext.
+Für den freiwilligen Bericht zählen zwei überprüfbare Fundstellen, die daraus abgeleitete Entscheidung und eine Grenze der Deutung. Die Software beurteilt keinen Freitext.
 
-**Einzelaufgabe.** Die gleiche Boje meldet jetzt in der Spalte „Bildseite“ den Dezimalwert 82. Die aktive Kamera sitzt vorne und sieht in Fahrtrichtung. Bestimme das Zeichen und die Pultseite. Erkläre, weshalb die Zahl allein keine Tiefenangabe ist. Schreibe 82 außerdem als acht Bits und zwei Hexziffern.
+**Einzelauftrag.** In der Meldung einer anderen Boje steht im letzten Feld 82. Die Bugkamera blickt zum Meer. Zeichne den Schub ein. Gib 82 außerdem als acht Bits und als Hexzahl an. Woran erkennst du, dass die Zahl keine Tiefe ist?
 
-**Erwartung.** R bedeutet rechts und bei Bugblick bleibt die Pultseite rechts. Spalte und ASCII-Regel geben die Deutung vor. 82 = 64 + 16 + 2, also 01010010 und 52 in Hex. Je ein überprüfbares Merkmal für Zeichen, Perspektive, Begründung und korrekte Darstellung.
+**Erwartung.** R, rechts, `0101 0010` und `52`. Die Überschrift „Seite (ASCII)“ bestimmt die Bedeutung. Für die Binärzahl gilt 82 = 64 + 16 + 2.
 
 ## Beobachtungsbogen für den Praxistest
 
-Für drei bis fünf Teams je sechs Zeilen anlegen, keine Namen erfassen. Bei Zeitüberschreitung zuerst unnötiges Scrollen, erneutes Lesen und Werkzeugwechsel untersuchen.
+Drei bis fünf Teams, beide Reihenfolgen mindestens einmal. Kürzel genügen. Den Unterschied von Archiv und Livebild vorab offenlassen. Für jede Station eine Zeile ausfüllen.
 
-| Kürzel | Station | Start und Ende | Hilfe | Weg und Beleg | Bedienhürde und verlorene Minuten |
+| Kürzel | Station | Start und Ende | Hilfe | Selbstständiger Weg und Fundstelle | Bedienhürde und verlorene Minuten |
 |---|---|---|---|---|---|
-| … | … | … | … | … | … |
+| | 1 | | | | |
+| | 2 | | | | |
+| | 3 | | | | |
+| | 4 | | | | |
+| | 5 | | | | |
+| | 6 | | | | |
+
+Beim Direktstart den Auftrag nacherzählen lassen. Nach der Webwerkstatt nach der Quelle der Livekennung fragen. Bei abweichenden Entwürfen den Eingabeweg und letzten Fensterwechsel festhalten. Beginnt das Finale nach Minute 55, Zeiten für Lesen, Rechnen, Scrollen und Rollenwechsel vergleichen. Bei geratenen Richtungen das Boot drehen lassen. Nach der Fahrt nach Idas Kreis und den Anzeigen fragen. Die Zeitplanung erst nach dieser Erprobung festlegen.
