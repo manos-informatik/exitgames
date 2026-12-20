@@ -1,3 +1,5 @@
+Nahfenster · EMPFANG   … 76
+
 Lotsenanlage · Messstation
 Boje  Tiefe  Torleiste innen  Seite (ASCII)
 53    76 m   1010 0011        82
@@ -7,9 +9,9 @@ Boje  Tiefe  Torleiste innen  Seite (ASCII)
 
 Werftprobe · innen 0011 · außen 1100
 
-Der Lotse blickt aus der Höhle zum Meer. L und R bezeichnen links und rechts in seiner Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
-Das Nahfenster zeigt das letzte Feld der Boje vor der Kamera. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
-Sensoren melden, wo kein Geröll liegt. Erst nach Bestätigung hebt sich dort das Schutzgitter vor den Messgeräten.
+Der Lotse blickt wie die Heckkamera zum Meer. L und R bedeuten links und rechts in dieser Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
+Im Nahfenster unter EMPFANG kommt nur das letzte Feld der Boje vor der Kamera an. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
+Sensoren melden, wo kein Geröll liegt. Das Gitter hebt sich erst, wenn SOMA das Muster der acht Lampen am Tor als Echo zurückschickt.
 Die Torleiste ist durchsichtig. Jede Seite zählt die Lampen von links nach rechts. Der Empfänger außen erwartet das Muster von seiner Seite aus gelesen. Oben bleibt oben.
 Viererblock · 8 4 2 1. Addiert die Stellen mit einer 1. Die erste Hexziffer zählt Sechzehner, die zweite Einer.
 Ganzes Byte · 128 64 32 16 8 4 2 1

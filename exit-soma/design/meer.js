@@ -120,12 +120,16 @@ function reef(n){
   const lines='M0 105H22V104H36V98H55V94H71V97H89V89H102V82H129V77H154V72H164V66H177V55H181V52H207V44H217V31H229V27H245 M129 82V92H118V112H98V125H83 M177 66H214V75H237V86H251V99H271V111H301V117H360 M237 75H261V66H271V58H298V65H315V75H332V88H318V97H306 M129 77V61H112V53H91V47H82 M71 97V77H59V69H52'
   return svg(`${specks}${rock(47,'#0a3b54',4)}${rock(61,'#082b42',3)}${rock(88,'#031526',2)}
     ${n===3?`<path d="${lines}" stroke="#047fff" fill="none" stroke-width="5" opacity=".6"/><path d="${lines}" stroke="#86faff" fill="none" stroke-width="1.8"/>`:''}
-    ${lights.slice(0,[0,1,3,lights.length][n]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="url(#light)"/><rect x="${x-1}" y="${y-1}" width="3" height="3" fill="white"/>`).join('')}
+    ${lights.slice(0,[0,1,2,lights.length][n]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="url(#light)"/><rect x="${x-1}" y="${y-1}" width="3" height="3" fill="white"/>`).join('')}
     <path d="M170 68Q158 56 143 64Q130 74 141 88Q154 99 168 86Q176 77 165 65" fill="none" stroke="#3595ff" stroke-width="3" shape-rendering="geometricPrecision"/>
     ${path('#fff','M332 14h2v2h-2Z')}<rect x="2" y="2" width="356" height="140" stroke="#041320" stroke-width="5" fill="none"/>`)
 }
 function posts(kind){
   const film=kind==='film'||kind==='stand', open=kind==='tang'
+  if(kind==='archiv')return svg(`${path('#528297','M0 0H360V144H0Z')}${specks}
+    <g transform="translate(144 0) skewX(-11)">${path('#142e37','M28 0h46v144H28Z M13 38h76v14H13Z M14 101h76v13H14Z')}
+      ${path('#a5b7ba','M36 0h9v144h-9Z M15 40h69v5H15Z M16 103h69v5H16Z')}</g>
+    ${text(83,26,'14. AUG · VORJAHR')}`)
   const gate=x=>path('#162735',`M${x} 23h140v7h-140Z M${x} 110h140v6h-140Z`+many(11,i=>`M${x+5+12*i} 30h5v80h-5Z`))
   return svg(`${path('#7499a4','M0 17H360V122H0Z')}${rock(90,'#3f6b78',2)}
     ${film||open?gate(film?40:180):''}
@@ -133,11 +137,11 @@ function posts(kind){
     ${!film&&!open?path('#638394','M0 18H360V119H0Z'):''}
     <g opacity=".76">${many(28,i=>path(i%2?'#7398a5':'#88a4aa',`M${(i*47)%360} ${(91*i)%95+19}h${20+i%7*4}v${3+i%11}h-48Z`))}</g>
     ${rock(118,'#224358',4)}${rock(132,'#0b2232',3)}
-    ${[20,171,325].map((x,i)=>`<g transform="translate(${x} 0) skewX(${i===0?4:-4})">${path('#132836','M0 8h14v124H0Z M-3 15h20v7H-3Z M-4 108h22v6H-4Z')}${path('#a5b7ba','M3 9h3v96H3Z M0 17h15v2H0Z M2 112h14v2H2Z')}</g>`).join('')}
-    ${specks}${kind==='film'?'<style>@media(prefers-reduced-motion:no-preference){.cloud{animation:drift 3s 2 ease-in-out}@keyframes drift{0%,100%{transform:translate(0,0)}45%{transform:translate(-23px,10px)}70%{transform:translate(-12px,7px)}}}</style>':''}
-    <g class="cloud">${film?path('#c4d6d4','M211 46h13v-5h19v-5h27v6h25v8h14v5h-35v4h-43v-5h-20Z'):''}</g>
-    ${kind==='tafel'?`<rect fill="#061827" x="195" y="53" width="64" height="45"/>${many(40,i=>path(i%4?'#6ca8ab':'#c4fff3',`M${200+7*(i%8)} ${58+7*Math.floor(i/8)}h4v4h-4Z`))}`:''}
-    ${kind==='archiv'?text(180,28,'14. AUG · VORJAHR'):''}`)
+    ${[20,171,325].map((x,i)=>`<g transform="translate(${x} 0) skewX(${i===1?-11:i===0?4:-4})">${path('#132836','M0 8h14v124H0Z M-3 15h20v7H-3Z M-4 108h22v6H-4Z')}${path('#a5b7ba','M3 9h3v96H3Z M0 17h15v2H0Z M2 112h14v2H2Z')}</g>`).join('')}
+${open?path('#101c2c','M179 117V87L208 72V53L251 37L291 53V74L311 91V119Z')+path('#486379','M179 87L208 72V53L251 37L291 53L239 61L221 95Z')+path('#28394e','M239 61L291 53V74L311 91L270 86L221 95Z')+path('#132836','M35 21H168V27H35Z'):''}
+    ${specks}
+    <g class="cloud">${film?path('#c4d6d4','M242 46h13v-5h19v-5h27v6h25v8h14v5h-35v4h-43v-5h-20Z'):''}</g>
+    ${kind==='tafel'?`<rect fill="#061827" x="195" y="53" width="64" height="45"/>${many(40,i=>path('000110000?10??0111111111?0??11??00011000'[i]==='1'?'#c4fff3':'#324858',`M${200+7*(i%8)} ${58+7*Math.floor(i/8)}h4v4h-4Z`))}`:''}`)
 }
 function section(kind){
   const source=sea()
@@ -155,7 +159,7 @@ function section(kind){
 function tor(cone){
   return svg(`${path('#092839','M0 100H360V251H0Z')}
     ${path('#23677a','M35 54h290v15H35Z M35 54h7v45h-7Z M318 54h7v45h-7Z M176 54h8v45h-8Z')}
-    ${text(180,18,'MEER · außen')}${many(8,i=>text(53+36*i,43,8-i)+(i?text(35+36*i,43,'←'):''))}
+    ${text(180,18,'MEER · Empfänger außen')}${many(8,i=>text(53+36*i,43,8-i)+(i?text(35+36*i,43,'←'):''))}
     ${many(8,i=>path('#d8fffb',`M${49+i*36} 57h9v9h-9Z`))}
     ${many(8,i=>text(53+36*i,89,i+1)+(i?text(35+36*i,89,'→'):''))}
     ${cone?path('#216573','M180 144L91 100H269Z'):''}

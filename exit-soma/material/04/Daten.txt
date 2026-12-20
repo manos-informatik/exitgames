@@ -2,8 +2,6 @@
 <p class="licht">HECK SW</p>
 .licht { background-color: #ffb347; }
 
-Empfänger · Bild 18 · HECK SW · Schwarzweißbild
-Archiv · 14. August, Vorjahr · Film C · HECK FB · Farbbild
 Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.
 HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.
 CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.

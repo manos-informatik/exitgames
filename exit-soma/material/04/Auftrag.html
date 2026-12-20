@@ -19,13 +19,17 @@ td:nth-child(6){border-left:3px double}
 .strip i{display:inline-block;width:10mm;line-height:10mm;font-style:normal}
 .boat{width:26mm;padding:1mm;text-align:center;font:bold 10pt/1.1 monospace}
 .blueprint figure:last-child{flex:0 0 100mm}.blueprint img{max-height:70mm}
-</style><body><article><h1>SOMA · 4 · Welches Bild läuft gerade?</h1><p>Jona · „Könnt ihr mir die Kamera, die jetzt läuft, groß drüberschreiben? Wenn die Sonne hier reinscheint, kann ich die Farben kaum auseinanderhalten.“</p><h2>Auftrag</h2><p>Macht die Kennung des Livebilds zur einzigen Hauptüberschrift. Ihre Schrift soll orange sein. Setzt die Kennung der Aufnahme aus dem Archiv als Absatz in weißer Schrift. Beide Hintergründe bleiben dunkel.</p><pre>&lt;p class=&quot;licht&quot;&gt;HECK FB&lt;/p&gt;
+.scene{white-space:pre-line}
+.fold{border-top:1px dashed;padding:3mm 0;break-inside:avoid}
+.fold{display:flow-root;font:11pt/1.25 Arial,sans-serif;padding:1.6mm 0}.fold section{margin:0 0 0 4mm;float:right;width:41%}.fold img{max-height:32mm}
+.fold p{margin:1mm 0}.fold figcaption{font-size:9pt}
+@media print{article:first-child section{margin:2mm 0}article:first-child img{max-height:29mm}article:first-child p{margin:3pt 0}article:first-child h2{margin:8pt 0}.delay{display:none}}
+@media screen{.paper{display:none}}
+</style><body><article><h1>SOMA · 4 · Welches Bild läuft gerade?</h1><p class="scene">„Wenn ich hier umschalte, tauschen die Bilder die Plätze.“ Jonas Hand schwebt noch über dem Hebel. „Wo seh ich, was da unten jetzt passiert?“</p><h2>Auftrag</h2><p>Livebild als einzige Hauptüberschrift, Schrift orange. Archiv als weißer Absatz. Beide Flächen dunkel.</p><pre>&lt;p class=&quot;licht&quot;&gt;HECK FB&lt;/p&gt;
 &lt;p class=&quot;licht&quot;&gt;HECK SW&lt;/p&gt;
 .licht { background-color: #ffb347; }
 
-Empfänger · Bild 18 · HECK SW · Schwarzweißbild
-Archiv · 14. August, Vorjahr · Film C · HECK FB · Farbbild
 Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.
 HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.
 CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.
-color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.</pre><p>Legt die Bausteine für beide Zeilen und die CSS-Regel. Unterstreicht die Treffer. Gebt Textfarbe und Fläche für jede Zeile an.</p><p>Entwurf am Pult</p><span>p</span><span>h1</span><span>licht</span><span>still</span><span>p</span><span>h1</span><span>licht</span><span>still</span><span>p</span><span>h1</span><span>.licht</span><span>.still</span><span>color</span><span>background-color</span></article>
+color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.</pre><p>Legt die Bausteine für beide Zeilen und die CSS-Regel. Unterstreicht die Treffer. Gebt Textfarbe und Fläche für jede Zeile an.</p><p>Element und Klasse je Spur, dann Selektor und Eigenschaft</p><span>p</span><span>h1</span><span>licht</span><span>still</span><span>p</span><span>h1</span><span>licht</span><span>still</span><span>p</span><span>h1</span><span>.licht</span><span>.still</span><span>color</span><span>background-color</span></article>

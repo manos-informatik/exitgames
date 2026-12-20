@@ -7,13 +7,15 @@
 - [SOMA-Spiel.zip](../SOMA-Spiel.zip) unter einem Schülerkonto vollständig entpacken und `index.html` öffnen. Alternativ nur [dist/](../dist/) im Schulnetz bereitstellen. Funkprobe, Tastatur, Speicherung, Download, Beamerbild aus der letzten Reihe und die verfügbaren Hilfsmittel prüfen. Den Probestand über **Ansicht → Neues Team** zurücksetzen.
 - Je Team Stifte, Papier, Lineal, Schere und einen Streifen Transparentpapier bereitlegen. Ein einfacher Taschenrechner ist möglich. Die Teams benötigen Tabellenlesen, Alphabet, Dezimalzahlen und Spiegelung. Alle digitalen Hilfsmittel sind eingebaut.
 - Die [Druckreserve](Reserve.html) auf A4 mit 100 % Skalierung ohne Kopf- und Fußzeilen drucken. Die Seitennummern unten beziehen sich auf die Druckprobe mit Chrome. Vor dem Verteilen die Überschriften vergleichen. Die [Gesamtmappe](../SOMA-Material.zip), die gesamte Reserve und das Lehrkraftpaket bei der Lehrkraft behalten.
-- Fiktive Kürzel genügen. Notizen, Bericht und Kürzel sind freiwillig. Es gibt keine Uhr und kein Versuchslimit.
+- Bordbuch, Bericht und Funkrufzeichen sind freiwillig. Das Feld beim Export leer lassen oder ein Kürzel erfinden. Keine echten Namen verwenden. Es gibt keine Uhr und kein Versuchslimit.
 
 ## Einstieg zum Vorlesen
 
-> Beim Rückweg durch eine Basalthöhle stürzt vor dem unbemannten Tauchboot SOMA eine Felswand ein. Jona sitzt auf dem Forschungsschiff am Steuer. Auf eurem Bildschirm steht dreimal die 76. An der alten Messstation gibt es einen Weg hinaus. Welche Anzeige bringt euch dorthin?
+> Auf dem Forschungsschiff übernehmt ihr das Ersatzpult. Jona steuert von hier das unbemannte Tauchboot SOMA. An Bord des Boots liegt die einzige vollständige Aufnahme der Nachtwache.
 
-**Tauchgang beginnen** öffnet die drei Bilder am Beamer. Mit ← und → blättern. **Direkt ans Pult** zeigt die Kurzfassung. Eine Vermutung zur 76 sammeln und offenlassen. Bei der Funkprobe AUS eingeben, mit ↑ zurückholen und zu AN ändern. Die Lampe mit der Leertaste umschalten und mit 0 zurücksetzen. Die Übung ist getrennt von der Mission.
+**Tauchgang beginnen** öffnet die drei Bilder am Beamer. Mit ← und → blättern. **Direkt ans Pult** zeigt die Kurzfassung. Eine Vermutung zur 76 sammeln und offenlassen. Bei der Funkprobe die Gruppe selbst antworten lassen. Bei einer Verwechslung mit dem Motor per ↑ zurückholen und korrigieren. Die Lampe mit der Leertaste umschalten und mit 0 zurücksetzen. Die Übung ist getrennt von der Mission.
+
+**Am Terminal** bleibt die Eingabe direkt unter dem Verlauf. Die Frage und die Quellen stehen in der Lesehilfe. Bei schmalem Fenster lässt sie sich oben aufklappen. Mit `/` den Versuch unterbrechen, etwa für `hint 1`. Mit Esc zurück zur Eingabe, mit F2 direkt dorthin. Die Kursvorschau wartet auch nach einer Unterbrechung auf `ändern` oder `senden`.
 
 **Nach jeder Station die Rollen tauschen.** Eine Person bedient das Pult. Die zweite sucht in den Daten eine Stelle, an der der Vorschlag scheitern könnte. Im Dreierteam zeichnet die dritte den Weg oder hält den Befund fest. Die Person am Hebel erklärt vor der Fahrt, was sie im Heckbild erwartet.
 
@@ -31,7 +33,7 @@
 | 70–75 | Puffer und Riffaufnahme | Was ändert sich im Vergleich zum ersten Bild? |
 | 75–82 | Lösungswege und beide Anzeigen | Welches Gerät liefert welche Angabe? |
 | 82–87 | Einzelauftrag | Gelingt die Übertragung auf die neue Lage? |
-| 87–90 | Auf Wunsch Logbuch speichern, Stand beim Teamwechsel löschen | Sind die Notizen des vorigen Teams verborgen? |
+| 87–90 | Auf Wunsch Bordbuch speichern, Stand beim Teamwechsel löschen | Sind die Notizen des vorigen Teams verborgen? |
 
 ## Papierfassung und Ausfall während der Fahrt
 
@@ -39,15 +41,15 @@ Zu Beginn nur die erste Etappe verteilen. Frühere Blätter bleiben beim Team. J
 
 | Freigabe | Paket und Druckseiten | Handgriff und Übergang |
 |---|---|---|
-| Start | [01](etappen/01_SOMA.zip) · S. 1–5 | Einstieg, Glossar, freiwilliges Logbuch, Bordschreiber und Streifen. Nach der Zuordnung nur die Tiefenzeile abdecken und den nächsten Empfang auflegen. Erst jetzt Jonas Reaktion vorlesen. |
+| Start | [01](etappen/01_SOMA.zip) · S. 1–5 | Einstieg, Glossar, freiwilliges Bordbuch, Bordschreiber und Streifen. Nach der Zuordnung nur die Tiefenzeile abdecken und den nächsten Empfang auflegen. Erst jetzt Jonas Reaktion vorlesen. |
 | Tiefe bestätigt | [02](etappen/02_SOMA.zip) · S. 6 und 7 | Bild- und Filmkarte getrennt reichen. Nach jedem Treffer nur den zugehörigen Übergang aus [Karten.md](Karten.md) lesen. Das Team notiert Bild 18 und den Befund der jeweiligen Karte. |
-| Beide Bilder vorhanden | [03](etappen/03_SOMA.zip) · S. 8 und 9 | Einmal „Die Hand am Hebel“ lesen und beide Bilder vergleichen. Die HTML- und CSS-Teile ausschneiden, legen und prüfen. |
+| Beide Bilder vorhanden | [03](etappen/03_SOMA.zip) · S. 8 und 9 | Die beiden gestrichelten Kästen vorab abtrennen. Nach Jonas abgebrochenem Satz pausieren. Erst dann „Zweiter Blick“ ausgeben, die Quellen auf Nachfrage. Auf dem Bildschirm sind beide Teile einzeln aufklappbar. |
 | Anzeige repariert | [04](etappen/04_SOMA.zip) · S. 10 | Nur die Fragezeichen ergänzen. Zeile 4 und ihren Hexwert einreichen. |
 | Kennung bestätigt | [05](etappen/05_SOMA.zip) · S. 11 und 12 | Seitenansicht, Meldungen, Bootsschablone und Torleiste. Die acht Lampen auf durchscheinendes Papier übertragen. Adresse, Bildzeichen, Schub und Echo gemeinsam prüfen. |
-| Gitter passiert | S. 19 und 20 aus der Reserve | Die Rückkehr vorlesen. Die drei Bilder bis zum Öffnen der Aufnahme abdecken. Danach die Auswertung und den Einzelauftrag geben. |
+| Gitter passiert | S. 19 und 20 aus der Reserve | S. 19 an den Linien schneiden. Erst die Ausfahrt, dann das Auftauchen vorlesen. Auf Wunsch die drei Filmstreifen einzeln ausgeben. Nach dem Telefonat Zeit lassen. S. 20 für die Auswertung. |
 | Bei Zeitnot | S. 21, nur für die Lehrkraft | Die fehlenden Befunde einzeln ausschneiden. |
 
-**Webwerkstatt auf Papier.** Das Team legt zwei Elemente, zwei Klassen, Selektor und Eigenschaft. Für jede Probe die Überschrift groß und den Absatz normal zeigen. Ein Selektor mit Punkt trifft alle Elemente der Klasse, sonst gilt der Elementtyp. Bei Treffern die gewählte Eigenschaft mit „Schrift orange“ oder „Fläche orange“ markieren. Sonst bleiben die Schrift weiß und die Fläche dunkel. Die Gruppe darf beliebig oft umlegen. Erst beim ausdrücklichen Abgeben entscheiden.
+**Webwerkstatt auf Papier.** Das Team legt zwei Elemente, zwei Klassen, Selektor und Eigenschaft. Für jede Probe die Überschrift groß und den Absatz normal zeigen. Ein Selektor mit Punkt trifft alle Elemente der Klasse, sonst gilt der Elementtyp. Bei Treffern die gewählte Eigenschaft mit „Schrift orange“ oder „Fläche orange“ markieren. Sonst bleiben die Schrift weiß und die Fläche dunkel. Sobald nur HECK SW eine Hauptüberschrift hat, Jonas Reaktion aus [Karten.md](Karten.md) lesen. Die Gruppe darf beliebig oft umlegen. Erst beim Abgeben prüfen und dann die Bilder mitsamt den Beschriftungen vertauschen.
 
 **Wechsel auf Papier.** Unter **Funde** die Freigaben ablesen. Die bis dahin verfügbaren Blätter ausgeben und bestätigte Befunde eintragen. Ist nur eine Aufgabe aus Etappe 02 gelöst, bleibt die andere offen. Bei einem Ladefehler den Spielordner vervollständigen und **Erneut laden** wählen. Bei gesperrtem Speicher den Tab offen lassen und die Notizen vor dem Schließen sichern.
 
@@ -70,7 +72,9 @@ Zu Beginn nur die erste Etappe verteilen. Frühere Blätter bleiben beim Team. J
 
 > Deckt die Überschriften der Lotsenmeldung ab. Was wisst ihr jetzt noch über die beiden Zahlen 76? Legt die Überschriften wieder dazu. Welche davon würdet ihr in Metern angeben?
 
-Zuerst die Gruppen erklären lassen. Danach in der Bilanz **Beide Anzeigen vergleichen** öffnen. Zwei Teams können Spiegelung und Spaltensummen gegenüberstellen. Woran erkennt man, dass der Lichtpunkt im Kreis zum Riff gehört? Welcher Punkt bleibt unverändert?
+Zuerst die Gruppen erklären lassen. Danach mit `bilanz` die beiden Anzeigen vergleichen. Zwei Teams können Spiegelung und Spaltensummen gegenüberstellen. Woran erkennt man, dass der Lichtpunkt im Kreis zum Riff gehört? Welcher Punkt bleibt unverändert?
+
+> Ida möchte wissen, warum Jona nach rechts gesteuert hat. Zeigt ihr zwei Stellen am Pult, die das erklären.
 
 Für den freiwilligen Bericht zählen zwei überprüfbare Fundstellen, die daraus abgeleitete Entscheidung und eine Grenze der Deutung. Die Software beurteilt keinen Freitext.
 

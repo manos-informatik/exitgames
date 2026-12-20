@@ -16,7 +16,7 @@ while(done.length<sheets.length){
   done.push(...next)
   stages.push(next)
 }
-const images=illustrations()
+const images={...illustrations(),sonne:surface()}
 const temp=mkdtempSync(join(tmpdir(),'soma-'))
 try{
   const path=join(temp,'karten.json')
@@ -31,7 +31,7 @@ const pack=(name,data)=>{
   writeFileSync('dist/daten/'+key+'.js','Bord.content["'+key+'"]='+JSON.stringify(data)+'\n')
   return key
 }
-const scenes=[['riff1','fels','plan'],['blick','sand'],['archiv','karte'],['tafel'],['bojen','tor'],['tang','riff2','riff3']]
+const scenes=[['riff1','fels','plan'],['blick','sand'],['archiv','karte'],['tafel'],['bojen','tor'],['tang','sonne','riff2','riff3']]
 for(const [n,{success,...rest}] of sheets.entries()){
   const id=n+1
   const labels=Object.fromEntries(scenes[n].map(k=>[k,captions[k]]))
@@ -41,7 +41,6 @@ const initial={intro,short,received,exercise,glossary,files,content:{},labels:{r
 writeFileSync('dist/bord.js','globalThis.Bord='+JSON.stringify(initial)+'\n')
 for(const [key,image] of Object.entries(images))writeFileSync('dist/'+key+'.svg',image)
 writeFileSync('dist/meer.svg',sea())
-writeFileSync('dist/sonne.svg',surface())
 writeFileSync('dist/soma.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 9" fill="#edfff8" shape-rendering="crispEdges">
 <path d="M1 0h9v2H3v1h6v1h1v4H9v1H0V7h7V6H1V5H0V1h1Z"/>
 <path fill-rule="evenodd" d="M13 0h8v1h1v7h-1v1h-8V8h-1V1h1Zm2 2v5h4V2Z"/>

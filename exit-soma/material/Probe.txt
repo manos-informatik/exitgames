@@ -1,1 +1,2 @@
-Decklampe AN · Motor AUS
+Decklampe AN
+Motor     AUS

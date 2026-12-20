@@ -166,14 +166,11 @@ function raster(box,c,update){
     if(document.activeElement!==hex)hex.value=draft.hex
   }
 }
-function drive(box,c,update){
+function drive(box,c){
   const data=storage(c)
   const bar=el('div','','storage'),choices=actions(el('span','Vorschau'))
-  const buttons=data.films.map(f=>button(f.name,()=>{
-    const draft=filmFields($('cmd').value)
-    update((f.name+' '+draft.size).trim())
-  }))
-  choices.append(...buttons,button('Ohne Film',()=>update('')))
+  const buttons=data.films.map(f=>button(f.name,'vorschau '+f.name))
+  choices.append(...buttons,button('Ohne Film','vorschau aus'))
   box.append(choices,bar,el('small','Ausschnitt am Laufwerksende · der belegte Bereich ist verkürzt.'))
   return raw=>{
     const current=data.films.find(f=>f.name===filmFields(raw).name)
@@ -188,7 +185,7 @@ function drive(box,c,update){
     }
   }
 }
-function courseForm(box,c,s,update,save){
+function courseForm(box,c,s,update,choose){
   const list=table(c.tables[0],(td,v,r,col,tr)=>{
     const row=c.tables[0].rows[r]
     if(col){
@@ -198,21 +195,26 @@ function courseForm(box,c,s,update,save){
     const radio=input('Boje '+address(row)+', Torleiste innen '+row[2]+', Seite ASCII '+row[3])
     radio.type='radio';radio.name='address';radio.value=address(row)
     radio.checked=radio.value===s.address
-    radio.onchange=()=>{s.address=radio.value;save()}
+    radio.onchange=()=>choose(row)
     tr.onclick=()=>{if(!radio.checked)radio.click();radio.focus()}
     td.prepend(radio)
   })
   list.classList.add('signals')
+  const near=el('div',Bord.received,'near')
   const sign=select('Bildzeichen',['L','R'],send),lever=select('Hebel',['links','rechts'],send),echo=input('Echo',4)
   echo.oninput=send
   function send(){update([(sign.value||'?'),(lever.value||'?'),echo.value].join(' ').trim())}
-  box.append(list,actions(label('Bildzeichen',sign),label('Hebel',lever),label('Echo',echo)))
+  box.append(near,list,actions(label('Bildzeichen',sign),label('Hebel',lever),label('Echo',echo)))
   return raw=>{
+    near.classList.toggle('sample',!!s.address)
+    list.querySelectorAll('input').forEach(radio=>{
+      radio.checked=radio.value===s.address
+      radio.closest('tr').lastChild.classList.toggle('sample',radio.checked)
+    })
     const v=courseFields(raw)
     sign.value=v.sign;lever.value=v.lever
     if(document.activeElement!==echo)echo.value=v.hex
-    const caption=document.querySelector('main .arrow')
-    if(caption)drawArrow(caption,v.lever)
+    for(const caption of document.querySelectorAll('#work .arrow,#panel .arrow'))drawArrow(caption,v.lever)
   }
 }
 function arrow(lever){

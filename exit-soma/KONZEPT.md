@@ -6,13 +6,13 @@ SOMA hat das Riff bereits gefilmt und ist auf dem Rückweg. Der Bug zeigt zum ge
 
 SOMA kann seitwärts fahren und rückwärts aus der Höhle. Zum Wenden ist es zu eng. Jona bleibt oben auf dem Forschungsschiff am Fahrhebel. Beim Stoß fällt der Rechner für die Hauptanzeige aus. Damit fehlen am Steuerstand auch die Beschriftungen der Messwerte. Das letzte Bugbild friert ein. Am Ersatzpult kommen die Rohdaten weiter an. Sobald die Tiefe bestätigt ist, kann Jona die automatische Tiefenhaltung einschalten und die zweite Kamera aufrufen.
 
-Vom Riff hat SOMA bisher nur ein Vorschaubild ans Schiff geschickt. Der ganze Film liegt auf dem Arbeitslaufwerk des Boots. Das Ersatzpult kann auf dieses Laufwerk und die Rohdaten zugreifen. Den Vergleichsfilm vom letzten Sommer muss es erst aus dem Kartenarchiv an Bord laden. Auf ihm sind die Pfosten am Tor gut zu erkennen. Heute verdeckt aufgewirbelter Sand den Blick auf die Gitter.
+Ida hat das Riff kurz live gesehen. Als die Übertragung abbricht, bleibt ein einziges gespeichertes Foto. Darauf markiert sie den Lichtpunkt. Der ganze Film liegt auf dem Arbeitslaufwerk des Boots. Das Ersatzpult kann auf dieses Laufwerk und die Rohdaten zugreifen. Für die ganze Nachtaufnahme ist die Verbindung zu langsam. Den kurzen Vergleichsfilm vom letzten Sommer lädt das Team aus dem Schiffsarchiv auf das Boot. Dort kann der Bordcomputer ihn mit Karte und Sonarbild abgleichen. Auf ihm sind die Pfosten am Tor gut zu erkennen. Heute verdeckt aufgewirbelter Sand den Blick auf die Gitter.
 
 **Die 76 hat zwei Quellen.** Der Tiefenmesser liefert beim Halt 76 m. Daneben zeigt das kleine Empfangsfenster bei jedem neuen Nahsignal nur dessen letztes Feld. Auch dort steht 76. Die Nahantenne liest die Boje unmittelbar vor der Heckkamera. Im gemeinsamen Speicher stehen dagegen die vollständigen Meldungen mehrerer Bojen. Welche davon zur Nahantenne gehört, lässt sich erst mit Tiefe und Leuchtbild bestimmen. Die letzte Zahl steht für ein Zeichen.
 
 Der Plan der Messstation zeigt zwei Paare von Durchlässen, eines bei SOMA und eines in der Nachbarhöhle. Die Bojen an einem Ort tragen dieselbe Kennung. Je eine Boje überwacht die Durchfahrt auf 72 m und auf 76 m. Ein Hindernis kann unten den Weg versperren, während oben Platz ist. Auf jeder Höhe hat das Tor eine eigene Leiste mit acht Lampen. Die Seitenansicht erscheint nach der Rekonstruktion des Leuchtbilds.
 
-Jona hält die freie Durchfahrt im Archiv zunächst für eine aktuelle Beobachtung. Die zweite Wolke, das Datum und die Kennungen der Bilder geben der Gruppe Anlass, diese Vermutung zu überprüfen. Der erste helle Punkt am Riff kann noch ein defekter Bildpunkt sein. Erst die Bilderfolge an Deck zeigt den Unterschied. Der Punkt oben rechts bleibt an seinem Ort. Die Leuchtspur auf dem Riff wächst über Idas Kreis hinaus.
+Jona hält die freie Durchfahrt im Archiv zunächst für eine aktuelle Beobachtung. Die wiederkehrende Wolke, das Datum und die Kennungen der Bilder geben der Gruppe Anlass, diese Vermutung zu überprüfen. Erst beim Passieren des Gitters sehen alle den Felsblock auf der vermeintlich freien Seite. An Deck lässt das zweite Filmbild kurz vermuten, dass der Lichtpunkt gewandert ist. Erst die Bilderfolge an Deck zeigt den Unterschied. Der Punkt oben rechts bleibt an seinem Ort. Die Leuchtspur auf dem Riff wächst über Idas Kreis hinaus.
 
 ## Unterrichtsbezug
 
@@ -51,7 +51,7 @@ Nach dem Tiefentest entscheidet das Team, ob es zuerst die Kamera oder das Karte
 
 Die [Karten im Wortlaut](lehrkraft/Karten.md) enthalten die Tabellen, die vier Hilfen und die Dialoge. Die folgenden Gegenproben eignen sich für das gemeinsame Gespräch.
 
-### 1 · Zwei Anzeigen
+### 1 · Zweiter Halt
 
 **Fahrt nachzeichnen.** Unter Bild 14 steht 72. Mit Schub, Halt, Schub und Halt folgt `72 74 74 76 76`. Nur C stimmt bei jedem Bild. Gebt `C 76 m` ein.
 
@@ -59,7 +59,7 @@ Die [Karten im Wortlaut](lehrkraft/Karten.md) enthalten die Tabellen, die vier H
 
 Der Schalter verdeckt die Kopie am Ersatzpult. Die Tiefenhaltung bleibt aktiv. Das Nahfenster zeigt selbst bei verdeckter Tiefe eine weitere 76. Bild 18 ist das Bild vom zweiten Halt.
 
-### 2 · Das letzte Standbild
+### 2 · Das letzte Bordbild
 
 **ASCII-Tafel.** Nur die Zeile mit Bild 18 und Quelle Bord zählt. `72 69 67 75` ergibt HECK und `83 87` ergibt SW. Die vollständige Antwort lautet `HECK SW`.
 

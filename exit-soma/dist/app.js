@@ -3,26 +3,20 @@
 const {ids,available,fresh,valid,judge,clean,facts,courseFields,address}=Soma
 const {$,el,button,actions,figure,label,input,table,lookup,cameras,web,raster,drive,courseForm,plan}=Pult
 const {intro,exercise,glossary,files,received}=Bord
-const main=$('main'),modal=$('modal'),body=$('body')
+const main=$('main')
 const key='soma:'+location.pathname.replace(/index\.html$/,'')
 const cards={0:exercise},replies={},labels={...Bord.labels}
-const commands=/^(help|hilfe|hint|open|status|daten|tools|log|bericht|export|reset|clear|get|weiter|start|settings|tutorial|prolog|bilanz|home|ascii|hex|plan|quelle|befehl|film|resume)$/i
-let s=fresh(),blocked=false,legacy=null,busy=true,previousFocus,mode='',screen='home'
-let entries={},histories={},draw=()=>{},practice='',lamp=false,hidden=false
 const active=()=>screen==='tutorial'?0:s.active
 const solved=i=>s.done.includes(i)
 const openIds=()=>available(s.done)
-const num=i=>String(i).padStart(2,'0')
-const state=()=>s.panes[s.active]??={}
 const ctx=()=>({...facts(cards,s.answers),address:s.address})
 const draft=()=>active()?(s.drafts[s.active]??cards[s.active].initial??''):practice
-const title=i=>(solved(i)?'✓ ':'')+num(i)+' · '+cards[i].name
 const history=()=>histories[active()]??={values:[],pos:0,back:''}
 
 function warning(){
   $('warning').textContent=legacy?
     (legacy.version===1?'Spielstand der SOMA-Erstausgabe (Version 1). Die Aufgaben haben sich geändert.':'Unbekannter oder beschädigter Spielstand.')+' Die bisherigen Daten bleiben bis zur Bestätigung geschützt.':
-    blocked?'Euer Stand bleibt nur in diesem Tab. Speichert das Logbuch, bevor ihr ihn schließt.':''
+    blocked?'Euer Stand bleibt nur in diesem Tab. Ladet das Bordbuch herunter, bevor ihr ihn schließt.':''
 }
 function save(){
   if(!legacy)try{localStorage.setItem(key,JSON.stringify(s));blocked=false}catch{blocked=true}
@@ -70,538 +64,524 @@ async function boot(){
     if(saved.done.every(id=>{
       const result=judge(id,saved.answers[id],cards[id],{...context,address})
       return result.ok && result.value===saved.answers[id]
-    }))s=saved
+    }))s={...fresh(),...saved}
     else legacy=saved
   }
   busy=false
-  render()
-  if(!s.started && s.prolog!==null)prolog(s.prolog)
+  home()
 }
 
-function dialog(title,content,kind='info'){
-  if(!modal.open)previousFocus=document.activeElement
-  mode=kind
-  $('heading').textContent=title
-  body.replaceChildren(content)
-  modal.showModal()
-  modal.scrollTop=0
-  $('close').focus()
+let s=fresh(),blocked=false,legacy=null,busy=true,screen='home'
+let histories={},practice='',lamp=false,draw=()=>{},resetting=false,interruption=null
+let scroll,out,work,cmd,rail,editor,reading=false,anchor,tool='',toolArg=''
+let radio,provisional=null
+const small=matchMedia('(max-width: 990px), (max-height: 540px)')
+const playing=()=>screen==='play'
+const workshop=()=>screen==='tutorial'||playing()&&s.view==='play'&&!s.scene&&(!solved(s.active)||s.replay)
+const both=()=>solved(2)&&solved(3)
+const names=['funk','tiefe','kamera','archiv','pult','tafel','lotse']
+const prefix=()=> 'soma:/'+(playing()&&['pair','second'].includes(s.scene)?'pult':playing()&&s.view!=='play'?'deck':names[active()])+'>'
+const controls='Enter sendet · ↑ ↓ Versuche · F2 Eingabe · / Befehl · Esc zurück'
+const commands='help hilfe hint open status daten tools log bericht export reset clear get weiter start settings tutorial prolog bilanz home ascii hex plan quelle befehl film resume anzeigen vorschau boje ändern senden zurück neu undo begriffe glossar ansicht funk'.split(' ')
+const focus=()=>cmd?.focus({preventScroll:true})
+const add=(...nodes)=>out.append(...nodes)
+const signal=t=>add(el('p',t,'reception'))
+const story=t=>add(el('p',t,'narrative'))
+const error=t=>add(el('p',t,'error'))
+function art(pic){
+  const fig=figure(pic,labels[pic])
+  if(['riff1','riff2','riff3','tang','sonne','fels'].includes(pic))fig.className='illustration'
+  add(fig)
 }
-function close(){
-  if(!modal.open)return
-  if(mode==='prolog')s.prolog=null
-  if(['pair','course','compare'].includes(mode))s.scene=null
-  mode=''
-  modal.close()
-  body.replaceChildren()
-  save()
-  if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true})
-  else $('cmd')?.focus({preventScroll:true})
-}
-$('close').onclick=close
-modal.oncancel=e=>{e.preventDefault();close()}
-function heading(text){
-  const h=el('h1',text)
-  h.tabIndex=-1
-  return h
-}
-function reception(n=3){
-  const out=el('div','','reception')
-  for(let i=0;i<Math.min(n,4);i++)out.append(el('div',received))
-  if(n>3)out.lastChild.append(' · neu '+(n-3))
-  return out
-}
-function prolog(n=0){
-  s.prolog=n
-  const scene=intro[n]
-  dialog(scene.title+' · '+(n+1)+' / '+intro.length,figure(scene.pic,labels[scene.pic]),'prolog')
-  body.append(el('p',scene.text,'narrative'))
-  if(n===1)body.append(reception())
-  body.append(actions(...(n?[button('← Zurück',()=>prolog(n-1))]:[]),
-    n<intro.length-1?button('Weiter →',()=>prolog(n+1),'primary'):
-      button(s.started?'Zurück':'Ans Pult',()=>{close();if(!s.started)start(false)},'primary')))
-  save()
-}
-function start(direct=true){
-  if(legacy)return resetDialog()
-  if(!s.started){
-    s.started=true
-    if(direct)s.scene='short'
-  }
-  screen=s.view
-  render()
-  save()
-  if(s.prolog!==null)prolog(s.prolog)
-  else if(s.scene==='compare')compare()
-  else if(s.scene==='pair')pair()
-  else if(s.scene==='course')reviewCourse()
-}
-function render(){
-  observer?.disconnect()
-  window.onresize=null
+const reception=()=>signal(Array(3).fill(received).join('\n'))
+const echo=t=>add(el('div',prefix()+' '+t,'echo'))
+const node=(tag,id)=>Object.assign(el(tag),{id})
+const pictureName=i=>['','plan','blick','archiv','tafel','bojen','tang'][i]
+function look(){
   document.documentElement.className=[s.large?'big':'',s.contrast?'high':'',s.quiet?'quiet':''].join(' ')
-  const playing=screen==='play',home=screen==='home',test=screen==='tutorial'
-  document.body.className=home?'home':playing||test?'play':'end'
-  $('menu').replaceChildren()
-  if(!home&&!test){
-    $('menu').append(el('span',(solved(6)?'An Deck':s.active===6?'Messstation':'Ersatzpult')+' · '+s.done.length+' von 6 gelöst','location'),
-      button('Funde','status'),button('Logbuch','log'))
-    if(solved(6))$('menu').append(button('Bilanz','bilanz'))
-  }
-  $('menu').append(button('Ansicht','settings'))
-  if(home||screen==='end')hero(home)
-  else if(screen==='film')film()
-  else if(screen==='balance')balance()
-  else workspace()
-  window.scrollTo(0,0)
-  warning()
 }
-function hero(home){
-  const section=el('section','','hero')
-  section.append(el('div',home?'Informatik · Exitgame':'Mission erfüllt · An Deck','label'))
-  if(home){
-    const logo=el('img',undefined,'wordmark')
-    logo.src='soma.svg';logo.alt='SOMA'
-    section.append(logo,heading('Das Signal aus der Tiefe'),
-      el('p','Der Rückweg ist verschüttet. Auf dem Schiff kommt von SOMA immer wieder dieselbe Zahl an. 76. Jona braucht euch am zweiten Pult.'))
-    if(legacy)section.append(actions(button('Alte Notizen speichern','export'),button('Neues Team','reset')))
-    else if(s.started)section.append(actions(button('Weiterspielen · Station '+num(s.active),'resume','primary'),button('Neues Team','reset')))
-    else section.append(actions(button('Tauchgang beginnen','prolog','primary'),button('Direkt ans Pult','start')))
-    if(!legacy)section.append(actions(button('Funkprobe','tutorial'),el('span','Eingabe ausprobieren','muted')))
-  }else{
-    section.append(heading('SOMA ist frei!'),figure('tang',labels.tang),el('p',replies[6].text,'narrative'),
-      actions(button('Riffaufnahme öffnen','film','primary'),button('Bilanz ansehen','bilanz'),button('Zur Konsole','open 6')))
-  }
-  const footer=el('footer','','status')
-  footer.append(el('b',home?'Forschungsschiff':'SOMA · geborgen'),el('span','Klasse 7　 /　 2–3 Personen　 /　 90 Min.'))
-  main.replaceChildren(section,footer)
-  if(!home)section.querySelector('h1').focus({preventScroll:true})
+function home(){
+  screen='home'
+  resetting=false
+  interruption=null
+  cmd=null
+  look();warning()
+  document.body.className='home'
+  $('menu').replaceChildren(button('Ansicht','settings'))
+  const hero=el('section','','hero')
+  hero.append(el('div','Forschungsschiff / Ersatzpult','label'),Pult.picture('soma','SOMA','wordmark'),
+    el('h1','Das Signal aus der Tiefe'),el('pre',Array(3).fill(received).join('\n'),'beacon'))
+  const ongoing=s.started||s.prolog!==null
+  if(legacy)hero.append(actions(button('Bordbuch retten','export'),button('Neues Team','reset')))
+  else hero.append(ongoing?actions(button('Weiterspielen','resume','primary'),button('Neues Team','reset')):
+      actions(button('Tauchgang beginnen','prolog','primary'),button('Direkt ans Pult','start')),
+    actions(button('Funkprobe','tutorial','plain')))
+  main.replaceChildren(hero)
 }
-function film(){
-  const section=el('section','','ending'),n=s.frame,pic='riff'+(n+1)
-  const story=replies[6].frames[n]
-  section.append(heading('Riffaufnahme · '+(n+1)+' / 3'),figure(pic,labels[pic]),el('p',story,'narrative'),
-    actions(...(n?[button('← Zurück',()=>{s.frame--;render();save()})]:[]),
-      n<2?button('Nächstes Bild →',()=>{s.frame++;render();save()},'primary'):button('Zur Bilanz','bilanz','primary')))
-  main.replaceChildren(section)
-  section.querySelector('h1').focus({preventScroll:true})
-}
-function fact(i){
-  const [source,observation,effect]=replies[i].fact
-  return actions(button(source+' ↗','quelle '+i),el('b',observation),el('span',effect))
-}
-function balance(){
-  const section=el('section','','ending')
-  section.append(heading('Bilanz · Zurück an Deck'),el('p','Woher kamen die beiden Anzeigen mit der 76? Erklärt es einander.'))
-  const details=el('details')
-  details.append(el('summary','Beide Anzeigen vergleichen'),table({title:'Am Ersatzpult',heads:['Quelle','Feld','Wert','Bedeutung'],rows:replies[6].balance}))
-  section.append(details,...ids.map(fact),el('p',replies[6].report),
-    actions(button('Bericht','bericht'),button('Logbuch speichern','export'),button('Riffaufnahme öffnen','film'),button('Zur Konsole','open 6')))
-  main.replaceChildren(section)
-}
-function navigation(id){
-  const track=el('nav','','track')
-  track.setAttribute('aria-label','Stationen')
-  if(!id){track.append(el('b','Funkprobe · Übungsgerät'),button(s.started?'Zur Mission':'Zum Start',s.started?'resume':'home'));return track}
-  for(const i of ids){
-    if(openIds().includes(i)){
-      const b=button(title(i),'open '+i,solved(i)?'done':'')
-      if(i===id)b.setAttribute('aria-current','true')
-      track.append(b)
-    }else{
-      const lock=el('span',num(i),'lock')
-      lock.setAttribute('aria-label','Station '+i+' gesperrt')
-      track.append(lock)
-    }
-  }
-  return track
-}
-function tools(id){
-  const bar=actions(button('Hinweise','hint'),button('Begriffe','tools'),button('Bedienung','help'),button('Befehl','befehl'))
-  if(id===2||id===6)bar.prepend(button('ASCII-Tafel','ascii'))
-  if(id===5||id===6)bar.prepend(button('Hex-Tafel','hex'))
-  if(id>=2)bar.prepend(button('Bauplan','plan'))
-  bar.append(button('Daten als Text speichern','get'))
-  bar.classList.add('tools')
-  return bar
-}
-function found(){
-  const bar=actions(),f=ctx()
-  bar.classList.add('found')
-  for(const [i,text] of [[1,'Tiefe '+f.depth+' · Bild '+f.frame],[2,'Kamera '+f.live],[3,solved(3)?replies[3].fact[1]:''],[5,'Boje '+f.buoy]])
-    if(solved(i))bar.append(button(text+' ↗','quelle '+i))
-  return bar
-}
-function data(box,c,id,full=false){
-  if(!id){box.append(el('h2','Testkarte'),el('b',c.data));return}
-  if(full)for(const t of c.tables||[])box.append(table(t))
-  if(c.probe)box.append(el('b','Werftprobe · '+c.probe,'mono'))
-  for(const note of c.notes){
-    if(id===6&&!full)break
-    box.append(el('p',note))
-  }
-  if(c.ascii&&(full||id===2))box.append(lookup(c,'ascii'))
-  if(c.hex&&(full||id===5))box.append(lookup(c,'hex'))
-}
-function fold(box,key,title,make){
-  const d=el('details')
-  d.append(el('summary',title))
-  make(d)
-  const p=state()
-  d.open=!!p[key]
-  d.ontoggle=()=>{p[key]=d.open;save()}
-  box.append(d)
-}
-function source(i){
-  if(!openIds().includes(i))return
-  const c=cards[i]
-  dialog(c.title,el('p',solved(i)?replies[i].fact.join(' · '):c.goal))
-  if(i===4)web(body,c,labels,()=>{},true,solved(4))(s.answers[4]||c.initial)
-  data(body,c,i,true)
-  if(i===3&&solved(3))body.append(figure('archiv',labels.archiv))
-  body.append(actions(button('Station öffnen','open '+i)))
-}
-function chart(box){
-  const key=solved(2)?'blick':'plan'
-  box.append(figure(key,labels[key]))
-  if(solved(3))box.append(figure('karte',labels.karte))
-  if(solved(5))box.append(figure('bojen',labels.bojen))
-}
-function nextButtons(){
-  if(solved(6))return actions(button('Riffaufnahme öffnen','film'),button('Zur Bilanz','bilanz'))
-  return actions(...openIds().filter(i=>!solved(i)).map(i=>button(({2:'Kamera prüfen',3:'Kartenarchiv öffnen'})[i]||cards[i].name+' →','open '+i)))
-}
-function depth(box){
-  const line=el('div','','depth'),output=el('div')
-  const toggle=button('',()=>{
-    hidden=!hidden
-    if(hidden){
-      s.received=Math.min(999999,s.received+1)
-      s.compared=true
-      main.querySelector('.confirmed p').textContent=replies[1].text
-      message(replies[1].text,'success')
-    }
-    refresh()
-    save()
+
+function terminal(mode){
+  screen=mode
+  resetting=false
+  interruption=null
+  reading=false
+  radio=null
+  tool=''
+  document.body.className='play'
+  const toggle=button('Lesehilfe','tools')
+  toggle.id='toggle'
+  $('menu').replaceChildren(el('span','Forschungsschiff / Ersatzpult','location'),toggle,button('Ansicht','settings'))
+  const left=node('section','terminal')
+  scroll=node('div','scroll')
+  scroll.tabIndex=0
+  scroll.setAttribute('aria-label','Terminalverlauf')
+  const more=button('Neue Meldung ↓',()=>{
+    if(anchor)jump(anchor)
+    else scroll.scrollTop+=scroll.clientHeight*.85
+    focus()
   })
-  function refresh(){
-    toggle.textContent=hidden?'Tiefenanzeige einblenden':'Tiefenanzeige ausblenden'
-    toggle.setAttribute('aria-pressed',String(hidden))
-    line.textContent=hidden?'Anzeige aus · Tiefenhaltung an':'Tiefenmesser '+s.answers[1].replace(' ',' · ')+' m'
-    output.replaceChildren(reception(s.received))
+  more.id='more';more.hidden=true
+  left.append(actions(el('h1','Bordterminal','label'),more),scroll)
+  out=node('div','history');out.setAttribute('role','log')
+  work=node('div','work')
+  scroll.append(out,work)
+  const form=node('form','commandLine')
+  cmd=input('Eingabe');cmd.id='cmd'
+  const submit=el('button','Enter','primary')
+  form.append(node('b','prefix'),cmd,submit)
+  form.onsubmit=e=>{e.preventDefault();run(cmd.value,true)}
+  cmd.oninput=typing
+  cmd.onkeydown=keys
+  editor=node('div','editor');editor.hidden=true
+  left.append(form,editor,node('div','quick'))
+  rail=node('aside','rail')
+  rail.setAttribute('aria-label','Lesehilfe')
+  main.replaceChildren(left,rail)
+  scroll.onscroll=e=>{
+    if(!cmd||e.target!==scroll)return
+    if(scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<4){
+      reading=false;anchor=null
+    }else if(scroll.scrollTop<lastPosition-2)reading=true
+    lastPosition=scroll.scrollTop
+    moreButton()
   }
-  refresh()
-  box.append(line,actions(toggle),output)
+  scroll.onwheel=e=>{if(e.deltaY<0)reading=true}
+  rail.classList.toggle('expanded',!small.matches)
+  window.scrollTo(0,0)
+  lastPosition=0
+  draw=()=>{}
 }
-function compare(){
-  if(!s.compared)s.received++
-  s.compared=true
-  s.scene='compare'
-  render()
-  dialog('Zwei Anzeigen',el('p','Tiefenmesser '+s.answers[1]+' m','mono'),'compare')
-  body.append(reception(),el('p','Tiefenanzeige aus · Tiefenhaltung an','mono'),reception(s.received),el('p',replies[1].text,'narrative'),nextButtons())
-  save()
+let lastPosition=0
+function moreButton(){
+  const more=$('more')
+  more.hidden=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<4
+  more.textContent=anchor?'Neue Meldung ↓':'Weiter unten ↓'
+}
+function jump(target){
+  if(!target?.isConnected)return
+  reading=false
+  anchor=null
+  scroll.scrollTop+=target.getBoundingClientRect().top-scroll.getBoundingClientRect().top-10
+  lastPosition=scroll.scrollTop
+  moreButton()
+}
+function reveal(target,hold){
+  if(!target?.isConnected)return
+  if(hold){
+    if(!anchor?.isConnected)anchor=target
+    moreButton()
+  }else jump(target)
+}
+function introPage(i){
+  const scene=intro[i]
+  add(el('h2',scene.title))
+  art(scene.pic)
+  story(scene.text)
+  if(i===1)reception()
+}
+function startText(){
+  if(s.full)intro.forEach((_,i)=>introPage(i))
+  else{art('riff1');story(Bord.short);reception()}
+}
+function begin(full){
+  if(!full)startText()
+  s.started=true;s.full=full;s.prolog=null;s.scene=null
+  screen='play'
+  add(el('p',controls,'muted'))
+  task(1)
+}
+function task(i){
+  const c=cards[i]
+  add(el('h2',c.title))
+  if(c.directory)signal(c.directory)
+  story(c.scene)
+  radio=out.lastChild
+  if(i===0)signal(c.data)
+  if(i>0&&i<4)for(const data of c.tables)add(table(data))
+  if(c.probe)signal('Werftprobe   '+c.probe)
+  for(const note of c.notes||[])add(el('p',note,'note'))
+}
+function comparison(){
+  signal('TIEFENKOPIE   aus\n'+received)
+  story(replies[1].signal)
+  story(replies[1].choice)
+}
+function hideOnce(){
+  if(s.compared)return false
+  s.compared=true;s.hidden=true
+  if(s.scene==='compare')s.scene=null
+  comparison()
+  return true
 }
 function pair(){
   const c=cards[4]
-  dialog('Die Hand am Hebel',el('p',replies[s.done.at(-1)].text,'narrative'),'pair')
-  body.append(cameras(c,labels),el('p',c.comparison,'narrative'),actions(button('Zur Webwerkstatt','open 4','primary')))
-  save()
+  add(cameras(c,labels))
+  story(c.comparison)
 }
-function training(box){
-  const b=button(lamp?'1':'0',()=>set(!lamp),'lamp')
-  function set(v){
-    lamp=v
-    b.textContent=v?'1':'0'
-    b.setAttribute('aria-pressed',String(v))
-    b.setAttribute('aria-label','Testlampe · Wert '+b.textContent)
-    if(!lamp)message('Die Testlampe ist zurückgesetzt.')
-  }
-  b.onkeydown=e=>{if(['0','1'].includes(e.key))set(e.key==='1')}
-  b.setAttribute('aria-label','Testlampe · Wert '+b.textContent)
-  b.setAttribute('aria-pressed',String(lamp))
-  box.append(el('h2','Lampe im Raster'),el('p','Schaltet die Mitte mit der Leertaste um. Setzt die Lampe mit der Taste 0 zurück.'))
-  const row=el('div','','testgrid')
-  row.append('0',b,'0')
-  box.append(row,el('p','Mit ↑ holt ihr den letzten Versuch zurück. Ändert ihn und sendet noch einmal.'))
+function fold(){
+  if(!radio?.isConnected)return
+  radio.hidden=!radio.hidden
 }
-
-function workspace(){
-  const id=active(),c=cards[id],p=id?state():{}
-  const wrap=el('div','','workspace'),task=el('section','','task'),split=el('div','','split')
-  const left=el('section','','pane instrument'),right=el('section','','pane evidence')
-  const tabs=actions(),scene=el('p','Jona · '+c.scene,'scene'),goal=heading(c.goal)
-  tabs.classList.add('tabs')
-  task.append(scene,goal)
-  if([4,5].includes(id)){
-    const toggle=button('',()=>{p.collapsed=!p.collapsed;show();save()})
-    function show(){
-      scene.hidden=!!p.collapsed
-      toggle.textContent=scene.hidden?'Jona anzeigen':'Jona ausblenden'
-    }
-    show();task.prepend(toggle)
-  }
-  let summary
-  if(id&&s.scene==='short'&&id===1){
-    summary=el('div','','summary')
-    summary.append(figure('riff1',labels.riff1),el('p',Bord.short),button('Verstanden',()=>{s.scene=null;summary.remove();summary=null;save();$('cmd').focus()}))
-    right.append(summary)
-  }
-  const station=el('div','','row')
-  station.append(el('h2',c.title))
-  if(id>=3){
-    function selectAddress(value){
-      s.address=value
-      for(const field of left.querySelectorAll('input[name=address]'))field.checked=field.value===value
-    }
-    const reset=button('Entwurf zurücksetzen',()=>{
-      if(id===6){s.undoAddress=s.address;selectAddress('')}
-      s.undo[id]=draft()
-      setDraft(c.initial||'')
-      undo.hidden=false
-    })
-    const undo=button('Rückgängig',()=>{
-      if(id===6)selectAddress(s.undoAddress)
-      setDraft(s.undo[id]);delete s.undo[id];undo.hidden=true;save()
-    })
-    undo.hidden=!Object.hasOwn(s.undo,id)
-    station.append(actions(reset,undo))
-  }
-  left.append(station)
-  draw=()=>{}
-  if(!id){training(left);task.append(el('b',c.data,'mobileRecap'))}
-  if(id>=1&&id<=3){
-    for(const t of c.tables)left.append(table(t))
-    if(id===1){
-      if(solved(1))depth(left)
-      else left.append(reception())
-      fold(left,'map','Lage der Höhle',chart)
-    }
-    if(id===2)left.append(figure(solved(2)?'blick':'plan',labels[solved(2)?'blick':'plan']))
-    if(id===3)draw=drive(right,c,setDraft)
-  }
-  if(id===4)draw=web(left,c,labels,setDraft,false,solved(4))
-  if(id===5){
-    draw=raster(left,c,setDraft)
-    fold(right,'monitor','Repariertes Pult',box=>web(box,cards[4],labels,()=>{},true)(s.answers[4]))
-  }
-  if(id===6){
-    draw=courseForm(left,c,s,setDraft,save)
-    left.append(el('p',c.notes[0]),el('p',c.notes[1]))
-    const toggle=button('',()=>{p.cone=!p.cone;show();save()})
-    const map=el('div')
-    function show(){
-      toggle.textContent='Blick der Kamera '+(p.cone?'ausblenden':'einblenden')
-      map.replaceChildren()
-      plan(map,labels,courseFields(draft()).lever,p.cone)
-    }
-    show()
-    right.append(actions(el('h2','Lageplan'),toggle),map)
-    fold(right,'gate','Tor und Rückkanal',box=>box.append(...c.notes.slice(2,4).map(n=>el('p',n))))
-  }
-  data(right,c,id)
-  if(id===2&&solved(2))right.prepend(figure('sand',labels.sand))
-  if(id===3&&solved(3))right.prepend(figure('archiv',labels.archiv))
-  if(id===5&&solved(5))right.prepend(figure('bojen',labels.bojen))
-  if(id>=2&&id<=5)fold(right,'map','Lageplan und Belege',chart)
-  if(solved(id)){
-    const ok=el('div','','confirmed')
-    ok.append(el('p',id===1&&!s.compared?'Tiefenhaltung an. Blendet zum Vergleich die Tiefenanzeige aus.':replies[id].text,'narrative'),
-      nextButtons(),button('Gelösten Stand anzeigen',()=>solvedView(id)))
-    right.prepend(ok)
-  }
-  const panes=[task,right,left]
-  for(const [index,name] of ['Auftrag','Daten','Werkstatt'].entries()){
-    const b=button(name,()=>{p.tab=index;switchTab();save()})
-    tabs.append(b)
-    panes[index].setAttribute('aria-label',name)
-  }
-  const small=matchMedia('(max-width:1050px),(max-height:689px)')
-  const signals=left.querySelector('.reception')
-  const tables=[...left.querySelectorAll(':scope > .tablewrap')]
-  function placeContent(){
-    if(tables.length && id!==5){
-      if(small.matches && p.tab===1)right.prepend(...tables)
-      else station.after(...tables)
-    }
-    if(!summary)return
-    if(small.matches){
-      task.append(summary)
-      if(!p.tab)task.insertBefore(signals,summary)
-      else if(p.tab===1)right.append(signals)
-      else left.append(signals)
-    }else{
-      right.prepend(summary)
-      left.insertBefore(signals,left.querySelector('details'))
-    }
-  }
-  function switchTab(){
-    placeContent()
-    panes.forEach((pane,i)=>{
-      const current=i===(p.tab||0)
-      pane.classList.toggle('chosen',current)
-      tabs.children[i].setAttribute('aria-pressed',String(current))
-    })
-  }
-  switchTab()
-  for(const [i,pane] of [left,right].entries()){
-    pane.tabIndex=0
-    pane.onscroll=()=>{p['top'+i]=pane.scrollTop;overflow();if(id)save()}
-    split.append(pane)
-  }
-  const more=el('span','','more')
-  function overflow(){
-    const names=[left,right].filter(node=>node.clientHeight&&node.scrollTop+node.clientHeight+3<node.scrollHeight).map(node=>node.getAttribute('aria-label'))
-    more.textContent=names.length?'Weitere Zeilen unten · '+names.join(' / '):''
-  }
-  const bar=tools(id)
-  bar.append(more)
-  wrap.append(navigation(id))
-  if(id&&s.done.length&&id!==1)wrap.append(found())
-  wrap.append(tabs,task,bar,split,consoleBox(c,id))
-  main.replaceChildren(wrap)
-  draw(draft())
-  for(const [i,node] of [left,right].entries())node.scrollTop=p['top'+i]||0
-  window.onresize=()=>{placeContent();overflow()}
-  observePanes(split,overflow)
-  print()
-  $('cmd').focus({preventScroll:true})
+function realization(request){
+  story(cards[4].realization)
+  if(request)story(cards[4].request)
 }
-let observer
-function observePanes(split,refresh){
-  observer=new ResizeObserver(refresh)
-  observer.observe(split)
-  for(const child of split.querySelectorAll('details,figure,img'))observer.observe(child)
+function applied(parent){
+  const view=el('div','','applied')
+  web(view,cards[4],labels,null,true,true)(s.answers[4])
+  const cams=view.querySelector('.cameras')
+  cams.prepend(cams.lastElementChild)
+  parent.append(view)
 }
-function solvedView(id){
-  const box=el('div','','stack')
-  box.append(fact(id),el('p','Erster gültiger Entwurf · '+s.answers[id],'mono'))
-  if(id===4)web(box,cards[id],labels,()=>{},true)(s.answers[id])
-  if(id===5)box.append(figure('bojen',labels.bojen))
-  if(id===6)box.append(el('p',ctx().buoy+' · '+ctx().depth))
-  dialog('Gelöster Stand',box)
-}
-function consoleBox(c,id){
-  const box=el('div','','console'),form=el('form','','prompt')
-  const cmd=input('Antwort')
-  cmd.id='cmd'
-  cmd.value=draft()
-  cmd.placeholder=c.example?'z. B. '+c.example:c.format
-  cmd.onbeforeinput=()=>{
-    if(cmd.selectionStart===0 && cmd.selectionEnd===cmd.value.length)history().before=draft()
+function success(i,first){
+  const r=replies[i]
+  switch(i){
+    case 1:
+      signal('TIEFENHALTUNG   '+ctx().depth+' · Bild '+ctx().frame+'\nTIEFENKOPIE     an')
+      story(r.text)
+      break
+    case 2:
+      signal(r.text)
+      if(first){art('blick');story(r.first)}
+      break
+    case 3:
+      signal(r.text)
+      if(first)art('archiv')
+      story(r.memory)
+      if(first)story(r.first)
+      break
+    case 4:applied(out);story(r.text);break
+    case 5:signal('BOJE   '+ctx().buoy);story(r.text);art('bojen');story(r.levels);break
+    case 6:story(r.rescue);art('tang');break
   }
-  cmd.oninput=()=>setDraft(cmd.value)
-  cmd.onkeydown=historyKey
-  const send=button(({4:'Entwurf anwenden',5:'Bild übertragen',6:'Kurs ansehen'})[id]||'Senden ↵',null,'primary')
-  send.type='submit'
-  form.append(cmd,send)
-  form.onsubmit=e=>{e.preventDefault();run(cmd.value,true)}
-  const stream=el('div')
-  stream.id='stream'
-  stream.setAttribute('role','status')
-  const format=el('label',c.format+(c.example?' · z. B. '+c.example:''),'format')
-  format.htmlFor='cmd'
-  const log=button('Verlauf',()=>{
-    dialog('Meldungen',el('p','Letzte Meldung zuerst'))
-    for(const [text] of [...(entries[id]||[])].reverse())body.append(el('p',text))
-  })
-  const info=actions(format,stream,log)
-  info.classList.add('feedback')
-  const retry=button('Erneut laden',()=>run(cmd.value,true))
-  retry.id='retry';retry.hidden=true
-  info.append(retry)
-  box.append(info,form)
-  return box
+}
+function source(i){
+  const c=cards[i]
+  if(solved(i)){
+    const [where,what,detail]=replies[i].fact
+    signal(where+'   '+what+(i===3&&both()?' · 14. August, Vorjahr · '+cards[4].archive:''))
+    add(el('p',detail))
+    if(i===4)applied(out)
+    else art(pictureName(i))
+    add(button('Notiz zur Quelle','log '+i))
+  }else add(el('pre',c.data,'mono'))
+}
+function surface(){
+  art('sonne');story(replies[6].surface);signal('Riffaufnahme verfügbar')
+}
+function frame(n){
+  art('riff'+(n+1));story(replies[6].frames[n])
+}
+function balance(){
+  add(table({title:'Zweimal 76',heads:['Quelle','Stelle','Wert','Bedeutung'],rows:replies[6].balance}))
+}
+function selected(){
+  return cards[6].tables[0].rows.find(r=>address(r)===s.address)
+}
+function review(){
+  const c=cards[6],v=courseFields(draft())
+  add(table({title:'Ausgewählte Meldung',heads:c.tables[0].heads,rows:[selected()]}))
+  plan(out,labels,v.lever,true)
+  signal('Bildzeichen '+v.sign+'   ·   Echo '+v.hex)
+  story(c.ready)
+}
+// Beim Fortsetzen nur die bestätigte Geschichte aufbauen. Private und verworfene
+// Eingaben gehören weder in den Startbildschirm noch in den rekonstruierten Verlauf.
+function resume(){
+  if(!s.started){
+    terminal('intro')
+    s.prolog??=0
+    for(let i=0;i<=s.prolog;i++)introPage(i)
+    return out.querySelector('h2:last-of-type')
+  }
+  terminal('play')
+  startText()
+  let target=out.firstChild
+  const mark=()=>{target=out.lastChild}
+  for(const [index,i] of s.done.entries()){
+    mark()
+    if(i===4)realization(false)
+    success(i,index===1)
+    if(i===1&&s.compared){
+      comparison()
+      if(!s.hidden)signal('TIEFENKOPIE   '+ctx().depth+'\n'+received)
+    }
+    if(index===2){
+      mark();pair()
+      if(s.scene!=='pair')story(cards[4].again)
+    }
+    if(i===6&&s.view!=='play'&&s.scene!=='passage'){
+      mark();surface()
+      if(s.view==='film')for(let n=0;n<=s.frame;n++){mark();frame(n)}
+      if(s.view==='balance'){mark();balance()}
+    }
+  }
+  if(s.scene==='short')s.scene=null
+  if(s.scene==='course'){
+    if(selected()){mark();review()}
+    else s.scene=null
+  }
+  if(workshop()){
+    mark();task(s.active)
+    if(s.active===4&&s.marked)realization(true)
+  }
+  return target.nextSibling||target
 }
 function setDraft(value){
-  const field=$('cmd')
-  field.value=value
   if(active())s.drafts[s.active]=value
   else practice=value
+  if(!interruption)cmd.value=value
   draw(value)
-  $('retry').hidden=true
   save()
 }
-function print(){
-  const last=entries[active()]?.at(-1)
-  if(!$('stream'))return
-  $('stream').textContent=last?.[0]||'Enter sendet · ↑ letzter Versuch · F2 Eingabe'
-  $('stream').className=last?.[1]||'muted'
+function update(value){
+  interruption=null
+  setDraft(value)
+  if(active()===4){
+    const previous=out.lastChild
+    markLive(true)
+    if(previous!==out.lastChild)reveal(previous?.nextSibling||out.firstChild,reading)
+  }
+  prompt()
 }
-function message(text,cls=''){
-  const list=entries[active()]??=[]
-  list.push([text,cls])
-  if(list.length>40)list.shift()
-  print()
+function markLive(request){
+  if(s.marked||solved(4))return
+  const lines=Soma.preview(draft()),n=cards[4].names.indexOf(ctx().live)
+  if(lines[n]?.tag==='h1'&&lines[1-n].tag==='p'){
+    s.marked=true
+    realization(request)
+    save()
+  }
 }
-function historyKey(e){
-  if(e.ctrlKey||e.altKey||e.metaKey||!['ArrowUp','ArrowDown'].includes(e.key))return
+function buildWork(){
+  work.replaceChildren()
+  draw=()=>{}
+  if(!workshop())return
+  const i=active(),c=cards[i]
+  switch(i){
+    case 0:{
+      const test=button('',()=>{lamp=!lamp;paint()},'lamp')
+      function paint(){
+        test.textContent=lamp?'1 · an':'0 · aus'
+        test.setAttribute('aria-pressed',String(lamp))
+      }
+      test.onkeydown=e=>{if(['0','1'].includes(e.key)){lamp=e.key==='1';paint()}}
+      paint()
+      work.append(actions(el('span','Prüflampe · 0, 1 oder Leertaste'),test))
+      break
+    }
+    case 3:draw=drive(work,c);break
+    case 4:draw=web(work,c,labels,update);break
+    case 5:draw=raster(work,c,update);break
+    case 6:
+      draw=courseForm(work,c,s,update,row=>run('boje '+row[0]+' '+parseInt(row[1])))
+      plan(work,labels,courseFields(draft()).lever,true)
+      break
+  }
+  draw(draft())
+}
+const hints=['1','2','3','alternativ']
+const help={
+  solve:'Direkt antworten oder solve voranstellen. Mit / einen Versuch kurz unterbrechen.',
+  open:'Mit open und der Nummer aus status eine Station öffnen.',
+  quelle:'Mit quelle und einer Nummer den Beleg lesen.',status:'Erreichbare Stationen und Funde.',
+  daten:'Aktuelle Daten als Text.',get:'Daten als Textdatei herunterladen.',clear:'Nur den sichtbaren Verlauf leeren.',
+  hint:'Hinweis 1, 2, 3 oder alternativ.',begriffe:'Fachwörter zur Aufgabe.',plan:'Bauplan und Blickrichtung.',
+  ascii:'Zeichentafel.',hex:'Hexziffern.',anzeigen:'Mit anzeigen aus oder anzeigen an die Tiefenkopie schalten.',
+  vorschau:'Mit vorschau und Filmbuchstaben das Laufwerk testen.',boje:'Mit boje, Kennung und Tiefe eine Meldung wählen.',
+  ändern:'Kurs wieder bearbeiten.',senden:'Geprüften Kurs an Jona übermitteln.',
+  log:'Ins Bordbuch schreiben.',export:'Bordbuch herunterladen.',settings:'Ansicht und Teamwechsel.',
+  reset:'Neues Team. Löschen nur mit RESET JA.',tutorial:'Funkprobe.',home:'Startbild.',prolog:'Wachwechsel lesen.',
+  weiter:'Weiterlesen oder Fahrt fortsetzen.',start:'Direkt ans Pult.',film:'Riffaufnahme öffnen.',
+  bilanz:'Die beiden Anzeigen vergleichen.',bericht:'Bericht schreiben.'
+}
+function navigation(){
+  const nav=actions()
+  const go=(name,action,main=true)=>nav.append(button(name,action,main?'primary':''))
+  if(resetting){go('Abbrechen','zurück');go('Bordbuch herunterladen','export',false)}
+  else if(screen==='intro'){
+    go(s.prolog===intro.length-1?'Ans Pult':'Weiterlesen','weiter')
+    if(s.prolog)go('Zurück','zurück',false)
+    go('Direkt ans Pult','start',false)
+  }else if(!playing()){
+    if(!legacy)go(s.started?'Weiterspielen':'Tauchgang beginnen',s.started?'resume':'prolog')
+    go('Startbild','home',false)
+  }else if(s.scene==='course'){
+    go('Kurs ändern','ändern',false);go('An Jona senden','senden')
+  }else if(s.scene==='passage'||s.scene==='pair')go('Weiterlesen','weiter')
+  else if(s.view!=='play'){
+    if(s.view==='film'){
+      if(s.frame>0)go('← Voriges Bild','zurück',false)
+      if(s.frame<2)go('Nächstes Bild →','weiter')
+    }else go('Riffaufnahme öffnen','film')
+    if(s.view==='balance'||s.view==='film'&&s.frame===2){
+      go('Bilanz','bilanz',false);go('Bericht','bericht',false)
+    }
+  }else{
+    if(s.scene==='compare')go('Tiefenkopie ausblenden','anzeigen aus')
+    if(!workshop()||s.active===2||s.active===3||s.replay){
+      const next=['','','Letztes Bordbild lesen','Vergleichsfahrt suchen','Bilder beschriften','Tafel vergrößern','Lotsenfunk öffnen']
+      for(const i of openIds())if(!solved(i)&&(!workshop()||s.active!==i))
+        go(next[i]||cards[i].name,'open '+i,!s.scene||s.scene==='second')
+      if(solved(6))go('Zurück an Deck','film')
+    }
+    if(s.active===1&&s.compared&&!s.scene)
+      go(s.hidden?'Tiefenkopie einblenden':'Tiefenkopie ausblenden','anzeigen '+(s.hidden?'an':'aus'),false)
+  }
+  return nav
+}
+function railContent(){
+  const i=active(),c=cards[i],taskOpen=workshop()&&!resetting
+  const head=actions(el('h2','Lesehilfe','label'))
+  if(playing()&&s.scene!=='passage')head.append(el('span',s.done.length+' / 6','muted'))
+  rail.replaceChildren(head)
+  if(taskOpen){
+    rail.append(el('h3',c.title),el('p',c.goal,'goal'),el('p',c.format+(c.example?' · z. B. '+c.example:''),'format'))
+  }else if(playing()&&!resetting){
+    const status={course:'Kurs zur Freigabe',compare:'Tiefe gehalten',pair:'Am Hebel',second:'Am Umschalter',passage:'Durch das Gitter'}
+    rail.append(el('h3',status[s.scene]||(s.view!=='play'?'An Deck':replies[i]?.fact[0])))
+  }
+  const nav=navigation(),quick=$('quick')
+  quick.replaceChildren()
+  if(nav.childElementCount){
+    rail.append(nav)
+    if(small.matches&&!taskOpen&&screen!=='options'){
+      for(const b of nav.children)if(b.dataset.cmd!=='export')quick.append(b.cloneNode(true))
+    }
+  }
+  if(playing()&&!resetting&&s.done.length){
+    const found=actions(...s.done.map(n=>button(replies[n].fact[0]+(n===1?' · Bild '+ctx().frame:''),'quelle '+n)))
+    rail.append(el('h3','Quellen','sub'),found)
+  }
+  if(!resetting){
+    const tools=actions()
+    if(taskOpen)tools.append(button('Hinweise','hint'),button('Begriffe','begriffe'))
+    if(playing()){
+      tools.append(button('Bauplan','plan'))
+      if(c.ascii&&taskOpen)tools.append(button('ASCII','ascii'))
+      if(c.hex&&taskOpen)tools.append(button('Hex','hex'))
+    }
+    tools.append(button('Bedienung','help'))
+    rail.append(tools)
+  }
+  const panel=node('section','panel')
+  if(tool&&!resetting){
+    rail.append(panel)
+    const close=button('Schließen',()=>{tool='';railContent();focus()},'plain')
+    panel.append(actions(el('h3',({hint:'Hinweise',begriffe:'Begriffe',glossar:'Glossar',plan:'Bauplan',ascii:'ASCII',hex:'Hex',settings:'Ansicht',help:'Bedienung'})[tool]),close))
+    switch(tool){
+      case 'hint':
+        panel.append(actions(...hints.map((h,n)=>button(n===3?'Anderer Weg':'Hinweis '+h,'hint '+h))))
+        if(hints.includes(toolArg))panel.append(el('p',c.hints[hints.indexOf(toolArg)]))
+        break
+      case 'ascii':case 'hex':panel.append(lookup(c,tool));break
+      case 'plan':
+        if(i===6){
+          plan(panel,labels,courseFields(draft()).lever,true)
+          for(const note of c.notes.slice(0,4))panel.append(el('p',note))
+          panel.append(el('p','Werftprobe · '+c.probe))
+        }
+        for(const pic of ['plan',...solved(2)?['blick']:[],...solved(3)?['karte']:[],...solved(5)?['bojen']:[]])
+          panel.append(figure(pic,labels[pic]))
+        break
+      case 'begriffe':case 'glossar':
+        for(const name of tool==='glossar'?Object.keys(glossary):c.terms)panel.append(el('p',name+' · '+glossary[name]))
+        if(tool!=='glossar')panel.append(button('Alle Begriffe','glossar'))
+        break
+      case 'settings':
+        for(const [prop,name] of [['large','Große Schrift'],['contrast','Hoher Kontrast'],['quiet','Nur Instrumente']]){
+          const b=button(name,'ansicht '+prop)
+          b.setAttribute('aria-pressed',String(s[prop]))
+          panel.append(b)
+        }
+        panel.append(actions(button('Neues Team','reset'),button('Startbild','home')))
+        if(!legacy)panel.append(actions(button('Prolog','prolog'),button('Funkprobe','tutorial')))
+        break
+      case 'help':
+        panel.append(el('p',controls))
+        for(const [key,text] of Object.entries(help))if((!toolArg||key===toolArg)&&
+          (solved(6)||!['film','bilanz','bericht'].includes(key)))panel.append(el('p',key+' · '+text))
+        break
+    }
+  }
+  if(playing()&&!resetting){
+    const extra=actions(button('Bordbuch','log'),button('Funde','status'),button('Export','export'))
+    if(taskOpen&&radio?.isConnected)extra.append(button(radio.hidden?'Funk aufklappen':'Funk einklappen','funk'))
+    if(taskOpen){
+      extra.append(button('Daten','daten'),button('Textdatei','get'))
+      if(i>=3)extra.append(button('Entwurf leeren','neu'))
+      if(Object.hasOwn(s.undo,i))extra.append(button('Rückgängig','undo'))
+    }
+    if(solved(i)&&s.replay)extra.append(button('Erste Freigabe','quelle '+i))
+    if(solved(i)&&!workshop()&&!s.scene&&s.view==='play')extra.append(button('Probelauf','open '+i))
+    rail.append(extra)
+  }
+  $('toggle').setAttribute('aria-expanded',String(!small.matches||rail.classList.contains('expanded')))
+}
+function prompt(){
+  $('prefix').textContent=resetting?'reset>':interruption?'soma:/>':prefix()
+}
+function restore(){
+  const backup=interruption
+  interruption=null
+  provisional=null
+  cmd.value=resetting||!workshop()?'':draft()
+  prompt()
+  if(backup&&backup.id===active()&&backup.text===cmd.value)cmd.setSelectionRange(backup.from,backup.to)
+}
+function interrupt(){
+  if(!interruption)interruption={id:active(),text:cmd.value,from:cmd.selectionStart,to:cmd.selectionEnd}
+  cmd.value=''
+  prompt();focus()
+}
+function typing(){
+  if(interruption||resetting||!workshop())return
+  const value=cmd.value,word=value.trimStart().split(/\s/)[0].toLowerCase()
+  if(word.length===1&&commands.some(c=>c.startsWith(word)))provisional??=draft()
+  if(word.length>1&&commands.some(c=>c.startsWith(word))&&provisional!==null){
+    const keep=value
+    setDraft(provisional)
+    cmd.value=keep
+    provisional=null
+  }
+  if(word&&commands.some(c=>c===word||(!value.trim().includes(' ')&&c.startsWith(word)))&&
+     !/^[a-d]$/i.test(word))return
+  if(word.length>1)provisional=null
+  setDraft(value)
+}
+function keys(e){
+  if(e.isComposing)return
+  if(e.key==='/'&&!resetting){e.preventDefault();interrupt();return}
+  if(e.ctrlKey||e.altKey||e.metaKey||!['ArrowUp','ArrowDown'].includes(e.key)||resetting||interruption||!workshop())return
   e.preventDefault()
   const h=history()
-  if(h.pos===h.values.length)h.back=draft()
+  if(h.pos===h.values.length)h.back=cmd.value
   h.pos=Math.max(0,Math.min(h.values.length,h.pos+(e.key==='ArrowUp'?-1:1)))
   setDraft(h.values[h.pos]??h.back)
 }
-function reviewCourse(){
-  const c=cards[6],v=courseFields(draft())
-  const row=c.tables[0].rows.find(r=>address(r)===s.address)
-  if(!row||!v.complete){
-    s.scene=null
-    message(judge(6,draft(),c,ctx()).reason,'error')
-    return
-  }
-  s.scene='course'
-  dialog('Euer Kurs',table({title:'Ausgewählte Meldung',heads:c.tables[0].heads,rows:[row]}),'course')
-  body.append(actions(el('b','Bildzeichen '+v.sign),el('b','Hebel '+v.lever),el('b','Echo '+v.hex)))
-  plan(body,labels,v.lever,true)
-  body.append(actions(button('Kurs ändern',close),button('An Jona senden',()=>run(draft(),false,true),'primary')))
-  save()
-}
-async function solve(raw,confirmed){
-  const id=active(),c=cards[id]
-  if(id===6&&!confirmed)return reviewCourse()
-  const result=judge(id,raw,c,ctx())
-  if(!result.ok){
-    message(result.reason,'error')
-    $('cmd').select()
-    return
-  }
-  if(!id){message(c.success,'success');return}
-  if(solved(id)){message('Gültige Lösung. Der erste Befund bleibt im Logbuch.','success');return}
-  const done=[...s.done,id]
-  try{await prepare(done)}catch{
-    message('Die nächste Karte konnte nicht geladen werden. Euer Versuch steht noch im Feld.','error')
-    $('retry').hidden=false
-    return
-  }
-  s.done=done
-  s.answers[id]=result.value
-  s.scene=null
-  state().top1=0
-  state().tab=1
-  if(id===6){
-    s.view=screen='end'
-  }else{
-    if(id===1)state().tab=2
-    if(done.length===3)s.scene='pair'
-    message(id===1?'Tiefenhaltung an · Vergleicht beide Anzeigen.':replies[id].text,'success')
-  }
-  render()
-  main.querySelector('h1').focus({preventScroll:true})
-  if(s.scene==='pair')pair()
-}
-function edit(kind){
-  const log=kind==='log',id=s.active
-  dialog(log?'Logbuch · '+num(id):'Euer Bericht',el('p',log?'Was habt ihr gesehen? Wo findet ihr die Stelle wieder?':replies[6].report))
-  const team=input('Teamkürzel',40),area=el('textarea')
-  team.value=s.team
-  team.oninput=()=>{s.team=team.value;save()}
-  area.value=log?s.notes[id]||'':s.report
-  area.maxLength=5000
-  area.oninput=()=>{if(log)s.notes[id]=area.value;else s.report=area.value;save()}
-  body.append(label('Teamkürzel · freiwillig, keine Namen',team),label('Freiwilliger Eintrag',area),
-    actions(button('Fertig',close,'primary'),button('Logbuch speichern','export')))
-  area.focus()
+function closeEditor(){
+  editor.hidden=true;editor.replaceChildren()
+  scroll.hidden=$('commandLine').hidden=false
+  restore();focus()
 }
 function download(name,text){
   const a=el('a')
@@ -610,184 +590,311 @@ function download(name,text){
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
-function exportText(){
+function exportText(call){
   const data=legacy||s
-  const lines=['SOMA · '+(data.team||'')]
+  const lines=['Bordbuch der SOMA'+(call?' · '+call:'')]
   for(const i of ids){
-    if(!legacy&&solved(i))lines.push(replies[i].fact.join(' · '))
-    if(typeof data.notes?.[i]==='string')lines.push('Notiz '+num(i)+'\n'+data.notes[i])
+    if(!legacy&&solved(i)){
+      lines.push(replies[i].fact.join(' · ')+(i===3&&both()?' · 14. August, Vorjahr · '+cards[4].archive:''))
+    }
+    if(typeof data.notes?.[i]==='string'&&data.notes[i])lines.push((legacy?'Notiz '+i:cards[i].name)+'\n'+data.notes[i])
   }
-  if(data.report)lines.push('Bericht\n'+data.report)
+  if(typeof data.report==='string'&&data.report)lines.push('Bericht\n'+data.report)
   return lines.join('\n\n')+'\n'
 }
-function resetDialog(){
-  dialog('Neues Team',el('p','Beim Löschen gehen die Notizen und der Spielstand auf diesem Gerät verloren. Ihr könnt das Logbuch vorher speichern.'),'reset')
-  const form=el('form','','stack'),field=input('Bestätigung')
-  const confirm=el('button','Bestätigen')
-  form.append(label('Zum Löschen genau RESET JA eingeben',field),actions(confirm,button('Abbrechen',close)))
-  form.onsubmit=e=>{
-    e.preventDefault()
-    if(field.value!=='RESET JA')return close()
-    close()
-    try{localStorage.removeItem(key)}catch{blocked=true}
-    s=fresh();legacy=null;entries={};histories={};hidden=false;practice=''
-    screen='home'
-    render()
+function edit(kind,id){
+  scroll.hidden=$('commandLine').hidden=true
+  editor.hidden=false
+  const back=button('Zurück',closeEditor)
+  let field
+  if(kind==='export'){
+    field=input('Funkrufzeichen',32)
+    field.value=(legacy||s).team||''
+    const saveFile=()=>{
+      if(!legacy){s.team=field.value;save()}
+      download('SOMA-Bordbuch.txt',exportText(field.value.trim()))
+      closeEditor()
+    }
+    editor.replaceChildren(el('h2','Bordbuch der SOMA'),label('Funkrufzeichen',field),
+      el('p','Leer lassen oder ein Kürzel erfinden. Keine echten Namen.','muted'),
+      actions(back,button('Als Text herunterladen',saveFile,'primary')))
+    field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveFile()}}
+  }else{
+    const report=kind==='bericht',i=id||active()
+    const title=report?'Bericht':id?replies[i].fact[0]+(i===2?' / Bild '+ctx().frame:''):'Bordbuch / '+cards[i].name
+    field=el('textarea')
+    field.maxLength=5000
+    field.value=report?s.report:s.notes[i]||''
+    field.oninput=()=>{
+      if(report)s.report=field.value
+      else s.notes[i]=field.value
+      save()
+    }
+    editor.replaceChildren(el('h2',title),label('Notiz',field),
+      actions(back,button('Als Text herunterladen',()=>edit('export'))))
   }
-  body.append(actions(button('Logbuch speichern','export')),form)
   field.focus()
 }
-function settings(){
-  dialog('Ansicht und Einstellungen','')
-  for(const [prop,name] of [['large','Große Schrift'],['contrast','Hoher Kontrast'],['quiet','Nur Instrumente']]){
-    const b=button(name+' · '+(s[prop]?'an':'aus'),()=>{
-      s[prop]=!s[prop]
-      render();save();settings()
-      $(prop).focus()
-    })
-    b.id=prop
-    b.setAttribute('aria-pressed',String(s[prop]))
-    body.append(b,' ')
-  }
-  if(!legacy)body.append(actions(button('Prolog','prolog'),button('Funkprobe','tutorial')))
-  if(s.started||legacy)body.append(actions(button('Logbuch speichern','export'),button('Neues Team','reset')))
-}
-function commandLine(){
-  const form=el('form','','prompt'),field=input('Befehl')
-  field.placeholder='z. B. hint 1'
-  form.append(field,el('button','Ausführen'))
-  form.onsubmit=e=>{e.preventDefault();run(field.value)}
-  dialog('Befehl',form)
-  previousFocus=$('cmd')
-  field.focus()
-}
-function help(arg){
-  const tips={
-    solve:'Antwort mit oder ohne solve eingeben. Enter sendet sie. Mit ↑ holt ihr den letzten Versuch zurück. ↓ führt zum eigenen Entwurf.',
-    hint:'1, 2, 3 oder alternativ öffnet eine Hilfe. Auch mit hilfe.',
-    tools:'Begriffe und Glossar',daten:'Daten zur Aufgabe',get:'Daten als Text speichern',
-    help:'Mit help und einem Befehl eine Erklärung lesen.',settings:'Ansicht und Teamwechsel',
-    tutorial:'Funkprobe',prolog:'Einstieg lesen',home:'Startbild',start:'Tauchgang fortsetzen, auch mit weiter',clear:'Meldungen leeren'
-  }
-  if(active())Object.assign(tips,{status:'Freigegebene Stationen und Funde',open:'Mit open und einer Nummer die Station öffnen.',
-    log:'Notiz schreiben',export:'Logbuch speichern',reset:'Neues Team · Löschen erst nach RESET JA'})
-  if(active()===4)tips.solve+=' Sechs Wörter in Bildreihenfolge · Element Klasse Element Klasse Selektor Eigenschaft.'
-  if(active()===5)tips.solve+=' Lücken mit 0, 1 oder Leertaste füllen. Löschen mit Entf. Die acht Bits können in zwei Vierergruppen stehen. 0x vor dem Hexwert ist erlaubt.'
-  if(active()===6)tips.solve+=' Markiert die Adresse mit Tab und Pfeiltasten. Gebt die drei Werte ein und prüft den Kurs vor dem Senden.'
-  if(solved(6))Object.assign(tips,{bericht:'Bericht schreiben',bilanz:'Bilanz ansehen',film:'Riffaufnahme öffnen'})
-  dialog('Bedienung',el('p','F2 zur Antwort · Esc zurück · Über „Befehl“ bleibt euer Versuch stehen. Im Prolog mit ← und → blättern.'))
-  for(const [name,text] of Object.entries(tips))if(!arg||arg===name)body.append(el('p',name+' · '+text))
-}
-function hint(arg){
-  const c=cards[active()],index=['1','2','3','alternativ'].indexOf(arg)
-  dialog(index<0?'Hinweise':index===3?'Anderer Weg':'Hinweis '+arg,el('p',c.goal,'question'))
-  body.append(actions(...['1','2','3','alternativ'].map((a,i)=>button(i===3?'Anderer Weg':'Hinweis '+a,()=>hint(a)))))
-  if(index>=0)body.append(el('p',c.hints[index]))
-}
-function terms(all=false){
-  dialog(all?'Glossar':'Begriffe',el('p',cards[active()].goal))
-  for(const k of all?Object.keys(glossary):cards[active()].terms)body.append(el('p',k+' · '+glossary[k]))
-  if(!all)body.append(button('Ganzes Glossar',()=>terms(true)))
-}
-
 function openStation(i){
-  if(!openIds().includes(i)){
-    const missing=[2,3].filter(id=>!solved(id))
-    message(i===4?(missing.length===2?'Für den Vergleich fehlen noch beide Bilder.':
-      'Für den Vergleich fehlt noch '+(missing[0]===2?'das Kamerabild.':'der Archivfilm.')):'Diese Station ist noch gesperrt.','error')
+  if(!openIds().includes(i)){error('Diese Station ist noch nicht erreichbar.');return}
+  if(s.scene==='pair'||s.scene==='second'){
+    if(i!==4){error('Am Umschalter warten beide Bilder.');return}
+    if(s.scene==='pair')story(cards[4].again)
+  }
+  if(solved(1))hideOnce()
+  s.scene=null;s.active=i;s.replay=solved(i);s.view='play'
+  tool=''
+  task(i)
+}
+function advance(){
+  if(screen==='intro'){
+    if(s.prolog<intro.length-1)introPage(++s.prolog)
+    else begin(true)
+  }else if(!playing())return resume()
+  else if(s.scene==='pair'){s.scene='second';story(cards[4].again)}
+  else if(s.scene==='passage'){s.scene=null;s.view='end';surface()}
+  else if(s.view==='end'){s.view='film';s.frame=0;frame(0)}
+  else if(s.view==='film'&&s.frame<2)frame(++s.frame)
+  else if(s.scene==='compare')hideOnce()
+  else if(s.scene==='second')openStation(4)
+  else if(s.scene==='course')signal('Kurs liegt vor · ändern / senden')
+  else if(s.view==='play'){
+    const next=openIds().filter(i=>!solved(i))
+    if(next.length===1)openStation(next[0])
+    else if(next.length)signal('Kamera · open 2     Kartenarchiv · open 3')
+  }
+}
+async function solve(raw,send=false){
+  const i=active(),c=cards[i]
+  if(!send){
+    setDraft(raw)
+    const h=history()
+    if(raw&&raw!==h.values.at(-1))h.values.push(raw)
+    h.pos=h.values.length
+    if(i===4)markLive(false)
+    if(i===6&&selected()&&courseFields(raw).complete){
+      s.scene='course';tool='';review();return
+    }
+  }
+  const result=judge(i,raw,c,ctx())
+  if(!result.ok){
+    if(send)s.scene=null
+    error(result.reason)
+    return 'select'
+  }
+  if(!i){story(c.success);return 'select'}
+  if(solved(i)){
+    s.scene=null
+    signal('Probelauf beendet. Gespeicherte Einstellung unverändert.')
+    return 'select'
+  }
+  const done=[...s.done,i]
+  try{await prepare(done)}catch{
+    error('Die nächste Datei konnte nicht geladen werden. Der Versuch bleibt erhalten. Prüft den Spielordner.')
+    add(button('Erneut laden',send?'senden':raw))
     return
   }
-  if(i!==1 && !s.compared)return compare()
-  hidden=false
-  s.active=i
-  s.view=screen='play'
-  render()
+  s.answers[i]=result.value
+  s.done=done;s.scene=null;s.replay=false;tool=''
+  success(i,done.length===2)
+  if(i===1)s.scene='compare'
+  if(done.length===3){s.scene='pair';pair()}
+  if(i===6)s.scene='passage'
 }
-async function run(inputText,typed=false,confirmed=false){
-  if(busy)return
-  const raw=clean(inputText),id=active(),card=cards[id]
-  const [cmd,...args]=raw.toLowerCase().split(' '),arg=args.join(' ')
-  if(typed&&commands.test(cmd))setDraft(history().before??'')
-  if(cmd==='export')return download('SOMA-Logbuch.txt',exportText())
-  if(modal.open)close()
-  if(!id&&['open','status','log','bericht','bilanz','film','quelle','plan'].includes(cmd))return message('Erst zur Mission wechseln.')
-  busy=true
-  try{
-    switch(cmd){
-      case 'start':case 'weiter':case 'resume':start();break
-      case 'home':screen='home';render();break
-      case 'tutorial':practice='';lamp=false;entries[0]=[];delete histories[0];screen='tutorial';render();break
-      case 'prolog':prolog();break
-      case 'settings':settings();break
-      case 'help':help(arg);break
-      case 'tools':terms();break
-      case 'befehl':commandLine();break
-      case 'reset':resetDialog();break
-      case 'clear':entries[id]=[];print();break
-      case 'open':openStation(Number(arg));break
-      case 'quelle':source(Number(arg));break
-      case 'hint':case 'hilfe':hint(arg);break
-      case 'daten':if(id)source(id);else dialog('Testkarte',el('p',card.data));break
-      case 'get':download('SOMA-'+num(id)+'.txt',card.data+'\n');break
-      case 'log':edit(cmd);break
-      case 'bericht':case 'bilanz':case 'film':
-        if(!solved(6)){message('Die Fahrt läuft noch.');break}
-        if(cmd==='bericht')edit(cmd)
-        else{
-          s.view=screen=cmd==='bilanz'?'balance':'film'
-          if(cmd==='film')s.frame=0
-          render()
-        }
-        break
-      case 'status':
-        dialog('Stationen und Funde',el('p',s.done.length+' von 6 gelöst'))
-        for(const i of openIds())body.append(solved(i)?fact(i):button(title(i)+' · offen','open '+i))
-        break
-      case 'ascii':case 'hex':
-        if(card[cmd])dialog(cmd==='ascii'?'ASCII-Tafel':'Hex-Tafel',lookup(card,cmd))
-        else message('Diese Tafel gehört zu einer anderen Aufgabe.')
-        break
-      case 'plan':
-        dialog('Bauplan',found())
-        if(id===6){
-          plan(body,labels,courseFields(draft()).lever,true)
-          body.append(...card.notes.slice(0,4).map(n=>el('p',n)),el('p','Werftprobe · '+card.probe))
-        }
-        chart(body)
-        break
-      default:{
-        if(!typed&&!confirmed&&cmd!=='solve'){message('Unbekannter Befehl. Öffnet die Bedienung.','error');break}
-        if(!typed&&!confirmed)setDraft(inputText)
-        const h=history()
-        if(!confirmed&&raw){
-          h.values.push(inputText)
-          if(h.values.length>80)h.values.shift()
-          h.pos=h.values.length
-        }
-        const field=$('cmd')
-        field.readOnly=true
-        try{await solve(inputText,confirmed)}finally{field.readOnly=false}
-        break
-      }
+function changeSettings(prop){
+  if(!['large','contrast','quiet'].includes(prop))return
+  s[prop]=!s[prop]
+  look()
+}
+function clearSave(){
+  try{localStorage.removeItem(key);blocked=false}catch{
+    if(legacy||!blocked){error('Der gespeicherte Stand konnte nicht gelöscht werden.');return}
+  }
+  s=fresh();legacy=null;histories={};practice=''
+  home()
+}
+function display(on){
+  if(!solved(1)||!['aus','an'].includes(on))return error('Tiefenkopie nicht schaltbar.')
+  if(on==='aus'&&hideOnce())return
+  s.hidden=on==='aus'
+  signal('TIEFENKOPIE   '+(s.hidden?'aus':ctx().depth)+'\n'+received)
+}
+function buoy(arg){
+  const row=cards[6].tables[0].rows.find(r=>(r[0]+' '+parseInt(r[1])).toLowerCase()===arg.replace(/\s*m$/,''))
+  if(!row)return error('Keine Meldung für diese Adresse.')
+  s.address=address(row)
+  draw(draft())
+}
+function status(){
+  for(const i of openIds()){
+    add(actions(button(i+' · '+cards[i].name,'open '+i),solved(i)?button(replies[i].fact[1],'quelle '+i):el('span','offen')))
+  }
+}
+async function dispatch(raw,typed){
+  const cleanText=clean(raw),[word,...args]=cleanText.toLowerCase().split(' '),arg=args.join(' ')
+  if(screen==='home'){
+    if(['resume','weiter'].includes(word)&&!legacy)return resume()
+    if(word==='prolog'&&!legacy){terminal('intro');s.prolog=0;introPage(0);return}
+    if(word==='start'&&!legacy){terminal('play');begin(false);return}
+    terminal('options')
+    if(!legacy)reception()
+  }
+  if(word==='home'){home();return}
+  if(resetting){
+    if(typed&&raw==='RESET JA'){clearSave();return}
+    if(word==='export'){edit('export');return}
+    if(word==='zurück'){resetting=false;signal('Löschen abgebrochen.');return}
+    error('Zum Löschen genau RESET JA eingeben. Esc bricht ab.')
+    return
+  }
+  const i=active(),c=cards[i],n=Number(arg)
+  if(word==='clear'){
+    out.replaceChildren()
+    reading=false;anchor=null
+    if(playing()&&s.scene==='course')review()
+    return
+  }
+  if(!cleanText)return
+  if(word!=='reset'||!legacy)echo(cleanText)
+  if(legacy&&!['settings','ansicht','reset','export','tools'].includes(word))return
+  switch(word){
+    case 'reset':
+      resetting=true;tool=''
+      error('Spielstand und Notizen auf diesem Gerät löschen? Ladet das Bordbuch vorher herunter.')
+      signal('Zum Löschen genau RESET JA eingeben. Esc bricht ab.')
+      return
+    case 'export':edit('export');return
+    case 'settings':case 'help':case 'glossar':case 'plan':case 'begriffe':
+      tool=word;toolArg=arg;return 'panel'
+    case 'ansicht':changeSettings(arg);return 'panel'
+    case 'tools':rail.classList.toggle('expanded');return
+    case 'hilfe':case 'hint':tool='hint';toolArg=arg;return 'panel'
+    case 'ascii':case 'hex':
+      if(!c[word])return error('Diese Tafel ist hier nicht verfügbar.')
+      tool=word;return 'panel'
+    case 'befehl':return 'interrupt'
+    case 'tutorial':
+      terminal('tutorial');practice='';lamp=false;delete histories[0]
+      task(0);return
+    case 'prolog':
+      if(s.started){intro.forEach((_,n)=>introPage(n));return}
+      terminal('intro');s.prolog=0;introPage(0);return
+    case 'resume':return resume()
+    case 'start':
+      if(s.started)return resume()
+      if(screen!=='intro')terminal('play')
+      begin(false);return
+    case 'weiter':return advance()
+    case 'zurück':
+      if(screen==='intro'&&s.prolog>0)introPage(--s.prolog)
+      else if(playing()&&s.view==='film'&&s.frame>0)frame(--s.frame)
+      return
+    case 'daten':add(el('pre',c.data,'mono'));return
+    case 'get':download('SOMA-'+String(i).padStart(2,'0')+'.txt',c.data+'\n');return
+  }
+  if(!playing()){
+    if(screen==='tutorial')return solve(raw)
+    return error('Mit „weiter“ fortsetzen.')
+  }
+  switch(word){
+    case 'quelle':return openIds().includes(n)?source(n):error('Die Quelle ist noch nicht erreichbar.')
+    case 'log':edit('log',solved(n)?n:0);return
+    case 'status':status();return
+    case 'funk':fold();return
+    case 'anzeigen':display(arg);return
+    case 'bilanz':case 'film':case 'bericht':
+      if(!solved(6)||s.scene)return error('Die Fahrt läuft noch.')
+      if(word==='bericht'){edit(word);return}
+      s.replay=false;tool=''
+      if(word==='bilanz'){s.view='balance';balance()}
+      else{s.view='film';s.frame=0;frame(0)}
+      return
+  }
+  if(s.scene==='course'){
+    if(word==='ändern'&&!arg){s.scene=null;return}
+    if(word==='senden'&&!arg)return solve(draft(),true)
+    return error('Der Kurs wartet auf „ändern“ oder „senden“.')
+  }
+  if(s.scene==='passage')return error('Mit „weiter“ fortsetzen.')
+  if(word==='open'){openStation(n);return}
+  if(!workshop())return error('Wählt eine Aktion aus der Lesehilfe.')
+  if(word==='boje'&&i===6){buoy(arg);return}
+  if(word==='vorschau'&&i===3&&/^(aus|[a-d])$/.test(arg)){
+    setDraft(arg==='aus'?'':(arg.toUpperCase()+' '+Soma.filmFields(draft()).size).trim())
+    return
+  }
+  if(word==='neu'||word==='undo'){
+    if(word==='neu'){
+      s.undo[i]=draft();s.undoAddress=s.address
+      if(i===6)s.address=''
+      setDraft(c.initial||'')
+    }else if(Object.hasOwn(s.undo,i)){
+      if(i===6)s.address=s.undoAddress
+      setDraft(s.undo[i]);delete s.undo[i]
     }
-  }finally{busy=false;save()}
+    return
+  }
+  return solve(raw)
+}
+async function run(raw,typed=false){
+  if(busy)return
+  busy=true
+  if(cmd)cmd.readOnly=true
+  try{
+    if(editor&&!editor.hidden&&screen!=='home')closeEditor()
+    const previous=out?.lastChild,hold=reading,field=document.activeElement
+    const layout=()=>[screen,s.active,s.view,s.scene,workshop()].join()
+    const before=layout()
+    const result=await dispatch(raw,typed)
+    if(screen==='home')return
+    const changed=before!==layout()
+    if(changed||!previous)buildWork()
+    else if(workshop())draw(draft())
+    if(changed&&small.matches)rail.classList.remove('expanded')
+    if(!previous||!editor.hidden)anchor=null
+    if(result==='panel')rail.classList.add('expanded')
+    railContent()
+    restore()
+    save()
+    if(!editor.hidden)return
+    if(result==='interrupt'){interrupt();return}
+    const target=result instanceof Node?result:previous?.isConnected?previous.nextSibling:out.firstChild
+    if(target)reveal(target,hold&&previous?.isConnected&&!(result instanceof Node))
+    else if(!out.childElementCount)jump(work)
+    if(result==='panel'){
+      rail.scrollTop=Math.max(0,($('panel')?.offsetTop||0)-rail.offsetTop-rail.clientHeight*.35)
+    }else if(changed)rail.scrollTop=0
+    if(field?.isConnected&&work.contains(field))field.focus({preventScroll:true})
+    else focus()
+    if(result==='select')cmd.select()
+    moreButton()
+  }finally{busy=false;if(cmd)cmd.readOnly=false}
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-cmd]')
   if(b)run(b.dataset.cmd)
 })
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey)return
-  if(mode==='prolog'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  if(e.key==='Enter'&&(e.repeat||busy)){e.preventDefault();return}
+  if(!cmd||busy)return
+  if(e.key==='F2'||e.key==='Escape'){
     e.preventDefault()
-    prolog(Math.max(0,Math.min(intro.length-1,s.prolog+(e.key==='ArrowLeft'?-1:1))))
+    if(!editor.hidden){closeEditor();return}
+    if(e.key==='Escape'){
+      if(resetting){run('zurück');return}
+      if(interruption){restore();focus();return}
+      if(tool||rail.contains(e.target)||small.matches&&rail.classList.contains('expanded')){
+        tool='';rail.classList.remove('expanded');railContent()
+      }else if(screen==='tutorial'){run(s.started?'resume':'home');return}
+      else if(s.scene==='course'){run('ändern');return}
+    }
+    focus()
+  }else if(screen==='intro'&&!cmd.value&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();run(e.key==='ArrowLeft'?'zurück':'weiter')
   }
-  if(modal.open){
-    if(['pair','course','compare'].includes(mode)&&e.key==='Enter'&&document.activeElement===$('close'))e.preventDefault()
-    return
-  }
-  if(e.key==='Escape'&&screen==='tutorial')run(s.started?'resume':'home')
-  if(e.key==='F2'){$('cmd')?.focus();e.preventDefault()}
+})
+small.addEventListener('change',()=>{
+  if(cmd){rail.classList.toggle('expanded',!small.matches);railContent()}
 })
 boot()
 })()

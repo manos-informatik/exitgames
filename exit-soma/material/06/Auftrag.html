@@ -19,7 +19,15 @@ td:nth-child(6){border-left:3px double}
 .strip i{display:inline-block;width:10mm;line-height:10mm;font-style:normal}
 .boat{width:26mm;padding:1mm;text-align:center;font:bold 10pt/1.1 monospace}
 .blueprint figure:last-child{flex:0 0 100mm}.blueprint img{max-height:70mm}
-</style><body><article><h1>SOMA · 6 · Das Echo der 76</h1><p>Jona · „Der Sand ist jetzt überall. Ich sehe gerade noch die Spitze vom linken Pfosten. Wenn ich hier am Hebel nach links drücke, wo landet SOMA dann bei euch im Bild?“</p><h2>Auftrag</h2><p>Wählt die Meldung zu eurer Boje und Tiefe. Welches Zeichen steht für die Durchfahrt? In welche Richtung muss Jona den Hebel schieben? Sendet das Zeichen, die Hebelrichtung und das Echo in Hex.</p><pre>Lotsenanlage · Messstation
+.scene{white-space:pre-line}
+.fold{border-top:1px dashed;padding:3mm 0;break-inside:avoid}
+.fold{display:flow-root;font:11pt/1.25 Arial,sans-serif;padding:1.6mm 0}.fold section{margin:0 0 0 4mm;float:right;width:41%}.fold img{max-height:32mm}
+.fold p{margin:1mm 0}.fold figcaption{font-size:9pt}
+@media print{article:first-child section{margin:2mm 0}article:first-child img{max-height:29mm}article:first-child p{margin:3pt 0}article:first-child h2{margin:8pt 0}.delay{display:none}}
+@media screen{.paper{display:none}}
+</style><body><article><h1>SOMA · 6 · Das Echo der 76</h1><p class="scene">Jona legt den Bleistift auf den Plan, die Spitze zum Bug. „Danach richtet sich mein Hebel. Ihr guckt hinten raus.“ Jona tippt den Stift von der Seite an. „Wenn ich jetzt schiebe, an welchem Pfosten kommen wir dann vorbei?“</p><h2>Auftrag</h2><p>Welche Meldung gehört zu SOMA? Legt Bildseite, Hebelrichtung und Echo fest.</p><pre>Nahfenster · EMPFANG   … 76
+
+Lotsenanlage · Messstation
 Boje  Tiefe  Torleiste innen  Seite (ASCII)
 53    76 m   1010 0011        82
 2D    72 m   0100 1101        82
@@ -28,9 +36,9 @@ Boje  Tiefe  Torleiste innen  Seite (ASCII)
 
 Werftprobe · innen 0011 · außen 1100
 
-Der Lotse blickt aus der Höhle zum Meer. L und R bezeichnen links und rechts in seiner Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
-Das Nahfenster zeigt das letzte Feld der Boje vor der Kamera. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
-Sensoren melden, wo kein Geröll liegt. Erst nach Bestätigung hebt sich dort das Schutzgitter vor den Messgeräten.
+Der Lotse blickt wie die Heckkamera zum Meer. L und R bedeuten links und rechts in dieser Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
+Im Nahfenster unter EMPFANG kommt nur das letzte Feld der Boje vor der Kamera an. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
+Sensoren melden, wo kein Geröll liegt. Das Gitter hebt sich erst, wenn SOMA das Muster der acht Lampen am Tor als Echo zurückschickt.
 Die Torleiste ist durchsichtig. Jede Seite zählt die Lampen von links nach rechts. Der Empfänger außen erwartet das Muster von seiner Seite aus gelesen. Oben bleibt oben.
 Viererblock · 8 4 2 1. Addiert die Stellen mit einer 1. Die erste Hexziffer zählt Sechzehner, die zweite Einer.
 Ganzes Byte · 128 64 32 16 8 4 2 1

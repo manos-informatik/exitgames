@@ -2,11 +2,11 @@
 
 Nur für die Lehrkraft.
 
-## 01 · Zwei Anzeigen
+## 01 · Zweiter Halt
 
-„Als der Brocken runterkam, waren wir schon beim zweiten Halt. Ich kann die Tiefe halten lassen, wenn ihr mir sagt, an welcher Leitung der Tiefenmesser hängt.“
+„Beim zweiten Halt kam der Brocken runter. Auf welcher Leitung hab ich die Tiefe?“
 
-Welcher Kanal misst die Tiefe? Gebt den Buchstaben und die Tiefe beim letzten Halt ein.
+Welcher Kanal misst die Tiefe? Wie tief war SOMA beim zweiten Halt?
 
 ```text
 Bordschreiber · Bildnummern
@@ -30,14 +30,23 @@ Kanal und Tiefe · Beispiel `B 18 m`
 
 **Nach Erfolg**
 
-Jona · „Die Tiefe halte ich jetzt. Guckt mal unten. Schon wieder eine 76.“
-Pult · Bild 18 liegt vor. Kamera und Kartenarchiv sind erreichbar.
+Die Linie auf dem Schreiber wird waagerecht. Jona nimmt die Hand vom Regler. Die Linie bleibt, wo sie ist.
 
-## 02 · Das letzte Standbild
+„Gut. Jetzt hält sie sich von allein.“
 
-„Ich seh zwei Pfosten. Wenn ich näher ranzoome, seh ich zwei dickere Pfosten. Kriegt ihr raus, welche Kamera mir das schickt?“
+Tiefenkopie abdecken. Den Empfangsstreifen darunterlegen.
 
-Sucht das Bordbild vom letzten Halt. Lest den Namen der Kamera und das Kürzel der Bildspur. Gebt beides ein.
+„Da ist sie schon wieder.“ Jona schiebt den Stuhl näher. „Wer schickt uns denn da was?“
+
+„Als wir letzten Sommer hier durch sind, konntest du jede Schraube an den Gittern zählen. Jetzt seh ich vor lauter Sand kaum die Pfosten.“
+
+Neben dem Empfänger blinkt eine Bildnummer. Jona zieht die Schublade unter dem Pult auf. Auf der Innenseite klebt ein Zettel mit den Daten der alten Messfahrten.
+
+## 02 · Das letzte Bordbild
+
+„Ich seh zwei Pfosten. Wenn ich näher ranzoome, seh ich zwei dickere Pfosten.“
+
+Welche Kamera und welche Spur gehören zum letzten Halt?
 
 ```text
 Empfänger · ASCII
@@ -67,19 +76,30 @@ Kamera und Spur · Beispiel `MAST UV`
 
 **Nach Erfolg**
 
-Pult · Bild 18 · HECK SW · Schwarzweißbild
-Jona · „Die Kamera sitzt hinten. Ich zeichne euch den Blickwinkel ein.“
+EMPFÄNGER   Bild 18 · Bord · HECK SW
+
+**Nur wenn dieser Fund zuerst kommt**
+
+Für einen Augenblick reißt der Sand auf. Einer der Pfosten steht so schief, dass seine Spitze fast den Bildrand berührt. Dann ist wieder alles grau.
+
+„Den kenn ich.“ Jona fährt mit dem Finger die Liste an der Schublade hinunter. „August. Wir sind damals ganz dicht daran vorbeigefahren. Wenn wir die Aufnahme finden, weiß ich wieder, wo die Gitter anfangen.“
 
 ## 03 · Die Aufnahme vom letzten Sommer
 
-„Letzten Sommer sind wir die Strecke abgefahren. Im kleinen Bild laufen die Stäbe der beiden Gitter zu einem grauen Fleck zusammen.“
+`RIFF / Nachtwache / Aufnahme vollständig · schreibgeschützt`
 
-Ladet die Karte, das Sonarbild und die schärfste Filmfassung, die noch passt. Wie viel Platz bleibt danach frei? Gebt den Buchstaben des Films und den Rest mit Einheit ein.
+„Die Kamera hat also weitergefilmt.“ Jona atmet aus. „Für den ganzen Film bräuchten wir über diese Leitung Tage.“
+
+Im Archiv auf dem Schiff liegen vier Fassungen eines kurzen Films. Um den alten Weg ins heutige Bild einzublenden, braucht SOMA einen davon zusammen mit Karte und Sonarbild auf dem Laufwerk.
+
+„In der kleinen Aufnahme sieht das ganze Gitter aus wie ein grauer Fleck.“
+
+Welcher Film zeigt die meisten Details und passt noch auf das Laufwerk? Wie viel bleibt frei?
 
 ```text
-Arbeitslaufwerk · Riffvideo schreibgeschützt
-Kapazität  Belegt  Karte   Sonar
-1 TB       998 GB  650 MB  350 000 kB
+SOMA · Arbeitslaufwerk mit Riffaufnahme
+Kapazität  Belegt  Karte (fest)  Sonar (fest)
+1 TB       998 GB  650 MB        350 000 kB
 
 Vergleichsfahrt · gleicher Ausschnitt und gleiche Dauer
 Film  Bildbreite  Speicher
@@ -103,39 +123,52 @@ Film und Rest mit Einheit · Beispiel `A 12 MB`
 
 **Nach Erfolg**
 
-Archiv · Vergleichsfahrt · 14. August, Vorjahr · Film C · 40 MB frei
-Jona · „Den Pfosten kenn ich. Wir haben damals eine halbe Stunde versucht, den gerade zu kriegen. Und dann kam die Flut.“
+ARCHIV   14. August, Vorjahr · Film C · 40 MB frei
+
+14. August, Vorjahr · Der schiefe Pfosten im Ausschnitt.
+
+„Eine halbe Stunde haben wir versucht, den gerade zu kriegen. Dann kam die Flut.“ Jona grinst.
+
+**Nur wenn dieser Fund zuerst kommt**
+
+„Von welcher Seite gucken wir heute eigentlich drauf?“
+
+Im Empfänger liegen drei Pakete. Zwei tragen die Nummer des letzten Halts.
 
 ## Die Hand am Hebel · nach beiden Bildern
 
-Das Pult stellt die beiden Bilder nebeneinander. Über dem einen steht „HECK FB“, über dem anderen „HECK SW“. Beide Bilder zeigen dieselben schiefen Pfosten. Auf einem steht das rechte Gitter offen. Dahinter schimmert das Meer. Eine milchige Wolke zieht vorbei.
+Jona legt die Hand auf den Hebel. „Genau wie damals. Rechts zwischen den …“
 
-Jona legt die Hand auf den Hebel. „Rechts zwischen den …“
+**Erst nach der Pause**
 
-Die Wolke zieht noch einmal genau denselben Bogen.
+Die Wolke zieht noch einmal am selben Pfosten vorbei.
 
-„Moment. Welches davon läuft gerade in der Schleife?“
+Auf Nachfrage die beiden Quellenstreifen zeigen. Erst bei eindeutiger Hauptüberschrift vorlesen.
+
+Jona zieht die Hand vom Hebel. „Das war letzten Sommer. Ich wär da jetzt reingefahren.“
+
+Bei noch offenem Entwurf ergänzen.
+
+„Schreibt mir die laufende Kamera groß drüber. Ich will das beim Umschalten sofort sehen.“
 
 ## 04 · Welches Bild läuft gerade?
 
-„Könnt ihr mir die Kamera, die jetzt läuft, groß drüberschreiben? Wenn die Sonne hier reinscheint, kann ich die Farben kaum auseinanderhalten.“
+„Wenn ich hier umschalte, tauschen die Bilder die Plätze.“ Jonas Hand schwebt noch über dem Hebel. „Wo seh ich, was da unten jetzt passiert?“
 
-Macht die Kennung des Livebilds zur einzigen Hauptüberschrift. Ihre Schrift soll orange sein. Setzt die Kennung der Aufnahme aus dem Archiv als Absatz in weißer Schrift. Beide Hintergründe bleiben dunkel.
+Livebild als einzige Hauptüberschrift, Schrift orange. Archiv als weißer Absatz. Beide Flächen dunkel.
 
 ```text
 <p class="licht">HECK FB</p>
 <p class="licht">HECK SW</p>
 .licht { background-color: #ffb347; }
 
-Empfänger · Bild 18 · HECK SW · Schwarzweißbild
-Archiv · 14. August, Vorjahr · Film C · HECK FB · Farbbild
 Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.
 HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.
 CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.
 color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.
 ```
 
-Entwurf am Pult
+Element und Klasse je Spur, dann Selektor und Eigenschaft
 
 - Welche Kennung findet ihr beim letzten Bordbild? Welche beim Film vom letzten Sommer?
 - Schaltet in der Vorschau die Farbe aus. Welche Zeile bleibt als Überschrift erkennbar?
@@ -144,24 +177,34 @@ Entwurf am Pult
 
 **Nach Erfolg**
 
-Jona · „Die freie Durchfahrt war auf dem alten Film.“ Jona nimmt die Hand vom Hebel. „Da, zwischen den Pfosten. Könnt ihr die kleinen Lampen größer machen?“
+Die beschrifteten Bilder vertauschen.
+
+Jona vertauscht die beiden Bilder. Die große Überschrift wandert mit. Darunter wirbelt immer noch Sand.
+
+„Gut, dass ich euch gefragt hab.“
+
+Im Sand blitzt etwas auf. Für einen Augenblick sieht es aus wie der Punkt in Idas Kreis. Dann taucht direkt daneben eine ganze Reihe Lichter auf. Sie stehen schnurgerade.
+
+„Geht mal näher ran.“
 
 ## 05 · Löcher im Bild
 
-„Die Fragezeichen bleiben, auch wenn ich das Bild noch mal lade. Auf der Rückseite vom Plan hat jemand die Lampen nachgezählt.“
+„Diese Tafeln hängen an den Lotsenbojen vor den Gittern“, sagt Jona. „Die Station misst, wo noch ein Boot durchpasst. Mit der Kennung finden wir die Meldung unserer Boje.“
 
-Ergänzt die fehlenden Punkte. Die vierte Zeile ist die Kennung der Boje. Übertragt sie als acht Bits und zwei Hexziffern.
+Auf dem Pult erscheint die vergrößerte Bildkopie. „Ich hab sie zweimal angefordert. Immer dieselben Löcher.“
+
+Ergänzt die Lücken. Welche Kennung steht in Zeile 4? Gebt sie binär und in Hex an.
 
 ```text
-Bauplan · Leuchttafel
-Spalte   1  2  3  4  5  6  7  8
-Zeile 1  0  0  0  1  1  0  0  0
-Zeile 2  0  ?  1  0  ?  ?  0  1
-Zeile 3  1  1  1  1  1  1  1  1
-Zeile 4  ?  0  ?  ?  1  1  ?  ?
-Zeile 5  0  0  0  1  1  0  0  0
-Summe    1  1  3  3  5  3  1  3
-Gewicht  8  4  2  1  8  4  2  1
+Werftplan · Leuchttafel
+Spalte       1  2  3  4  5  6  7  8
+Zeile 1      0  0  0  1  1  0  0  0
+Zeile 2      0  ?  1  0  ?  ?  0  1
+Zeile 3      1  1  1  1  1  1  1  1
+4 · Kennung  ?  0  ?  ?  1  1  ?  ?
+Zeile 5      0  0  0  1  1  0  0  0
+Summe        1  1  3  3  5  3  1  3
+Gewicht      8  4  2  1  8  4  2  1
 
 1 = an · 0 = aus · ? = in der Bildkopie verloren. Die Lampen selbst funktionieren.
 Die Spiegelachse verläuft waagerecht durch Zeile 3. Die Summe zählt die leuchtenden Punkte jeder Spalte.
@@ -183,16 +226,25 @@ C 12   D 13   E 14   F 15
 
 **Nach Erfolg**
 
-Pult · Bild ergänzt · Boje 2D
-Jona · „Auf dem Plan steht zweimal 2D. Die eine hängt vier Meter über der anderen.“
+Boje 2D
+
+Jona setzt die Bleistiftspitze neben die Kennung. Dann wandert sie auf dem Plan ein Stück nach oben.
+
+„Moment. Die steht hier zweimal.“
+
+Seitenansicht austeilen.
+
+Zwischen den beiden Bojen liegen vier Meter. Oben kann der Weg frei sein und unten liegt schon Geröll vor dem Gitter.
 
 ## 06 · Das Echo der 76
 
-„Der Sand ist jetzt überall. Ich sehe gerade noch die Spitze vom linken Pfosten. Wenn ich hier am Hebel nach links drücke, wo landet SOMA dann bei euch im Bild?“
+Jona legt den Bleistift auf den Plan, die Spitze zum Bug. „Danach richtet sich mein Hebel. Ihr guckt hinten raus.“ Jona tippt den Stift von der Seite an. „Wenn ich jetzt schiebe, an welchem Pfosten kommen wir dann vorbei?“
 
-Wählt die Meldung zu eurer Boje und Tiefe. Welches Zeichen steht für die Durchfahrt? In welche Richtung muss Jona den Hebel schieben? Sendet das Zeichen, die Hebelrichtung und das Echo in Hex.
+Welche Meldung gehört zu SOMA? Legt Bildseite, Hebelrichtung und Echo fest.
 
 ```text
+Nahfenster · EMPFANG   … 76
+
 Lotsenanlage · Messstation
 Boje  Tiefe  Torleiste innen  Seite (ASCII)
 53    76 m   1010 0011        82
@@ -202,9 +254,9 @@ Boje  Tiefe  Torleiste innen  Seite (ASCII)
 
 Werftprobe · innen 0011 · außen 1100
 
-Der Lotse blickt aus der Höhle zum Meer. L und R bezeichnen links und rechts in seiner Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
-Das Nahfenster zeigt das letzte Feld der Boje vor der Kamera. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
-Sensoren melden, wo kein Geröll liegt. Erst nach Bestätigung hebt sich dort das Schutzgitter vor den Messgeräten.
+Der Lotse blickt wie die Heckkamera zum Meer. L und R bedeuten links und rechts in dieser Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.
+Im Nahfenster unter EMPFANG kommt nur das letzte Feld der Boje vor der Kamera an. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.
+Sensoren melden, wo kein Geröll liegt. Das Gitter hebt sich erst, wenn SOMA das Muster der acht Lampen am Tor als Echo zurückschickt.
 Die Torleiste ist durchsichtig. Jede Seite zählt die Lampen von links nach rechts. Der Empfänger außen erwartet das Muster von seiner Seite aus gelesen. Oben bleibt oben.
 Viererblock · 8 4 2 1. Addiert die Stellen mit einer 1. Die erste Hexziffer zählt Sechzehner, die zweite Einer.
 Ganzes Byte · 128 64 32 16 8 4 2 1
@@ -231,30 +283,38 @@ Bildzeichen, Hebel und Echo in Hex · Beispiel `R links 0F`
 
 **Nach Erfolg**
 
-Das Gitter links im Heckbild ruckt. Ein Büschel Tang hängt an der untersten Strebe und fährt mit nach oben.
+Das linke Gitter ruckt. Ein Büschel Tang hängt an der untersten Strebe und fährt mit nach oben.
 
-„Ein Stück nach rechts“, sagt Jona leise. „Und jetzt rückwärts.“
+„Ein Stück nach rechts“, sagt Jona. „Und jetzt rückwärts.“
 
-Der Pfosten wandert an den Bildrand. Für einen Augenblick füllt der Tang den ganzen Monitor aus. Dann wird das Wasser hell.
+Der schiefe Pfosten gleitet am Rand des Heckbilds vorbei. Dicht neben ihm reißt der Sand auf. Dort, wo im Sommer das Wasser frei war, steckt ein kantiger Felsblock zwischen den Streben.
+
+Jona sieht noch hin, als der Tang schon den ganzen Bildschirm füllt.
+
+Dann wird das Wasser hell.
 
 Oben an der Reling pfeift jemand. Die gelbe Nase von SOMA stößt durch die Oberfläche.
 
+Riffaufnahme verfügbar
+
 ## Riffaufnahme
 
-Eine halbe Stunde später hängt SOMA im Kran. Jona öffnet die Datei von letzter Nacht.
+Eine halbe Stunde später hängt SOMA im Kran. Jona zieht den Stuhl heran, auf dem ihr vorhin gesessen habt. Der blaue Stift rollt über den Tisch. Jona fängt ihn auf, ohne hinzusehen.
 
-Das erste Bild kennt ihr schon. Der helle Punkt sitzt genau in Idas Kreis.
+Im ersten Bild sitzt das Licht genau in Idas Kreis.
 
-Im nächsten Bild leuchtet ein zweiter Punkt knapp daneben. Dann einer weiter oben, noch einer.
+Im zweiten leuchtet es ein Stück weiter rechts.
+
+„Sie hatte recht.“ Jona beugt sich vor. „Wartet mal. Der erste ist ja auch noch da.“
 
 Eine blaue Linie läuft über den Fels, verzweigt sich und zieht sich über das ganze Riff.
 
-Jona greift zum Bordtelefon.
+Jona greift zum Bordtelefon. Es klingelt nur einmal.
 
-„Ida? Ich bin’s. Hast du den blauen Stift noch?“
+„Habt ihr den Film?“
 
-„Der liegt doch neben deiner Tastatur.“
+Jona schaut auf den Stift in der Hand. „Ja. Und deinen Stift hab ich auch.“
+
+Einen Moment ist es still. „Wozu brauchst du den?“
 
 „Ich muss den Kreis größer machen.“
-
-Ida möchte wissen, warum Jona nach rechts gesteuert hat. Zeigt ihr zwei Stellen am Pult, die das erklären.

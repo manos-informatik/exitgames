@@ -2,7 +2,9 @@
 
 - Neue Geschichte rund um Jona, Ida und die Aufnahme an Bord. Beide Spielwege führen zur gemeinsamen Bildwerkstatt und zur Rückkehr an Deck.
 - Sechs überarbeitete Rätsel mit neuen Messdaten, einer Speichervorschau und einer Kursprüfung vor dem Ablegen.
-- Ein gemeinsamer Entwurf für Text und Werkstatt, eine eigene Befehlszeile, Rücknahme, verlinkte Funde und drei Ansichten für kleine Bildschirme.
+- Ein scrollbares Bordterminal mit gemeinsamer Eingabe für Antworten und Befehle. Die Lesehilfe lässt sich bei kleinen Fenstern aufklappen. Sämtliche Dialogfenster entfallen.
+- Der Wachwechsel mit Ida, die zwei Wege zum Bildvergleich und die Pause am Hebel führen zur Entscheidung über den Kurs. Nach der Ausfahrt lässt sich der Film Bild für Bild öffnen.
+- Im Bordbuch bleiben Notizen privat. Erst beim Herunterladen kann das Team ein Funkrufzeichen ergänzen.
 - Beim Wiederöffnen bleiben Einträge zunächst verborgen. Aus der Erstausgabe lassen sich die Notizen vor dem bestätigten Neustart sichern.
 - Fünf Papieretappen und eine neue Druckreserve mit ausschneidbaren Teilen.
 

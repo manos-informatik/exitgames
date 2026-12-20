@@ -12,27 +12,29 @@ Die sechs Stationen verbinden Informationen und Daten, ASCII, Kilo bis Tera, HTM
 
 1. [SOMA-Spiel.zip](SOMA-Spiel.zip) vollständig in einen eigenen Ordner entpacken und **index.html** per Doppelklick öffnen. Im Projekt genügt [dist/index.html](dist/index.html). Der Ordner `daten` und die Dateien neben der Startseite müssen zusammenbleiben.
 2. **Tauchgang beginnen** erzählt den Prolog in drei Bildern. **Direkt ans Pult** zeigt die Kurzfassung. Die **Funkprobe** übt die Eingabe und das Umschalten einer Lampe getrennt von der Mission.
-3. Besprecht die Frage und prüft die Belege. Am großen Bildschirm steht links das Instrument, rechts findet ihr Erklärungen und Bilder. Am kleinen Bildschirm wechselt ihr zwischen **Auftrag**, **Daten** und **Werkstatt**. Ihr könnt jederzeit zu einer freigegebenen Station zurückkehren.
-4. Tippt die Antwort ein oder ändert in der Werkstatt den Entwurf. Die Zeile unten zeigt, was ihr absendet. Beim letzten Auftrag markiert ihr auch die Adresse in der Tabelle. Prüft den Kurs, bevor ihr ihn an Jona sendet.
-5. Öffnet an Deck die Riffaufnahme. Danach könnt ihr in der Bilanz die Befunde vergleichen. Kürzel, Logbuch und Bericht sind freiwillig.
+3. Im **Bordterminal** folgen die Funksprüche, Bilder, Messwerte und eure Antworten aufeinander. Die **Lesehilfe** zeigt die aktuelle Frage, die passenden Quellen und die nächsten Schritte. In kleinen Fenstern klappt ihr sie oben auf. Über **Funde** kommt ihr zu den freigegebenen Stationen.
+4. Tippt die Antwort ein oder ändert den Entwurf direkt im Instrument. Die Zeile unten zeigt, was ihr absendet. Beim letzten Auftrag wählt ihr zuerst eine Meldung. Mit Enter seht ihr euren Kurs. Erst **An Jona senden** gibt ihn frei.
+5. Öffnet an Deck die Riffaufnahme und blättert die Bilder einzeln weiter. Danach könnt ihr in der Bilanz die Befunde vergleichen. Funkrufzeichen, Bordbuch und Bericht sind freiwillig.
 
 ### Bedienung
 
-Über **Befehl** lässt sich eine zweite Eingabezeile öffnen. Esc führt zurück zum Entwurf. **Hinweise** bietet vier einzeln abrufbare Hilfen. **Begriffe** führt zum Glossar. Die Ansichtsoptionen umfassen große Schrift, hohen Kontrast und eine Darstellung ohne Illustrationen.
+Ein `/` unterbricht einen angefangenen Versuch. Gebt etwa `hint 1` ein. Danach könnt ihr an derselben Stelle weiterschreiben. Esc bricht den Befehl ab. **Hinweise** bietet vier einzeln abrufbare Hilfen. **Begriffe** führt zum Glossar. Unter **Ansicht** lassen sich große Schrift, hoher Kontrast und eine Darstellung ohne Illustrationen einschalten.
 
 | Aktion | Eingabe |
 |---|---|
-| Antwort prüfen | Antwort direkt oder mit `solve`, etwa `solve AN` in der Probe |
-| Hilfe und Glossar | `help`, `help open`, `tools` |
+| Antwort prüfen | Antwort direkt eingeben oder `solve` voranstellen |
+| Hilfe und Glossar | `help`, `help open`, `begriffe`, `glossar`, `tools` |
 | Denkanstöße | `hint 1`, `hint 2`, `hint 3`, `hint alternativ`, auch mit `hilfe` |
 | Material lesen oder eine lokale Textkopie holen | `daten`, `get` |
-| Freigegebene Stationen und bisherige Befunde | `status`, etwa `open 1` |
+| Freigegebene Stationen und bisherige Befunde | `status`, `open 1`, `quelle 2` |
+| Instrumente und Tafeln | `anzeigen aus`, `anzeigen an`, `vorschau D`, `ascii`, `hex`, `plan` |
+| Meldung und Kurs | `boje` mit Kennung und Tiefe, danach Kurs eingeben, `ändern` oder `senden` |
 | Freiwillig schreiben und sichern | `log`, `export`, nach der Fahrt auch `bericht` |
 | Ansicht | `settings` für Schrift und Kontrast, `clear` leert die sichtbare Ausgabe |
-| Wieder einsteigen | `home`, `prolog`, `tutorial`, `start` oder `weiter`, nach Abschluss `bilanz` |
-| Tastatur | F2 zur Eingabe, ↑ und ↓ im Verlauf, Esc schließt Fenster. Im Prolog mit ← und → blättern. Im Editor setzt Enter einen Absatz. |
+| Wieder einsteigen | `home`, `prolog`, `tutorial`, `start` oder `weiter`, nach Abschluss `film` und `bilanz` |
+| Tastatur | F2 zur Eingabe, ↑ und ↓ für Versuche, Esc zurück zur Eingabe. Im Prolog mit ← und → blättern. Im Editor setzt Enter einen Absatz. |
 
-Das Spiel speichert automatisch im aktuellen Browserprofil je Adresse und Pfad. Zum Fortsetzen dieselbe Datei oder URL im selben Profil öffnen. Bei blockiertem Speicher im offenen Tab bleiben. Browser können lokale Dateien unterschiedlich behandeln. Das Logbuch als UTF-8-Text mit `export` sichern. Es ist kein importierbarer Spielstand. Nur ein Teamkürzel verwenden. Beim Teamwechsel **Neues Team** oder `reset` öffnen und exakt `RESET JA` bestätigen. Beim Wiederöffnen erscheint zuerst **Weiterspielen**. Spielstände der Erstausgabe lassen sich wegen geänderter Aufgaben nicht fortsetzen. Ihre Notizen könnt ihr vor dem Neustart speichern. Alte Downloads separat ablegen. Es gibt keine Konten, Statistikdienste oder externen Netzaufrufe.
+Das Spiel speichert automatisch im aktuellen Browserprofil je Adresse und Pfad. Zum Fortsetzen dieselbe Datei oder URL im selben Profil öffnen. Bei blockiertem Speicher im offenen Tab bleiben. Browser können lokale Dateien unterschiedlich behandeln. Das Bordbuch als UTF-8-Text mit `export` sichern. Es ist kein importierbarer Spielstand. Das Funkrufzeichen beim Export leer lassen oder erfinden. Keine echten Namen verwenden. Beim Teamwechsel **Neues Team** oder `reset` öffnen und exakt `RESET JA` bestätigen. Beim Wiederöffnen erscheint zuerst **Weiterspielen**. Spielstände der Erstausgabe lassen sich wegen geänderter Aufgaben nicht fortsetzen. Ihre Notizen könnt ihr vor dem Neustart speichern. Alte Downloads separat ablegen. Es gibt keine Konten, Statistikdienste oder externen Netzaufrufe.
 
 ## Für die Lehrkraft
 

@@ -80,51 +80,53 @@ const fail=(reason,format=false)=>({ok:false,reason,format})
 const pass=value=>({ok:true,value})
 function judge(id,raw,card,ctx={}){
   const text=answer(raw),s=text.toUpperCase()
-  const bad=fail(card.format+'. Prüft, ob alle Angaben vollständig sind.',true)
+  const bad=fail('Eingabe nicht lesbar. Erwartet wird '+card.format+'.',true)
   if(text.length>220 || (!text && id!==5))return bad
   switch(id){
-    case 0:return s==='AN'?pass(s):fail(s==='AUS'?'Der Motor steht. Was meldet die Decklampe?':'Lest die Zeile der Decklampe.')
+    case 0:return s==='AN'?pass(s):fail(s==='AUS'?'Der Motor steht. Die Decklampe hat eine eigene Anzeige.':'Unbekannter Schaltzustand.')
     case 1:{
-      if(/^[A-D]$/.test(s))return fail('Die Tiefe fehlt. Schreibt sie hinter den Kanal.',true)
+      if(/^[A-D]$/.test(s))return fail('Die Tiefe fehlt.',true)
       const m=/^([A-D])\s*0*(\d{1,4})(?:[.,]0+)?\s*(M|METER)?$/.exec(s)
       if(!m)return bad
       const row=card.tables[0].rows.find(r=>r[0]===m[1])
       const value=m[1]+' '+Number(m[2])
       if(row.slice(1).every((n,i)=>n===card.trip[i]) && row.at(-1)===Number(m[2]))return pass(value)
-      if(value==='D 76')return fail('Auf D stehen am Anfang zweimal 72. Wann hat Jona den ersten Schub gegeben?')
-      return fail('Welche Messreihe passt zu beiden Schüben und beiden Halten?')
+      if(row.slice(1).every((n,i)=>n===card.trip[i]))return fail('Der letzte Messwert auf diesem Kanal ist ein anderer.')
+      if(value==='D 76')return fail('Kanal D bleibt beim ersten Schub auf 72.')
+      return fail('Messreihe und Fahrtenbuch stimmen so nicht überein.')
     }
     case 2:{
       const letters=s.replaceAll(' ','')
-      if(/^[A-Z]{4}$/.test(letters))return fail('Die Spur fehlt. Schreibt ihr Kürzel hinter die Kamera.',true)
+      if(/^[A-Z]{4}$/.test(letters))return fail('Die Spur fehlt.',true)
       if(!/^[A-Z]{6}$/.test(letters))return bad
       const row=card.tables[0].rows.find(r=>String.fromCharCode(...(r[2]+' '+r[3]).split(' '))===letters)
-      if(!row)return fail('Vergleicht die Zeichen mit den Zahlen im Bordbild.')
-      if(row[1]!=='Bord')return fail('Das steht auf dem Prüfgerät. Aus welcher Zeile kommt das Kamerabild?')
-      if(row[0]!==ctx.frame)return fail('Vergleicht die Bildnummer mit dem letzten Halt.')
+      if(!row)return fail('Diese Zeichenfolge steht in keinem Paket.')
+      if(row[1]!=='Bord')return fail('Das Paket stammt vom Prüfgerät.')
+      if(row[0]!==ctx.frame)return fail('Die Spur gehört zu Bild 17.')
       return pass(letters.slice(0,4)+' '+letters.slice(4))
     }
     case 3:{
       const {name,size}=filmFields(text)
-      if(size.endsWith('b'))return fail('B bedeutet Byte, b bedeutet Bit. Gebt den Rest in Byte oder einer größeren Byte-Einheit an.',true)
+      if(size.endsWith('b'))return fail('B steht für Byte, b für Bit. Das Laufwerk zählt Byte.',true)
       const rest=bytes(size)
       if(!name||rest===null)return bad
       const {films,best,room}=storage(card)
       const film=films.find(f=>f.name===name)
       if(name===best.name && rest===film.free)return pass(name+' '+rest+' B')
-      if(rest===film.free)return fail('Der Film passt. Gibt es noch eine schärfere Aufnahme, für die der Platz reicht?')
-      if(name==='D' && rest===best.free)return fail('Hinter der Größe von D steht MiB. Wie viele Byte rechnet ihr pro Einheit?')
-      if(name===best.name && rest===room)return fail('Das ist der Platz vor dem Laden. Was bleibt nach dem Film?')
-      return fail('Prüft die Einheiten und den freien Platz nach Karte, Sonar und Film.')
+      if(rest===film.free)return fail('Die Datei passt. Die Gitterstäbe sind noch unscharf.')
+      if(name==='D' && rest===best.free)return fail('Film D ist in MiB angegeben.')
+      if(film.free<0n)return fail('Für diesen Film reicht der Speicher nicht.')
+      if(name===best.name && rest===room)return fail('Das ist der freie Platz vor dem Laden.')
+      return fail('Der freie Platz stimmt nicht mit der Belegung überein.')
     }
     case 4:{
       if(!webFields(text).every(Boolean))return bad
       const lines=preview(text),live=card.names.indexOf(ctx.live)
       if(live<0 || lines[live].tag!=='h1' || lines[1-live].tag!=='p')
-        return fail('Vergleicht die Kennungen mit beiden Quellen. Über welchem Bild steht die einzige Hauptüberschrift?')
-      if(lines.every(l=>l.ink))return fail('Die Regel trifft beide Zeilen. Markiert im Code, was sie gemeinsam haben.')
-      if(lines.some(l=>l.bg))return fail('Die Fläche hat die Farbe gewechselt. Welche Eigenschaft bestimmt die Schriftfarbe?')
-      return lines[live].ink?pass(text.toLowerCase()):fail('Welche Kennung trifft die Regel? Prüft Punkt und Schreibweise.')
+        return fail('Das Livebild hat keine eindeutige Hauptüberschrift.')
+      if(lines.every(l=>l.ink))return fail('Die Regel trifft beide Beschriftungen.')
+      if(lines.some(l=>l.bg))return fail('Die Regel färbt die Fläche.')
+      return lines[live].ink?pass(text.toLowerCase()):fail('Die Schrift über dem Livebild bleibt weiß.')
     }
     case 5:{
       const {bits,hex,valid}=pixels(text)
@@ -135,26 +137,26 @@ function judge(id,raw,card,ctx={}){
         if(c>=0)return fail('In Zeile '+(r+1)+', Spalte '+(c+1)+' fehlt noch ein Wert.',true)
       }
       if(hex.length!==2)return bad
-      if(asHex(bits)!==hex)return fail('Die beiden Schreibweisen ergeben verschiedene Zahlen. Vergleicht die Vierergruppen mit den Hexziffern.')
+      if(asHex(bits)!==hex)return fail('Bitfolge und Hexwert ergeben verschiedene Zahlen.')
       if(!rows.every((row,r)=>row.join('')===rows.at(-r-1).join('')) || rows[3].join('')!==bits ||
          !card.sums.every((sum,c)=>sum===rows.reduce((n,row)=>n+Number(row[c]),0)))
-        return fail('Vergleicht die ergänzten Punkte mit ihren Spiegelbildern und den Spaltensummen.')
+        return fail('Das Muster weicht vom Werftplan ab.')
       return pass(bits+' '+hex)
     }
     case 6:{
       const input=courseFields(text)
-      if(!ctx.address)return fail('Markiert zuerst die Meldung in der Tabelle. Sie bestimmt die Adresse des Empfängers.',true)
+      if(!ctx.address)return fail('Die Adresse fehlt. Markiert eine Meldung.',true)
       if(!input.complete)return bad
       const row=card.tables[0].rows.find(r=>address(r)===ctx.address)
-      const wrong=fail('Keine Freigabe. Prüft die Quelle mit Bojenkennung und Tiefe und vergleicht den Kurs mit der Meldung.')
+      const wrong=fail('Keine Freigabe. SOMA hält die Position.')
       if(!row || row[0]!==ctx.buoy || row[1]!==ctx.depth || typeof ctx.stern!=='boolean')return wrong
       const {sign,lever,bits,hex}=course(row,ctx.stern)
       if(input.sign!==sign)return wrong
-      if(input.lever!==lever)return input.hex===hex?fail('Euer Pfeil zeigt im Kamerabild auf die andere Seite als euer Buchstabe. Dreht den Plan so, dass der Bug von euch wegzeigt.'):wrong
+      if(input.lever!==lever)return input.hex===hex?fail('Der Pfeil im Kamerabild zeigt zur anderen Seite als das Bildzeichen.'):wrong
       if(input.hex===hex)return pass([sign,lever,hex].join(' '))
-      if(input.hex===asHex(reverse(bits.slice(0,4))+reverse(bits.slice(4))))return fail('Die beiden Vierergruppen sind einzeln gedreht. Welche Lampe sitzt von außen ganz links?')
-      if(input.hex===asHex(reverse(parseInt(ctx.buoy,16).toString(2).padStart(8,'0'))))return fail('Vergleicht das Muster am Tor mit der Kennung auf der Boje. Welches davon liest der Empfänger?')
-      return fail('Der Empfänger erkennt das Muster nicht. Lest die Leiste von seiner Seite aus.')
+      if(input.hex===asHex(reverse(bits.slice(0,4))+reverse(bits.slice(4))))return fail('Die beiden Vierergruppen sind einzeln gedreht.')
+      if(input.hex===asHex(reverse(parseInt(ctx.buoy,16).toString(2).padStart(8,'0'))))return fail('Das ist die gespiegelte Kennung der Boje.')
+      return fail('Der Empfänger erkennt das Muster nicht.')
     }
     default:return bad
   }
@@ -162,7 +164,7 @@ function judge(id,raw,card,ctx={}){
 function fresh(){
   return {version:2,active:1,started:false,done:[],answers:{},notes:{},team:'',report:'',
     drafts:{},undo:{},panes:{},address:'',undoAddress:'',large:false,contrast:false,quiet:false,
-    prolog:null,scene:null,compared:false,received:3,view:'play',frame:0}
+    full:false,marked:false,hidden:false,replay:false,prolog:null,scene:null,compared:false,received:3,view:'play',frame:0}
 }
 function valid(s,introLength){
   const str=v=>typeof v==='string' && v.length<=5000
@@ -172,8 +174,9 @@ function valid(s,introLength){
     ![s.started,s.large,s.contrast,s.quiet,s.compared].every(x=>typeof x==='boolean') ||
     ![s.team,s.report,s.address,s.undoAddress].every(str)||!index(s.frame,3)||!index(s.received,1000000)||
     !(s.prolog===null || index(s.prolog,introLength)) ||
+    ['full','marked','hidden','replay'].some(k=>k in s && typeof s[k]!=='boolean')||
     !['play','end','film','balance'].includes(s.view)||(!s.done.includes(6)&&s.view!=='play')||
-    ![null,'short','compare','pair','course'].includes(s.scene))return false
+    ![null,'short','compare','pair','second','course','passage'].includes(s.scene))return false
   const done=[]
   for(const id of s.done){
     if(done.includes(id)||!available(done).includes(id))return false
@@ -184,7 +187,7 @@ function valid(s,introLength){
   if(!s.started && done.length || !open.includes(s.active) || !keys(s.answers,done)||!done.every(i=>s.answers[i])||
     ![s.notes,s.drafts,s.undo].every(o=>keys(o,open)) ||
     !keys(s.panes,open,p=>obj(p)&&Object.values(p).every(v=>typeof v==='boolean'||Number.isFinite(v))))return false
-  return (!s.scene || ({short:s.active===1,compare:done.includes(1),pair:open.includes(4),course:s.active===6})[s.scene])
+  return (!s.scene || ({short:s.active===1,compare:done.includes(1),pair:open.includes(4),second:open.includes(4),passage:done.includes(6),course:s.active===6 && courseFields(s.drafts[6]||'').complete})[s.scene])
 }
 globalThis.Soma={ids,available,clean,answer,options,webFields,preview,bytes,storage,filmFields,pixels,group,
   address,courseFields,course,facts,judge,fresh,valid}

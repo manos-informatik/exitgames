@@ -54,9 +54,9 @@ test('Eingaben, Einheiten, Formfehler und Kontrollfälle',()=>{
   for(const letter of 'ABCD')for(let n=0;n<100;n++)assert.equal(correct(1,letter+n),letter==='C'&&n===76)
   assert.equal(storage(cards[3]).films[3].free,-6632960n)
   assert.deepEqual(pixels('solve 0010 1101 0x2d'),{bits:'00101101',hex:'2D',valid:true})
-  for(const [id,value,pattern] of [[1,'C',/Tiefe fehlt/],[1,'D 76',/zweimal/],[2,'HOCH TV',/Prüfgerät/],
-    [2,'HECK FB',/Bildnummer/],[2,'HECK',/Spur fehlt/],[3,'A 100 MB',/schärfere/],[3,'D 40 MB',/MiB/],
-    [3,'C 40 Mb',/Bit/],[4,'p licht h1 licht .licht color',/beide Zeilen/],[4,'p licht h1 still .still background-color',/Fläche/],
+  for(const [id,value,pattern] of [[1,'C',/Tiefe fehlt/],[1,'D 76',/ersten Schub/],[2,'HOCH TV',/Prüfgerät/],
+    [2,'HECK FB',/Bild 17/],[2,'HECK',/Spur fehlt/],[3,'A 100 MB',/unscharf/],[3,'D 40 MB',/MiB/],
+    [3,'C 40 Mb',/Bit/],[4,'p licht h1 licht .licht color',/beide Beschriftungen/],[4,'p licht h1 still .still background-color',/Fläche/],
     [5,'00?01101 2D',/Zeile 4, Spalte 3/],[5,'00101101 D2',/verschiedene Zahlen/],
     [6,'L links AC',/Pfeil/],[6,'L rechts CA',/Vierergruppen/],[6,'L rechts B4',/Kennung/]]){
     assert.match(check(id,value).reason,pattern)
@@ -129,6 +129,23 @@ test('Startdaten und getrennte Freigaben',()=>{
   assert.doesNotMatch(JSON.stringify(cards[6]),/Ida möchte|Kreis größer/)
 })
 
+test('Die zweite Beobachtung und die Auflösung erscheinen erst in ihrer Szene',()=>{
+  const success=i=>Bord.content[Bord.files[i][1]]
+  const {comparison,again,realization,filmCaption}=cards[4]
+  assert.match(comparison,/Rechts zwischen/)
+  assert.doesNotMatch(comparison+filmCaption,/noch einmal|Schleife|wieder|live/i)
+  assert.match(again,/noch einmal/)
+  assert.match(realization,/letzten Sommer/)
+  assert.doesNotMatch(JSON.stringify([Bord.intro,Bord.short,...[1,2,3,4,5].map(success)]),/Felsblock|Kreis größer/)
+  assert.match(success(6).rescue,/Felsblock/)
+  assert(success(6).frames.at(-1).endsWith('„Ich muss den Kreis größer machen.“'))
+  for(const [i,n] of [1,2,14].entries()){
+    const svg=readFileSync('dist/riff'+(i+1)+'.svg','utf8')
+    assert.equal((svg.match(/<circle cx=/g)||[]).length,n)
+    assert.match(svg,/cx="154" cy="77"/)
+  }
+  assert.doesNotMatch(readFileSync('dist/film.svg','utf8'),/animation|keyframes/)
+})
 test('Relative Verweise der Unterlagen und Spielressourcen',async()=>{
   const {existsSync}=await import('node:fs')
   const {dirname,resolve}=await import('node:path')

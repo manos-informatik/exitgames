@@ -1,6 +1,8 @@
-Arbeitslaufwerk · Riffvideo schreibgeschützt
-Kapazität  Belegt  Karte   Sonar
-1 TB       998 GB  650 MB  350 000 kB
+RIFF / Nachtwache / Aufnahme vollständig · schreibgeschützt
+
+SOMA · Arbeitslaufwerk mit Riffaufnahme
+Kapazität  Belegt  Karte (fest)  Sonar (fest)
+1 TB       998 GB  650 MB        350 000 kB
 
 Vergleichsfahrt · gleicher Ausschnitt und gleiche Dauer
 Film  Bildbreite  Speicher

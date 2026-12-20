@@ -53,10 +53,16 @@ for file in Path('dist/daten').glob('*.js'):
     if card['id'] == 5:
         for row in card['tables'][0]['rows']:
             assert ''.join('<td>'+str(c)+'</td>' for c in row) in task
+    elif card['id'] == 3:
+        directory, files = card['data'].split('\n\n', 1)
+        assert directory in task and files in task and task.index(directory) < task.index(card['scene'])
     else:
         assert card['data'] in task
     if card['id'] == 4:
-        assert all(p in allfiles['04/Vergleich.html'].decode() for p in card['comparison'].split('\n\n'))
+        pair = allfiles['04/Vergleich.html'].decode()
+        assert pair.index(card['comparison']) < pair.index('<details') < pair.index(card['again'])
+        assert card['realization'] not in pair
+        assert 'class="paper"' in pair and 'class="delay"' in pair
 
 
 def data(n):
@@ -105,6 +111,7 @@ def solve(seed):
     assert films['D'][1] == -6632960
 
     grid = {r[1]: r[2:] for r in map(str.split, lines(5)) if r[:1] == ['Zeile']}
+    grid['4'] = next(row[3:] for row in map(str.split, lines(5)) if row[:3] == ['4', '·', 'Kennung'])
     sums = list(map(int, next(x for x in lines(5) if x.startswith('Summe')).split()[1:]))
     bits = ''
     for col, n in enumerate(sums):

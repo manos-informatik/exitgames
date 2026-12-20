@@ -20,51 +20,52 @@ export const glossary = {
   Lotse:'Ein Lotse weist den Weg. Eine Boje markiert eine Stelle im Wasser und kann Signale senden.'
 }
 export const exercise = {
-  title:'Funkprobe', scene:'„Ich schalte hier oben die Lampe ein. Seht ihr das bei euch auch?“',
-  goal:'Gebt probeweise AUS ein und drückt Enter.', data:'Decklampe AN · Motor AUS',
-  format:'Zustand der Decklampe',example:'AUS',terms:['Daten'],
-  hints:['Welches Gerät ist gefragt?', 'Lest rechts neben dem Gerät.', 'Sucht die Decklampe.', 'Streicht die Motorzeile.'],
-  success:'Die Lampe leuchtet. Die Verbindung steht.'
+  title:'Funkprobe', scene:'„Ist die Decklampe bei euch an?“',
+  goal:'Zustand der Decklampe', data:'Decklampe AN\nMotor     AUS',
+  format:'AN oder AUS',example:'',terms:['Daten'],
+  hints:['Welches Gerät ist gefragt?', 'Lest rechts neben dem Gerät.', 'Sucht die Decklampe.', 'Deckt die Motorzeile ab.'],
+  success:'„Dann kommt bei euch dasselbe an wie bei mir.“'
 }
-export const briefing = 'Beim Rückweg durch eine Basalthöhle stürzt vor dem unbemannten Tauchboot SOMA eine Felswand ein. Jona sitzt auf dem Forschungsschiff am Steuer. Auf eurem Bildschirm steht dreimal die 76. An der alten Messstation gibt es einen Weg hinaus. Welche Anzeige bringt euch dorthin?'
-export const short = 'Ein Felssturz hat SOMA den Rückweg versperrt. Vom Forschungsschiff aus muss Jona das unbemannte Boot rückwärts durch die alte Messstation steuern. Die Beschriftungen am Steuerstand sind ausgefallen. Vom Film an Bord haben wir hier oben ein einziges Bild. Ida hat den hellen Punkt eingekreist. Sie sagt, das Riff leuchtet. Jona tippt auf einen kaputten Pixel.'
+export const briefing = 'Auf dem Forschungsschiff übernehmt ihr das Ersatzpult. Jona steuert von hier das unbemannte Tauchboot SOMA. An Bord des Boots liegt die einzige vollständige Aufnahme der Nachtwache.'
+export const short = "Auf dem Forschungsschiff zieht Jona euch einen Stuhl ans Ersatzpult. Vor dem Bug des kleinen Tauchboots SOMA liegt nur noch Geröll.\n\n„Zum Drehen ist es zu eng. Ich muss sie rückwärts durch die Gitter der alten Messstation ins offene Meer steuern. In SOMA sitzt keiner. Aber der ganze Film von letzter Nacht ist noch da unten.“\n\nJona tippt auf das einzige Foto vom Riff, das hier oben gespeichert ist. „Ida von der Nachtwache sagt, der Punkt im blauen Kreis ist gewandert. Ich soll sie wecken, sobald wir den Film haben.“\n\nAuf Jonas Pult fehlen die Beschriftungen. Auf eurem laufen noch vier Messreihen. „Seitwärts komme ich noch an die Gitter ran. Wenn sie dabei absackt, hängen wir am Rahmen.“"
 export const received = 'EMPFANG   … 76'
 export const captions = {
   riff1:'Der helle Punkt sitzt in Idas blauem Kreis. Oben rechts ist ein weiterer Punkt.',
-  riff2:'Neben dem Kreis und weiter oben leuchten neue Punkte.',
-  riff3:'Eine blaue Linie verzweigt sich über das Riff. Der defekte Bildpunkt oben rechts bleibt stehen.',
+  riff2:'Zwei Lichter im Kreis. Das zweite sitzt knapp rechts über dem ersten. Oben rechts bleibt der einzelne Punkt.',
+  riff3:'Eine blaue Linie verzweigt sich über das Riff. Der einzelne Punkt oben rechts bleibt stehen.',
   fels:'Der Rückweg vor dem Bug ist verschüttet. Ein Stein liegt auf der gelben Kufe.',
   plan:'Hinter SOMA liegen die Gitter der alten Messstation. Vor dem Bug liegt der Felssturz.',
   blick:'Die Heckkamera blickt nach hinten zu den Gittern. Der Bug zeigt zum Fels.',
   karte:'Der alte Weg führt durch die Messstation. Im heutigen Sonarbild ist es zum Wenden zu eng.',
-  archiv:'14. August, Vorjahr · Zwei schiefe Pfosten.',
-  sand:'Zwei schiefe Pfosten im dichten Sand. Die Gitter sind verdeckt.',
-  film:'Rechts steht das Gitter offen. Eine helle Wolke zieht immer wieder denselben Bogen.',
+  archiv:'14. August, Vorjahr · Der schiefe Pfosten im Ausschnitt.',
+  sand:'Die Pfosten im dichten Sand. Die Gitter sind verdeckt.',
+  film:'Rechts steht das Gitter offen. Eine helle Wolke vor dem rechten Pfosten.',
   tafel:'Zwischen den Pfosten leuchtet eine Tafel. In der Bildkopie fehlen Punkte.',
-  bojen:'Zwei Bojen übereinander an jedem Ort. Die obere hängt auf 72 m, die untere auf 76 m.',
-  tor:'Der Blick des Lotsen geht von innen zum Meer. Die Heckkamera zeigt zum Meer, der Bug ins Becken.',
-  tang:'Das Gitter im Heckbild hebt sich mit einem Büschel Tang.'
+  bojen:'Messstation und Nachbarhöhle haben je zwei Bojen. Die obere hängt auf 72 m, die untere auf 76 m.',
+  tor:'Der Blick des Lotsen geht von innen zum Meer. Die Heckkamera zeigt zum Meer, der Bug ins Becken. An der Torleiste liegt der Empfänger außen. Innen zählen die Lampen von 1 bis 8, außen von 8 bis 1.',
+  tang:'Links hebt sich das Gitter. Rechts steckt ein Felsblock zwischen den Streben.',
+  sonne:'SOMA an der Wasseroberfläche im Morgenlicht.'
 }
 export const intro = [
-  {"title": "Nach der Nachtwache", "text": "Auf dem Monitor hat jemand mit blauem Filzstift einen Kreis um einen hellen Punkt gezogen. Der Kreis ist so klein, dass Jona ihn mit der Kuppe des kleinen Fingers zudecken kann.\n\n„Ida hat mich heute Nacht um drei aus der Koje geholt. Sie sagt, da unten leuchtet das Riff.“\n\nJona nimmt den Finger weg. Der Punkt sitzt immer noch genau in der Mitte.\n\n„Ich hab ihr gesagt, dass der Bildschirm oben rechts auch so einen hat.“", "pic": "riff1"},
-  {"title": "Auf dem Rückweg", "text": "Neben dem Standbild läuft die Kamera am Bug von SOMA. Im Lichtkegel trudeln ein paar Steinchen nach unten. Eins bleibt auf der gelben Kufe liegen.\n\nDann kippt die ganze Felswand ins Bild.\n\nJona zieht den Fahrhebel zurück. Das Bild friert ein. Im kleinen Fenster darunter steht eine Zahl. Die nächste Zeile sieht genauso aus. Und die dritte auch.", "pic": "fels"},
-  {"title": "Am Ersatzpult", "text": "„Der Eingang ist zu.“ Jona zieht den zweiten Stuhl ans Pult. „An Bord ist niemand.“ Jona tippt auf den blauen Kreis. „Das hier ist das einzige Bild, das wir oben haben. Der Rest vom Film ist noch auf SOMA.“\n\nAm Steuerstand fehlen die Beschriftungen der Messwerte. Auf dem Ersatzpult laufen die Zahlen weiter. Auf dem Papierplan fährt Jona mit dem Fingernagel an der Höhlenwand entlang. Dort, wo der Plan jahrelang geknickt war, ist die Tinte ab.\n\n„Hinter uns sind die beiden Gitter der alten Messstation. Zum Umdrehen ist es zu eng. Wir müssen rückwärts raus. Ich hab noch die Steuerung. Was kriegt ihr auf eurer Seite rein?“", "pic": "plan"},
+  {"title": "Wachwechsel", "pic": "riff1", "text": "Unter dem Forschungsschiff ist SOMA auf dem Heimweg vom Riff. Jona steuert das kleine gelbe Tauchboot von der Brücke aus. Der Platz am zweiten Pult wird gerade frei.\n\nIda von der Nachtwache steckt schon mit einem Arm in der Jacke. Mit der freien Hand malt sie einen blauen Kreis auf den Monitor. Jona kann ihn mit der Kuppe des kleinen Fingers zudecken.\n\n„Du weißt schon, dass der da oben rechts auch leuchtet?“, sagt Jona.\n\n„Seit wir das Schiff haben. Der hier ist vorhin ein Stück gewandert.“\n\nJona hebt den Finger. „Auf dem Foto?“\n\n„Gerade eben, als die Kamera noch lief. Dann war das Bild weg.“ Ida legt den Stift neben die Tastatur. „Wenn ihr den Film habt, weckt mich. Auch wenn ich gerade erst eingeschlafen bin.“"},
+  {"title": "Auf dem Rückweg", "pic": "fels", "text": "Neben dem Foto läuft die Kamera am Bug von SOMA. Ein paar Steinchen trudeln durch den Lichtkegel. Eins bleibt auf der gelben Kufe liegen.\n\nDann kippt die ganze Felswand ins Bild.\n\nJona lässt den Fahrhebel los. Das Bild friert ein."},
+  {"title": "Am Ersatzpult", "pic": "plan", "text": "„Zum Glück sitzt in SOMA keiner.“ Jona schaut zu dem kleinen blauen Kreis hinüber. „Das ist das einzige Foto vom Riff, das wir hier oben gespeichert haben. Der ganze Film ist noch da unten.“\n\nAuf eurem Pult springen die Zahlen weiter. Auf Jonas Monitor sind die Beschriftungen verschwunden.\n\nJona dreht den Plan zu euch. „Hier sind wir.“ Ein Finger liegt auf dem kleinen gelben Boot. „Vorn ist zu. Hinten, bei den beiden Gittern der alten Messstation, geht’s ins offene Wasser.“\n\n„Zum Drehen reicht der Platz nie.“ Jona lässt den Finger rückwärts über das Papier gleiten. „Ich kann sie seitlich versetzen. Aber wenn sie mir dabei absackt, hängen wir unten am Rahmen.“"}
 ]
-export const comparison = "Das Pult stellt die beiden Bilder nebeneinander. Über dem einen steht „HECK FB“, über dem anderen „HECK SW“. Beide Bilder zeigen dieselben schiefen Pfosten. Auf einem steht das rechte Gitter offen. Dahinter schimmert das Meer. Eine milchige Wolke zieht vorbei.\n\nJona legt die Hand auf den Hebel. „Rechts zwischen den …“\n\nDie Wolke zieht noch einmal genau denselben Bogen.\n\n„Moment. Welches davon läuft gerade in der Schleife?“"
+export const comparison = 'Jona legt die Hand auf den Hebel. „Genau wie damals. Rechts zwischen den …“'
 export const ending = {
-  rescue:"Das Gitter links im Heckbild ruckt. Ein Büschel Tang hängt an der untersten Strebe und fährt mit nach oben.\n\n„Ein Stück nach rechts“, sagt Jona leise. „Und jetzt rückwärts.“\n\nDer Pfosten wandert an den Bildrand. Für einen Augenblick füllt der Tang den ganzen Monitor aus. Dann wird das Wasser hell.\n\nOben an der Reling pfeift jemand. Die gelbe Nase von SOMA stößt durch die Oberfläche.",
+  rescue:"Das linke Gitter ruckt. Ein Büschel Tang hängt an der untersten Strebe und fährt mit nach oben.\n\n„Ein Stück nach rechts“, sagt Jona. „Und jetzt rückwärts.“\n\nDer schiefe Pfosten gleitet am Rand des Heckbilds vorbei. Dicht neben ihm reißt der Sand auf. Dort, wo im Sommer das Wasser frei war, steckt ein kantiger Felsblock zwischen den Streben.\n\nJona sieht noch hin, als der Tang schon den ganzen Bildschirm füllt.\n\nDann wird das Wasser hell.",
+  surface:'Oben an der Reling pfeift jemand. Die gelbe Nase von SOMA stößt durch die Oberfläche.',
   frames:[
-    "Eine halbe Stunde später hängt SOMA im Kran. Jona öffnet die Datei von letzter Nacht.\n\nDas erste Bild kennt ihr schon. Der helle Punkt sitzt genau in Idas Kreis.",
-    "Im nächsten Bild leuchtet ein zweiter Punkt knapp daneben. Dann einer weiter oben, noch einer.",
-    "Eine blaue Linie läuft über den Fels, verzweigt sich und zieht sich über das ganze Riff.\n\nJona greift zum Bordtelefon.\n\n„Ida? Ich bin’s. Hast du den blauen Stift noch?“\n\n„Der liegt doch neben deiner Tastatur.“\n\n„Ich muss den Kreis größer machen.“"
-],
-  report:'Ida möchte wissen, warum Jona nach rechts gesteuert hat. Zeigt ihr zwei Stellen am Pult, die das erklären.'
+    "Eine halbe Stunde später hängt SOMA im Kran. Jona zieht den Stuhl heran, auf dem ihr vorhin gesessen habt. Der blaue Stift rollt über den Tisch. Jona fängt ihn auf, ohne hinzusehen.\n\nIm ersten Bild sitzt das Licht genau in Idas Kreis.",
+    "Im zweiten leuchtet es ein Stück weiter rechts.\n\n„Sie hatte recht.“ Jona beugt sich vor. „Wartet mal. Der erste ist ja auch noch da.“",
+    'Eine blaue Linie läuft über den Fels, verzweigt sich und zieht sich über das ganze Riff.\n\nJona greift zum Bordtelefon. Es klingelt nur einmal.\n\n„Habt ihr den Film?“\n\nJona schaut auf den Stift in der Hand. „Ja. Und deinen Stift hab ich auch.“\n\nEinen Moment ist es still. „Wozu brauchst du den?“\n\n„Ich muss den Kreis größer machen.“'
+  ]
 }
 export const sheets = [
 {
-  title:"Zwei Anzeigen",
-  scene:"„Als der Brocken runterkam, waren wir schon beim zweiten Halt. Ich kann die Tiefe halten lassen, wenn ihr mir sagt, an welcher Leitung der Tiefenmesser hängt.“",
-  goal:"Welcher Kanal misst die Tiefe? Gebt den Buchstaben und die Tiefe beim letzten Halt ein.",
+  title:"Zweiter Halt",
+  scene:"„Beim zweiten Halt kam der Brocken runter. Auf welcher Leitung hab ich die Tiefe?“",
+  goal:"Welcher Kanal misst die Tiefe? Wie tief war SOMA beim zweiten Halt?",
   hints:[
     "Welche Reihen sehen am Ende genau gleich aus?",
     "Beim Abtauchen wächst die Zahl. Während eines Halts bleibt sie stehen.",
@@ -74,9 +75,9 @@ export const sheets = [
   ...station1()
 },
 {
-  title:"Das letzte Standbild",
-  scene:"„Ich seh zwei Pfosten. Wenn ich näher ranzoome, seh ich zwei dickere Pfosten. Kriegt ihr raus, welche Kamera mir das schickt?“",
-  goal:"Sucht das Bordbild vom letzten Halt. Lest den Namen der Kamera und das Kürzel der Bildspur. Gebt beides ein.",
+  title:"Das letzte Bordbild",
+  scene:"„Ich seh zwei Pfosten. Wenn ich näher ranzoome, seh ich zwei dickere Pfosten.“",
+  goal:"Welche Kamera und welche Spur gehören zum letzten Halt?",
   hints:[
     "Welche zwei Zeilen tragen dieselbe Bildnummer? Woher kommen sie?",
     "In der ASCII-Tafel gehört zu jeder Zahl ein Zeichen. Haltet die beiden letzten Zahlen als Paar zusammen.",
@@ -87,8 +88,8 @@ export const sheets = [
 },
 {
   title:"Die Aufnahme vom letzten Sommer",
-  scene:"„Letzten Sommer sind wir die Strecke abgefahren. Im kleinen Bild laufen die Stäbe der beiden Gitter zu einem grauen Fleck zusammen.“",
-  goal:"Ladet die Karte, das Sonarbild und die schärfste Filmfassung, die noch passt. Wie viel Platz bleibt danach frei? Gebt den Buchstaben des Films und den Rest mit Einheit ein.",
+  scene:"„Die Kamera hat also weitergefilmt.“ Jona atmet aus. „Für den ganzen Film bräuchten wir über diese Leitung Tage.“\n\nIm Archiv auf dem Schiff liegen vier Fassungen eines kurzen Films. Um den alten Weg ins heutige Bild einzublenden, braucht SOMA einen davon zusammen mit Karte und Sonarbild auf dem Laufwerk.\n\n„In der kleinen Aufnahme sieht das ganze Gitter aus wie ein grauer Fleck.“",
+  goal:"Welcher Film zeigt die meisten Details und passt noch auf das Laufwerk? Wie viel bleibt frei?",
   hints:[
     "Welche Dateien braucht ihr bei jeder Fahrt, egal welchen Film ihr wählt?",
     "Bei MB und kB liegt zwischen zwei Stufen der Faktor 1000. Was ändert sich bei MiB?",
@@ -99,8 +100,8 @@ export const sheets = [
 },
 {
   title:"Welches Bild läuft gerade?",
-  scene:"„Könnt ihr mir die Kamera, die jetzt läuft, groß drüberschreiben? Wenn die Sonne hier reinscheint, kann ich die Farben kaum auseinanderhalten.“",
-  goal:"Macht die Kennung des Livebilds zur einzigen Hauptüberschrift. Ihre Schrift soll orange sein. Setzt die Kennung der Aufnahme aus dem Archiv als Absatz in weißer Schrift. Beide Hintergründe bleiben dunkel.",
+  scene:"„Wenn ich hier umschalte, tauschen die Bilder die Plätze.“ Jonas Hand schwebt noch über dem Hebel. „Wo seh ich, was da unten jetzt passiert?“",
+  goal:"Livebild als einzige Hauptüberschrift, Schrift orange. Archiv als weißer Absatz. Beide Flächen dunkel.",
   hints:[
     "Welche Kennung findet ihr beim letzten Bordbild? Welche beim Film vom letzten Sommer?",
     "Schaltet in der Vorschau die Farbe aus. Welche Zeile bleibt als Überschrift erkennbar?",
@@ -111,8 +112,8 @@ export const sheets = [
 },
 {
   title:"Löcher im Bild",
-  scene:"„Die Fragezeichen bleiben, auch wenn ich das Bild noch mal lade. Auf der Rückseite vom Plan hat jemand die Lampen nachgezählt.“",
-  goal:"Ergänzt die fehlenden Punkte. Die vierte Zeile ist die Kennung der Boje. Übertragt sie als acht Bits und zwei Hexziffern.",
+  scene:"„Diese Tafeln hängen an den Lotsenbojen vor den Gittern“, sagt Jona. „Die Station misst, wo noch ein Boot durchpasst. Mit der Kennung finden wir die Meldung unserer Boje.“\n\nAuf dem Pult erscheint die vergrößerte Bildkopie. „Ich hab sie zweimal angefordert. Immer dieselben Löcher.“",
+  goal:"Ergänzt die Lücken. Welche Kennung steht in Zeile 4? Gebt sie binär und in Hex an.",
   hints:[
     "Liegen in einer Spalte jemals zwei Fragezeichen?",
     "Legt ein Lineal auf die mittlere Reihe. Welche Punkte liegen gleich weit darüber und darunter?",
@@ -123,8 +124,8 @@ export const sheets = [
 },
 {
   title:"Das Echo der 76",
-  scene:"„Der Sand ist jetzt überall. Ich sehe gerade noch die Spitze vom linken Pfosten. Wenn ich hier am Hebel nach links drücke, wo landet SOMA dann bei euch im Bild?“",
-  goal:"Wählt die Meldung zu eurer Boje und Tiefe. Welches Zeichen steht für die Durchfahrt? In welche Richtung muss Jona den Hebel schieben? Sendet das Zeichen, die Hebelrichtung und das Echo in Hex.",
+  scene:"Jona legt den Bleistift auf den Plan, die Spitze zum Bug. „Danach richtet sich mein Hebel. Ihr guckt hinten raus.“ Jona tippt den Stift von der Seite an. „Wenn ich jetzt schiebe, an welchem Pfosten kommen wir dann vorbei?“",
+  goal:"Welche Meldung gehört zu SOMA? Legt Bildseite, Hebelrichtung und Echo fest.",
   hints:[
     "Welche Zeilen passen zur Boje? Welche davon liegt auf Höhe des Boots?",
     "Lest die Überschriften über den beiden Zahlen. Für welche Spalte braucht ihr die Zeichentabelle?",
@@ -144,7 +145,9 @@ function station1() {
       'Anschlüsse · A und B am Akku. C und D am Messblock.',
       'Werftprobe · Beim ersten Schub reagiert der Tiefenmesser sofort.'],
     success:{
-      text:'Jona · „Die Tiefe halte ich jetzt. Guckt mal unten. Schon wieder eine 76.“\nPult · Bild 18 liegt vor. Kamera und Kartenarchiv sind erreichbar.',
+      text:"Die Linie auf dem Schreiber wird waagerecht. Jona nimmt die Hand vom Regler. Die Linie bleibt, wo sie ist.\n\n„Gut. Jetzt hält sie sich von allein.“",
+      signal:"„Da ist sie schon wieder.“ Jona schiebt den Stuhl näher. „Wer schickt uns denn da was?“",
+      choice:"„Als wir letzten Sommer hier durch sind, konntest du jede Schraube an den Gittern zählen. Jetzt seh ich vor lauter Sand kaum die Pfosten.“\n\nNeben dem Empfänger blinkt eine Bildnummer. Jona zieht die Schublade unter dem Pult auf. Auf der Innenseite klebt ein Zettel mit den Daten der alten Messfahrten.",
       fact:['Bordschreiber','Kanal C · 76 m · Bild 18','Tiefenhaltung an. Der Empfang läuft unabhängig weiter.']
     }
   }
@@ -157,15 +160,16 @@ function station2() {
     ])],
     ascii,probe:'H O C H   T V',notes:asciiHelp,
     success:{
-      text:'Pult · Bild 18 · HECK SW · Schwarzweißbild\nJona · „Die Kamera sitzt hinten. Ich zeichne euch den Blickwinkel ein.“',
-      fact:['Empfänger','Bild 18 · HECK SW','Die Kamera blickt nach hinten.']
+      text:"EMPFÄNGER   Bild 18 · Bord · HECK SW",
+      first:"Für einen Augenblick reißt der Sand auf. Einer der Pfosten steht so schief, dass seine Spitze fast den Bildrand berührt. Dann ist wieder alles grau.\n\n„Den kenn ich.“ Jona fährt mit dem Finger die Liste an der Schublade hinunter. „August. Wir sind damals ganz dicht daran vorbeigefahren. Wenn wir die Aufnahme finden, weiß ich wieder, wo die Gitter anfangen.“",
+      fact:['Empfänger','Bild 18 · HECK SW','Die Heckkamera blickt zum Meer.']
     }
   }
 }
 function station3() {
   return {
-    name:'Kartenarchiv',format:'Film und Rest mit Einheit',example:'A 12 MB',terms:['Speicher','Auflösung'],
-    tables:[table('Arbeitslaufwerk · Riffvideo schreibgeschützt',['Kapazität','Belegt','Karte','Sonar'],
+    name:'Kartenarchiv',directory:'RIFF / Nachtwache / Aufnahme vollständig · schreibgeschützt',format:'Film und Rest mit Einheit',example:'A 12 MB',terms:['Speicher','Auflösung'],
+    tables:[table('SOMA · Arbeitslaufwerk mit Riffaufnahme',['Kapazität','Belegt','Karte (fest)','Sonar (fest)'],
       [['1 TB','998 GB','650 MB','350 000 kB']]),
       table('Vergleichsfahrt · gleicher Ausschnitt und gleiche Dauer',['Film','Bildbreite','Speicher'],[
         ['A','1280 Pixel','900 MB'],['B','2560 Pixel','1,1 GB'],['C','1600 Pixel','960 000 kB'],['D','1920 Pixel','960 MiB']
@@ -173,23 +177,27 @@ function station3() {
     notes:['Je mehr Bildpunkte, desto klarer die Streben.','Je Schritt × 1000 · TB → GB → MB → kB → B',
       '1 MB = 1000 kB = 1 000 000 B','1 MiB = 1024 KiB = 1 048 576 B'],
     success:{
-      text:'Archiv · Vergleichsfahrt · 14. August, Vorjahr · Film C · 40 MB frei\nJona · „Den Pfosten kenn ich. Wir haben damals eine halbe Stunde versucht, den gerade zu kriegen. Und dann kam die Flut.“',
+      text:"ARCHIV   14. August, Vorjahr · Film C · 40 MB frei",
+      memory:"„Eine halbe Stunde haben wir versucht, den gerade zu kriegen. Dann kam die Flut.“ Jona grinst.",
+      first:"„Von welcher Seite gucken wir heute eigentlich drauf?“\n\nIm Empfänger liegen drei Pakete. Zwei tragen die Nummer des letzten Halts.",
       fact:['Kartenarchiv','Film C · 40 MB frei','Die Pfosten sind zu erkennen. Zum Wenden ist es zu eng.']
     }
   }
 }
 function station4() {
   return {
-    name:'Webwerkstatt',format:'Entwurf am Pult',example:'',terms:['HTML','CSS'],
-    comparison,filmCaption:captions.film,names:['HECK FB','HECK SW'],archive:'HECK FB',
+    name:'Webwerkstatt',format:'Element und Klasse je Spur, dann Selektor und Eigenschaft',example:'',terms:['HTML','CSS'],
+    comparison,again:'Die Wolke zieht noch einmal am selben Pfosten vorbei.',
+    realization:'Jona zieht die Hand vom Hebel. „Das war letzten Sommer. Ich wär da jetzt reingefahren.“',
+    request:'„Schreibt mir die laufende Kamera groß drüber. Ich will das beim Umschalten sofort sehen.“',
+    filmCaption:captions.film,names:['HECK FB','HECK SW'],archive:'HECK FB',
     initial:'p licht p licht .licht background-color',
-    notes:['Empfänger · Bild 18 · HECK SW · Schwarzweißbild','Archiv · 14. August, Vorjahr · Film C · HECK FB · Farbbild',
-      'Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.',
+    notes:['Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.',
       'HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.',
       'CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.',
       'color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.'],
     success:{
-      text:'Jona · „Die freie Durchfahrt war auf dem alten Film.“ Jona nimmt die Hand vom Hebel. „Da, zwischen den Pfosten. Könnt ihr die kleinen Lampen größer machen?“',
+      text:"Jona vertauscht die beiden Bilder. Die große Überschrift wandert mit. Darunter wirbelt immer noch Sand.\n\n„Gut, dass ich euch gefragt hab.“\n\nIm Sand blitzt etwas auf. Für einen Augenblick sieht es aus wie der Punkt in Idas Kreis. Dann taucht direkt daneben eine ganze Reihe Lichter auf. Sie stehen schnurgerade.\n\n„Geht mal näher ran.“",
       fact:['Ersatzpult','HECK SW ist die einzige orange Überschrift.','Auf dem Livebild ist die Tafel zu erkennen.']
     }
   }
@@ -201,7 +209,8 @@ function station5() {
     notes:['1 = an · 0 = aus · ? = in der Bildkopie verloren. Die Lampen selbst funktionieren.',
       'Die Spiegelachse verläuft waagerecht durch Zeile 3. Die Summe zählt die leuchtenden Punkte jeder Spalte.',...hexHelp],
     success:{
-      text:'Pult · Bild ergänzt · Boje 2D\nJona · „Auf dem Plan steht zweimal 2D. Die eine hängt vier Meter über der anderen.“',
+      text:"Jona setzt die Bleistiftspitze neben die Kennung. Dann wandert sie auf dem Plan ein Stück nach oben.\n\n„Moment. Die steht hier zweimal.“",
+      levels:"Zwischen den beiden Bojen liegen vier Meter. Oben kann der Weg frei sein und unten liegt schon Geröll vor dem Gitter.",
       fact:['Leuchttafel','Zeile 4 · 0010 1101 · 2D','Zwei Bojen tragen dieselbe Kennung.']
     }
   }
@@ -212,10 +221,10 @@ function station6() {
     tables:[table('Lotsenanlage · Messstation',['Boje','Tiefe','Torleiste innen','Seite (ASCII)'],[
       ['53','76 m','1010 0011',82],['2D','72 m','0100 1101',82],['2D','76 m','0011 0101',76],['53','72 m','0110 0011',76]
     ])],
-    probe:'innen 0011 · außen 1100',ascii,hex,
-    notes:['Der Lotse blickt aus der Höhle zum Meer. L und R bezeichnen links und rechts in seiner Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.',
-      'Das Nahfenster zeigt das letzte Feld der Boje vor der Kamera. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.',
-      'Sensoren melden, wo kein Geröll liegt. Erst nach Bestätigung hebt sich dort das Schutzgitter vor den Messgeräten.',
+    ready:'„Ich hab die Hand am Hebel. Gebt mir ein Zeichen.“',probe:'innen 0011 · außen 1100',ascii,hex,
+    notes:['Der Lotse blickt wie die Heckkamera zum Meer. L und R bedeuten links und rechts in dieser Blickrichtung. Der Fahrhebel richtet sich nach dem Bug.',
+      'Im Nahfenster unter EMPFANG kommt nur das letzte Feld der Boje vor der Kamera an. Im Speicher stehen die Meldungen beider Höhlen. Jede Tiefe hat eine eigene Torleiste.',
+      'Sensoren melden, wo kein Geröll liegt. Das Gitter hebt sich erst, wenn SOMA das Muster der acht Lampen am Tor als Echo zurückschickt.',
       'Die Torleiste ist durchsichtig. Jede Seite zählt die Lampen von links nach rechts. Der Empfänger außen erwartet das Muster von seiner Seite aus gelesen. Oben bleibt oben.',...hexHelp],
     success:{
       ...ending,text:ending.rescue,
@@ -231,10 +240,12 @@ function lines({title,heads,rows}) {
   return [title,...values.map(row=>row.map((v,i)=>v.padEnd(widths[i])).join('  ').trimEnd())].join('\n')
 }
 for(const c of sheets){
-  if(c.grid)c.tables=[table('Bauplan · Leuchttafel',['Spalte',1,2,3,4,5,6,7,8],
-    [...c.grid.map((s,i)=>['Zeile '+(i+1),...s]),['Summe',...c.sums],['Gewicht',8,4,2,1,8,4,2,1]])]
+  if(c.grid)c.tables=[table('Werftplan · Leuchttafel',['Spalte',1,2,3,4,5,6,7,8],
+    [...c.grid.map((s,i)=>[i===3?'4 · Kennung':'Zeile '+(i+1),...s]),['Summe',...c.sums],['Gewicht',8,4,2,1,8,4,2,1]])]
   const parts=(c.tables||[]).map(lines)
   if(c.initial)parts.push(c.names.map(n=>'<p class="licht">'+n+'</p>').join('\n')+'\n.licht { background-color: #ffb347; }')
+  if(c.directory)parts.unshift(c.directory)
+  if(c.ready)parts.unshift('Nahfenster · '+received)
   if(c.probe)parts.push('Werftprobe · '+c.probe)
   parts.push(c.notes.join('\n'))
   for(const [name,rows] of [['ASCII',c.ascii],['Hex',c.hex]])if(rows){
