@@ -1,4 +1,4 @@
-import {execFileSync} from "node:child_process"
+import {exercise,sheets} from '../lehrkraft/inhalt.js'
 import {chromium} from 'playwright-core'
 import {createServer} from 'node:http'
 import {readFile,mkdtemp,mkdir,writeFile} from 'node:fs/promises'
@@ -9,7 +9,7 @@ import '../dist/bord.js'
 
 const base=new URL('../dist/',import.meta.url)
 const shots=await mkdtemp(join(tmpdir(),'soma-'))
-console.log('Kontrollbilder und Druckprobe',shots)
+console.log('Kontrollbilder',shots)
 const server=createServer(async(req,res)=>{
   try{
     const path=req.url.match(/^\/(?:schule\/soma\/|zweiter\/)?((?:daten\/)?[a-z0-9.-]*)$/)?.[1]
@@ -73,9 +73,8 @@ async function download(cmd){
   return readFile(await d.path())
 }
 async function copy(i){
-  const name=String(i).padStart(2,'0')
-  const buf=await download('get')
-  assert.deepEqual(buf,await readFile(new URL('../material/'+(i?name+'/Daten':'Probe')+'.txt',import.meta.url)))
+  const card=i?sheets[i-1]:exercise
+  assert.equal((await download('get')).toString('utf8'),card.data+'\n')
 }
 const answers=['','C 76 m','heck sw','40 MB C','p still h1 licht .licht color','0010 1101 0x2d','L rechts AC']
 const esc=()=>press('Escape')
@@ -144,15 +143,6 @@ async function hints(){
 }
 try{
   await start()
-  await p.goto(new URL('../lehrkraft/Reserve.html',import.meta.url).href)
-  await p.pdf({path:join(shots,'reserve.pdf'),preferCSSPageSize:true,printBackground:true})
-  await p.addStyleTag({content:'body{filter:grayscale(1)}'})
-  await p.pdf({path:join(shots,'grau.pdf'),preferCSSPageSize:true,printBackground:true})
-  for(const name of ['reserve','grau']){
-    const pdf=await readFile(join(shots,name+'.pdf'),'latin1')
-    assert.equal((pdf.match(/\/Type\s*\/Page\b/g)||[]).length,21,name+' · Druckseiten')
-  }
-  await p.goto(url)
   await shot('start')
   await action('tutorial')
   await sel('#work .deck-images button').first().click()
@@ -452,9 +442,7 @@ try{
   assert.match(await text('#warning'),/Erstausgabe/)
   assert.match(await exportFile(),/Alte Prüfung/)
   assert.equal((await stored()).version,1)
-  const folder=join(shots,'offline')
-  execFileSync('python3',['-m','zipfile','-e','SOMA-Spiel.zip',folder])
-  await start('file://'+folder+'/index.html',undefined,true)
+  await start(new URL('index.html',base).href,undefined,true)
   assert.equal(await p.evaluate(()=>devicePixelRatio),2)
   assert.equal(await p.evaluate(()=>innerWidth),683)
   async function tabTo(selector){
@@ -501,7 +489,7 @@ try{
   await shot('dateiende')
   await checkWidth()
   assert.deepEqual(errors,[])
-  console.log('Chrome',browser.version(),'· Beide Wege, Offlinekopie, Downloads, Sitzung, Speicherfehler, Nachladen und Druck geprüft.')
+  console.log('Chrome',browser.version(),'· Beide Wege, lokaler Start, Downloads, Sitzung, Speicherfehler und Nachladen geprüft.')
 }catch(error){
   if(p){await shot('fehler');console.log((await text('body')).slice(-1100))}
   console.log(errors)

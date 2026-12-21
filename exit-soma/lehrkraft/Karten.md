@@ -1,6 +1,6 @@
 # SOMA · Rätselkarten und Übergänge
 
-Nur für die Lehrkraft.
+Nur für die Lehrkraft. Diese Übersicht wird bei Änderungen mit [inhalt.js](inhalt.js) abgeglichen.
 
 ## Funkprobe · vor dem Wachwechsel
 
@@ -48,7 +48,7 @@ Die Linie auf dem Schreiber wird waagerecht. Jona nimmt die Hand vom Regler. Die
 
 „Gut. Jetzt hält sie sich von allein.“
 
-Tiefenkopie abdecken. Den Empfangsstreifen darunterlegen.
+Am Ersatzpult die Tiefenkopie ausblenden und den Empfang beobachten.
 
 „Da ist sie schon wieder.“ Jona schiebt den Stuhl näher. „Wer schickt uns denn da was?“
 
@@ -157,7 +157,7 @@ Jona legt die Hand auf den Hebel. „Genau wie damals. Rechts zwischen den …�
 
 Die Wolke zieht noch einmal am selben Pfosten vorbei.
 
-Auf Nachfrage die beiden Quellenstreifen zeigen. Erst bei eindeutiger Hauptüberschrift vorlesen.
+Die Quellen lassen sich mit `quelle 2` und `quelle 3` öffnen. Jonas Reaktion folgt bei eindeutiger Hauptüberschrift.
 
 Jona zieht die Hand vom Hebel. „Das war letzten Sommer. Ich wär da jetzt reingefahren.“
 
@@ -246,7 +246,7 @@ Jona setzt die Bleistiftspitze neben die Kennung. Dann wandert sie auf dem Plan 
 
 „Moment. Die steht hier zweimal.“
 
-Seitenansicht austeilen.
+Die Seitenansicht erscheint am Pult.
 
 Zwischen den beiden Bojen liegen vier Meter. Oben kann der Weg frei sein und unten liegt schon Geröll vor dem Gitter.
 

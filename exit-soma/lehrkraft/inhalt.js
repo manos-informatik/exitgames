@@ -1,4 +1,4 @@
-// Tabellen sind die gemeinsame Quelle für Pult, Textkopie und Papier.
+// Tabellen sind die gemeinsame Quelle für Pult und Textkopie.
 const ascii = Array.from({length:26},(_,i)=>[String.fromCharCode(i+65),i+65])
 const hex = Array.from({length:16},(_,i)=>[i.toString(16).toUpperCase(),i])
 const grid = ['00011000','0?10??01','11111111','?0??11??','00011000']
@@ -49,7 +49,7 @@ export const exercise = {
   }
 }
 
-export const briefing = 'Auf dem Forschungsschiff übernehmt ihr das Ersatzpult. Jona steuert von hier das unbemannte Tauchboot SOMA. An Bord des Boots liegt die einzige vollständige Aufnahme der Nachtwache.'
+
 export const short = "Auf dem Forschungsschiff zieht Jona euch einen Stuhl ans Ersatzpult. Vor dem Bug des kleinen Tauchboots SOMA hat ein Felssturz den Rückweg durch die Höhle verschüttet.\n\n„Zum Glück sitzt in SOMA keiner.“ Jona zeigt auf das einzige Foto vom Riff, das ihr hier oben habt. „Ida von der Nachtwache schwört, der Punkt im blauen Kreis hat sich bewegt. Ich soll sie wecken, sobald wir den Film haben. Der ist noch auf SOMAs Bordcomputer.“\n\nHinter dem Boot führen zwei Durchlässe der alten Messstation ins offene Meer. „Zum Wenden ist es zu eng. Ich muss SOMA seitwärts vor eins der Gitter schieben und dann rückwärts durch. Wenn sie mir dabei absackt, bleibt die Kufe am Rahmen hängen.“\n\nDie Automatik kann SOMA auf derselben Tiefe halten. Aber seit dem Schlag fehlen auf Jonas Bildschirm die Beschriftungen. Auf eurem Pult laufen vier Zahlenreihen weiter. Hinter keiner steht ein m für Meter."
 export const received = 'EMPFANG   … 76'
 export const captions = {
