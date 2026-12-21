@@ -46,6 +46,6 @@ writeFileSync('dist/soma.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="
 <path fill-rule="evenodd" d="M13 0h8v1h1v7h-1v1h-8V8h-1V1h1Zm2 2v5h4V2Z"/>
 <path d="M24 9V0h4v1h1v2h2V1h1V0h4v9h-3V4h-1v2h-1v1h-2V6h-1V4h-1v5Z"/>
 <path fill-rule="evenodd" d="M38 9V2h1V1h1V0h7v1h1v1h1v7h-3V6h-5v3Zm3-7v2h5V2Z"/></svg>`)
-for(const f of ['index.html','instruments.js','app.js','game.js','style.css'])copyFileSync('src/'+f,'dist/'+f)
+for(const f of ['index.html','instruments.js','app.js','game.js','style.css','favicon.svg'])copyFileSync('src/'+f,'dist/'+f)
 console.log('SOMA · '+sheets.length+' Stationen, '+stages.length+' Pakete und dist/ erzeugt')
 execFileSync('python3',['lehrkraft/spielzip.py'],{stdio:'inherit'})

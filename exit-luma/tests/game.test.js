@@ -27,8 +27,8 @@ test('Aufträge, Hinweise, Dateiinhalt und Veröffentlichungsumfang',()=>{
   assert.match(prologue[6].text,/08:17:07/)
   assert.deepEqual(readdirSync('dist/daten').sort(),[...archive.flatMap(a=>a.files.map(f=>f.url)),...Object.values(packages)].map(f=>f.slice(6)).sort())
   assert.equal(new Set(archive.flatMap(a=>a.files.map(f=>f.download))).size,43)
-  assert.deepEqual(readdirSync('dist').sort(),['app.js','archiv.js','bruecke.svg','check.js','daten','etappen.js','game.js','index.html','style.css'])
-  for (const file of ['app.js','archiv.js','check.js','etappen.js','game.js','index.html','style.css']) {
+  assert.deepEqual(readdirSync('dist').sort(),['app.js','archiv.js','bruecke.svg','check.js','daten','etappen.js','favicon.svg','game.js','index.html','style.css'])
+  for (const file of ['app.js','archiv.js','check.js','etappen.js','favicon.svg','game.js','index.html','style.css']) {
     assert.doesNotMatch(readFileSync('dist/'+file,'utf8'),/\u00b7|Antwortformat|freiwillig|Ruth Hansen|8cea220b|08:17:06|NOTSTROM|WEST-04|K8 RUHEMODUS|173068/i)
   }
   const dirs = readdirSync('fall').filter(f=>/^\d\d_/.test(f)).sort()
