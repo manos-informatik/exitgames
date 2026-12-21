@@ -1,3 +1,8 @@
+# SOMA - 21. Dezember 2026
+
+- Der Build erzeugt ausschließlich die Webversion in `dist/`. ZIP-Pakete und Druckvorlagen entfallen.
+- Der lokale Start über `dist/index.html`, die Textdownloads und der Bordbuch-Export bleiben verfügbar.
+
 # SOMA · 20. Dezember 2026
 
 - Die Funkprobe führt mit zwei Aufnahmen der Deckkamera durch Antwort, Quellenvergleich und Freigabe. Die sechs Stationen zeigen passende Eingabebeispiele direkt im Terminal.

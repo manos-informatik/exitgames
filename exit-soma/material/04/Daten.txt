@@ -1,8 +1,0 @@
-<p class="licht">HECK FB</p>
-<p class="licht">HECK SW</p>
-.licht { background-color: #ffb347; }
-
-Beide Bilder erscheinen hier in Graustufen. Bild 17 stammt von der vorigen Einstellung der Bordkamera.
-HTML · h1 ist eine Hauptüberschrift, p ein Absatz. Beide können die Klasse licht oder still tragen.
-CSS · h1 und p wählen nach Elementtyp, .licht und .still nach Klasse.
-color färbt die Schrift, background-color die Fläche. #ffb347 ist Orange. Ohne Regel bleibt die Schrift weiß auf dunklem Grund.

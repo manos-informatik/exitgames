@@ -1,28 +1,8 @@
-import {tmpdir} from 'node:os'
-import {join} from 'node:path'
-import {mkdtempSync,mkdirSync,writeFileSync,copyFileSync,rmSync} from 'node:fs'
-import {execFileSync} from 'node:child_process'
+import {mkdirSync,writeFileSync,copyFileSync,rmSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {intro,glossary,exercise,sheets,briefing,short,received,captions} from './lehrkraft/inhalt.js'
+import {intro,glossary,exercise,sheets,short,received,captions} from './lehrkraft/inhalt.js'
 import {sea,surface,illustrations} from './design/meer.js'
-import './src/game.js'
-execFileSync('python3',['lehrkraft/spielzip.py','--before'],{stdio:'inherit'})
-const {available}=Soma
-const stages=[]
-let done=[]
-while(done.length<sheets.length){
-  const next=available(done).filter(id=>!done.includes(id))
-  if(!next.length)throw Error('Kein Anschluss')
-  done.push(...next)
-  stages.push(next)
-}
 const images={...illustrations(),sonne:surface()}
-const temp=mkdtempSync(join(tmpdir(),'soma-'))
-try{
-  const path=join(temp,'karten.json')
-  writeFileSync(path,JSON.stringify({intro,glossary,exercise,sheets,briefing,received,captions,stages,images}))
-  execFileSync('python3',['lehrkraft/pakete.py',path],{stdio:'inherit'})
-}finally{rmSync(temp,{recursive:true})}
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/daten',{recursive:true})
 const files={}
@@ -47,5 +27,4 @@ writeFileSync('dist/soma.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="
 <path d="M24 9V0h4v1h1v2h2V1h1V0h4v9h-3V4h-1v2h-1v1h-2V6h-1V4h-1v5Z"/>
 <path fill-rule="evenodd" d="M38 9V2h1V1h1V0h7v1h1v1h1v7h-3V6h-5v3Zm3-7v2h5V2Z"/></svg>`)
 for(const f of ['index.html','instruments.js','app.js','game.js','style.css','favicon.svg'])copyFileSync('src/'+f,'dist/'+f)
-console.log('SOMA · '+sheets.length+' Stationen, '+stages.length+' Pakete und dist/ erzeugt')
-execFileSync('python3',['lehrkraft/spielzip.py'],{stdio:'inherit'})
+console.log('SOMA · '+sheets.length+' Stationen in dist/ erzeugt')

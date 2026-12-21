@@ -161,10 +161,10 @@ test('Die zweite Beobachtung und die Auflösung erscheinen erst in ihrer Szene',
   }
   assert.doesNotMatch(readFileSync('dist/film.svg','utf8'),/animation|keyframes/)
 })
-test('Relative Verweise der Unterlagen und Spielressourcen',async()=>{
+test('Relative Verweise der Dokumentation und Spielressourcen',async()=>{
   const {existsSync}=await import('node:fs')
   const {dirname,resolve}=await import('node:path')
-  for(const file of ['README.md','KONZEPT.md','ToDo.md','lehrkraft/README.md','design/README.md','dist/index.html','dist/style.css']){
+  for(const file of ['README.md','KONZEPT.md','ToDo.md','lehrkraft/README.md','lehrkraft/Karten.md','design/README.md','dist/index.html','dist/style.css']){
     const source=readFileSync(file,'utf8')
     for(const [,link] of source.matchAll(/(?:\]\(|(?:src|href)="|url\()([^"\s)]+)/g)){
       if(/^(?:https?:|data:)/.test(link))continue

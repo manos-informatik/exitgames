@@ -100,4 +100,4 @@ Der Archivfund allein zeigt den Ausschnitt vom 14. August des Vorjahrs und die s
 
 ## Prüfung und Grenzen
 
-Die [Handreichung](lehrkraft/README.md) beschreibt den Papierwechsel, einen Einzelauftrag und die Unterrichtserprobung. Die automatische Prüfung erkennt gültige Ergebnisse. Ob eine Gruppe den Zusammenhang verstanden hat, zeigt ihre Begründung am Plan. Die Fahrt gilt beim Auftauchen als geschafft. Die Riffbilder, die Besprechung beider Anzeigen und der freiwillige Bericht bleiben danach zugänglich.
+Die [Handreichung](lehrkraft/README.md) beschreibt den Einsatz des Webspiels, einen Einzelauftrag und die Unterrichtserprobung. Die automatische Prüfung erkennt gültige Ergebnisse. Ob eine Gruppe den Zusammenhang verstanden hat, zeigt ihre Begründung am Plan. Die Fahrt gilt beim Auftauchen als geschafft. Die Riffbilder, die Besprechung beider Anzeigen und der freiwillige Bericht bleiben danach zugänglich.

@@ -2,7 +2,7 @@
 
 **Enthält Lösungen.** Die folgenden Fundstellen und Entwürfe beziehen sich auf die Ausgangsfassung vom 20.12.2026. Die umgesetzten Texte stehen in [inhalt.js](lehrkraft/inhalt.js), die Übergänge zum Vorlesen in [Karten.md](lehrkraft/Karten.md).
 
-Die technische Prüfung umfasst beide Reihenfolgen, Unterbrechungen, den Offlinebetrieb, kleine Fenster, 200 % Zoom und den A4-Druck. Offen bleiben die Vorleseprobe mit verteilten Rollen und die Erprobung mit einer Klasse. Die Beobachtungsfragen stehen am Ende.
+Die technische Prüfung umfasst beide Reihenfolgen, Unterbrechungen, den lokalen Start, kleine Fenster und 200 % Zoom. Offen bleiben die Vorleseprobe mit verteilten Rollen und die Erprobung mit einer Klasse. Die Beobachtungsfragen stehen am Ende.
 
 **Der wichtigste Eingriff ist eine Pause vor dem Ablegen.** Jona sieht rechts freies Wasser. Das Team hat diesen Film selbst geladen. Jetzt muss jemand am zweiten Pult Jona aufhalten können. Heute benennt schon die Bildunterschrift die Wiederholung, der Erzähltext erklärt sie noch einmal und Jona stellt die passende Rätselfrage. Danach schließt man ein Fenster. Hier sollte das Team selbst die letzte Kamerameldung im Terminal aufrufen und entscheiden, welchem Bild es traut.
 
@@ -18,14 +18,13 @@ Drei Stimmen reichen für die Fahrt.
 
 ### P1 · Als Erstes streichen oder verschieben
 
-Fundstellen in [src/app.js](src/app.js), [src/instruments.js](src/instruments.js) und [lehrkraft/pakete.py](lehrkraft/pakete.py).
+Fundstellen in [src/app.js](src/app.js) und [src/instruments.js](src/instruments.js).
 
 | Erledigt | Stelle und heutiger Wortlaut | Änderung |
 |---|---|---|
 | [x] | Logbuch, `edit()` · „Teamkürzel · freiwillig, keine Namen“, darunter „Freiwilliger Eintrag“ | Beide Beschriftungen aus dem Schreibbereich nehmen. `log` öffnet direkt **„Bordbuch / Kamera“** mit dem Feld „Notiz“. Die Quelle wechselt mit der Aufgabe. Ein leeres Bordbuch hindert niemanden am Weiterspielen. |
 | [x] | Logbuch · „Was habt ihr gesehen? Wo findet ihr die Stelle wieder?“ | Streichen. Beim Öffnen aus einem Befund die Quelle als Kopf einsetzen, etwa „Empfänger / Bild 18“. Den Inhalt schreibt das Team. Keine vorformulierte Deutung. |
 | [x] | Logbuch · „Fertig“ und „Logbuch speichern“ | Der Text wird beim Tippen lokal gesichert. „Zurück“ und „Als Text herunterladen“ unterscheiden die Aktionen. Erst beim Export ein optionales Feld „Funkrufzeichen“ anbieten. Kleiner Hinweis „Leer lassen oder ein Kürzel erfinden. Keine echten Namen.“ Ein Download ohne Eingabe bleibt möglich. |
-| [x] | Papier · „SOMA · Logbuch (freiwillig)“, „Teamkürzel ohne Namen“ | „Bordbuch der SOMA“ mit Platz für Quelle, Zeit oder Skizze. Die Freiwilligkeit und der Umgang mit Namen stehen einmal in der Handreichung. |
 | [x] | Start, `hero()` · „Informatik · Exitgame“, „Klasse 7“, Teamgröße und Dauer | Aus dem Spielbild entfernen. Diese Angaben gehören auf die Projektseite. Auf dem Bildschirm steht „Forschungsschiff / Ersatzpult“. Die drei unbeschrifteten 76-Zeilen übernehmen den Einstieg. |
 | [x] | Funkprobe mit Motorzeile und unabhängigem Lampenschalter | Ida prüft vor der Nachtwache die Deckkamera. Zwei Pixelbilder führen durch `solve`, `status`, `open 2`, `daten` und `quelle 1`. Die Meldung lässt sich vor `senden` ändern. `weiter` führt zum Wachwechsel oder zur laufenden Partie. |
 | [x] | Kopf und Werkstatt · „3 von 6 gelöst“, „Jona ausblenden“, „Gelösten Stand anzeigen“ | Zahlenfortschritt klein in die Lesehilfe. Auf dem Pult stehen „Tiefe gehalten“, „Archiv geladen“ oder der tatsächliche Kanal. „Funk einklappen“ und „Erste Freigabe“ bezeichnen die beiden Funktionen. |
@@ -37,7 +36,7 @@ Fundstellen in [src/app.js](src/app.js), [src/instruments.js](src/instruments.js
 
 ## 2. Den Tauchgang als zusammenhängende Geschichte erzählen
 
-Quelle für Dialoge, Aufgaben, Bildtexte und Papierkarten ist [lehrkraft/inhalt.js](lehrkraft/inhalt.js). Die folgenden Ersatzzeilen lassen sich einzeln ausprobieren. Die kurzen Aufträge stehen rechts in der Lesehilfe. Im Terminal erscheinen Gespräch, Daten und Folgen der Eingabe.
+Quelle für Dialoge, Aufgaben und Bildtexte ist [lehrkraft/inhalt.js](lehrkraft/inhalt.js). Die folgenden Ersatzzeilen lassen sich einzeln ausprobieren. Die kurzen Aufträge stehen rechts in der Lesehilfe. Im Terminal erscheinen Gespräch, Daten und Folgen der Eingabe.
 
 ### P1 · Zwei Fragen tragen die Geschichte
 
@@ -283,7 +282,7 @@ Für diesen Blick den Ausschnitt noch **vor** der Durchfahrt zeigen, solange die
 >
 > „Sie hatte recht.“ Jona beugt sich vor. „Wartet mal. Der erste ist ja auch noch da.“
 
-In der [aktuellen Grafik](design/meer.js) leuchten im zweiten Bild bereits drei Punkte. Für die kurze Täuschung zunächst nur die beiden benachbarten Punkte zeigen. Den dritten erst mit der Verzweigung aufleuchten lassen. Bildtext und Druckkarte entsprechend anpassen. Ida hat im kurzen Livebild eine Bewegung vermutet. Im Film sieht die Gruppe, wie ein Licht nach dem anderen angeht. Erst jetzt läuft die blaue Linie über den Fels. Der einzelne Punkt oben rechts bleibt stehen.
+In der [aktuellen Grafik](design/meer.js) leuchten im zweiten Bild bereits drei Punkte. Für die kurze Täuschung zunächst nur die beiden benachbarten Punkte zeigen. Den dritten erst mit der Verzweigung aufleuchten lassen. Bildtext entsprechend anpassen. Ida hat im kurzen Livebild eine Bewegung vermutet. Im Film sieht die Gruppe, wie ein Licht nach dem anderen angeht. Erst jetzt läuft die blaue Linie über den Fels. Der einzelne Punkt oben rechts bleibt stehen.
 
 - [x] Das Telefonat aus `ending.frames` an Idas Bitte vom Anfang anschließen. Ida bekommt die erste Zeile am anderen Ende. „Habt ihr den Film?“ Jona schaut auf den Stift in der Hand. „Ja. Und deinen Stift hab ich auch.“ Kurze Pause. „Wozu brauchst du den?“
 
@@ -361,7 +360,7 @@ Die Werkstätten aus [src/instruments.js](src/instruments.js) bleiben als bedien
 - [x] Einstieg, Tiefenvergleich und freie Wahl zwischen Kamera und Archiv ohne Dialog durchspielen.
 - [ ] Im Unterricht prüfen, ob ein Team die Herkunft der neuen 76 von selbst hinterfragt.
 - [x] **Zustand trennen.** In [src/game.js](src/game.js) aktuellen Entwurf, bestätigte Funde, ungelesene Szene und ausstehende Bestätigung getrennt halten. In [src/app.js](src/app.js) die sichtbaren Zeilen daraus aufbauen. Beim Wiederöffnen zunächst „Weiterspielen“ anbieten. Keine alten Notizen, verworfenen Befehle oder fremden Eingaben vor der Auswahl zeigen. `clear` leert nur die Anzeige.
-- [x] **Texte gemeinsam pflegen.** Dialog, Geräteausgabe und kurze Frage in [lehrkraft/inhalt.js](lehrkraft/inhalt.js) getrennt ablegen. [Papierfassung](lehrkraft/pakete.py), Hilfen, Karten, Anleitung und Export danach abgleichen. Auch auf Papier die zweite Wolke erst nach der ersten Beobachtung zeigen. Generierte Dateien beim späteren Umbau über den Build erneuern.
+- [x] **Texte gemeinsam pflegen.** Dialog, Geräteausgabe und kurze Frage in [lehrkraft/inhalt.js](lehrkraft/inhalt.js) getrennt ablegen. Hilfen, Karten, Anleitung und Export danach abgleichen. Die Webversion neu bauen.
 - [x] **Browserprüfung anpassen.** In [tests/browser.js](tests/browser.js) die bisherigen Erwartungen an offene Dialoge durch Prüfungen des sichtbaren Verlaufs ersetzen. Während beider Spielwege darf kein Dialog, Overlay oder neues Fenster erscheinen. Bei 1366 × 768 die tatsächlichen Maße des Verlaufs, den Prompt und den Zugang zu den Belegen prüfen.
 - [x] **Unterbrechungen testen.** Mit `C 7` beginnen, Hilfe aufrufen und weitertippen. In beiden Werkstätten zwischen Text und Vorschau wechseln. Nach jeweils nur einer Parallelaufgabe, mitten im Bildvergleich, im Logbuch und vor dem Senden neu laden. Kein Dialog wiederholt sich, kein Kurs wird automatisch gesendet. Abbruch beim Löschen und Export unverändert prüfen.
 - [ ] **Vorleseprobe.** Eine Person liest Jona, eine zweite Ida und die Erzählpassagen. Die Meldungen bleiben auf dem Bildschirm. Jede Zeile streichen, die dieselbe Beobachtung lediglich wiederholt. Dann ohne Bilder und ohne Farberkennung prüfen, ob alle nötigen Angaben erhalten sind. Mit einer Gruppe aus Klasse 7 testen, ob sie am Hebel von selbst den Empfänger mit dem Archiv vergleicht.

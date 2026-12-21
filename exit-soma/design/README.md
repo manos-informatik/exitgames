@@ -1,6 +1,6 @@
 # Perspektive und Gestaltung
 
-Alle Bilder entstehen in [meer.js](meer.js). Die Titelbilder haben ein Raster von 480 × 270 Einheiten. Die Instrumente verwenden Ausschnitte von 360 × 144 oder 360 × 250 Einheiten. Die Druckreserve bettet dieselben SVGs direkt ein. So bleiben die Papierkarten auch ohne Webordner lesbar.
+Alle Bilder entstehen in [meer.js](meer.js). Die Titelbilder haben ein Raster von 480 × 270 Einheiten. Die Instrumente verwenden Ausschnitte von 360 × 144 oder 360 × 250 Einheiten.
 
 | Ansicht | Orientierung und Bildinhalt |
 |---|---|
