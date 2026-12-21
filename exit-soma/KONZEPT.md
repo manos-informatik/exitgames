@@ -6,7 +6,7 @@ SOMA hat das Riff bereits gefilmt und ist auf dem Rückweg. Der Bug zeigt zum ge
 
 SOMA kann seitwärts fahren und rückwärts aus der Höhle. Zum Wenden ist es zu eng. Jona bleibt oben auf dem Forschungsschiff am Fahrhebel. Beim Stoß fällt der Rechner für die Hauptanzeige aus. Damit fehlen am Steuerstand auch die Beschriftungen der Messwerte. Das letzte Bugbild friert ein. Am Ersatzpult kommen die Rohdaten weiter an. Sobald die Tiefe bestätigt ist, kann Jona die automatische Tiefenhaltung einschalten und die zweite Kamera aufrufen.
 
-Ida hat das Riff kurz live gesehen. Als die Übertragung abbricht, bleibt ein einziges gespeichertes Foto. Darauf markiert sie den Lichtpunkt. Der ganze Film liegt auf dem Arbeitslaufwerk des Boots. Das Ersatzpult kann auf dieses Laufwerk und die Rohdaten zugreifen. Für die ganze Nachtaufnahme ist die Verbindung zu langsam. Den kurzen Vergleichsfilm vom letzten Sommer lädt das Team aus dem Schiffsarchiv auf das Boot. Dort kann der Bordcomputer ihn mit Karte und Sonarbild abgleichen. Auf ihm sind die Pfosten am Tor gut zu erkennen. Heute verdeckt aufgewirbelter Sand den Blick auf die Gitter.
+Ida hat das Riff kurz live gesehen. Als die Übertragung abbricht, bleibt ein einziges gespeichertes Foto. Darauf markiert sie den Lichtpunkt. Erst beim Öffnen des Arbeitslaufwerks erfährt Jona, dass die Aufnahme vollständig gespeichert ist. Das Ersatzpult kann auf dieses Laufwerk und die Rohdaten zugreifen. Für die ganze Nachtaufnahme ist die Verbindung zu langsam. Den kurzen Vergleichsfilm vom letzten Sommer lädt das Team aus dem Schiffsarchiv auf das Boot. Dort kann der Bordcomputer ihn mit Karte und Sonarbild abgleichen. Auf ihm sind die Pfosten am Tor gut zu erkennen. Heute verdeckt aufgewirbelter Sand den Blick auf die Gitter.
 
 **Die 76 hat zwei Quellen.** Der Tiefenmesser liefert beim Halt 76 m. Daneben zeigt das kleine Empfangsfenster bei jedem neuen Nahsignal nur dessen letztes Feld. Auch dort steht 76. Die Nahantenne liest die Boje unmittelbar vor der Heckkamera. Im gemeinsamen Speicher stehen dagegen die vollständigen Meldungen mehrerer Bojen. Welche davon zur Nahantenne gehört, lässt sich erst mit Tiefe und Leuchtbild bestimmen. Die letzte Zahl steht für ein Zeichen.
 
@@ -45,7 +45,7 @@ Schätzung für die Wiederholung am Ende der Einheit. 15 Minuten für Einstieg, 
 
 ### Auswahl der Wege
 
-Nach dem Tiefentest entscheidet das Team, ob es zuerst die Kamera oder das Kartenarchiv prüft. Beide Aufgaben liefern ein Bild für das Ersatzpult. Erst wenn beide vorliegen, lässt sich die Anzeige einrichten.
+Nach dem Tiefentest entscheidet das Team, ob es zuerst die Kamera oder das Kartenarchiv prüft. Der schiefe mittlere Pfosten verbindet beide Aufnahmen. Je nach Weg sieht das Team ihn zuerst durch den Sand oder im Ausschnitt vom August. Beide Aufgaben liefern ein Bild für das Ersatzpult. Erst wenn beide vorliegen, lässt sich die Anzeige einrichten.
 
 ## Rätselkarten
 
@@ -53,7 +53,7 @@ Die [Karten im Wortlaut](lehrkraft/Karten.md) enthalten die Tabellen, die vier H
 
 ### 1 · Zweiter Halt
 
-**Fahrt nachzeichnen.** Unter Bild 14 steht 72. Mit Schub, Halt, Schub und Halt folgt `72 74 74 76 76`. Nur C stimmt bei jedem Bild. Gebt `C 76 m` ein.
+**Fahrt nachzeichnen.** Jede Zeile enthält einen Fahrtenbucheintrag und die zeitgleichen Messwerte A bis D. Bei Bild 14 beträgt die Tiefe 72 m. Von oben nach unten folgt mit Abtauchen, Halt, Abtauchen und Halt `72 74 74 76 76`. Nur C stimmt bei jedem Bild. Gebt `C 76 m` ein.
 
 **Anschlüsse vergleichen.** A und B führen zum Akku. C und D enden gleich, aber nur C steigt sofort von 72 auf 74. Bei D käme der erste Schub ein Bild zu spät. Auch A endet mit 76. Der Endwert allein genügt also nicht.
 
@@ -71,13 +71,13 @@ Der Schalter verdeckt die Kopie am Ersatzpult. Die Tiefenhaltung bleibt aktiv. D
 
 **Nach Bildbreite prüfen.** Für alle Fassungen ist die Grundbelegung 999 GB. B hat 2560 Pixel und braucht 1,1 GB. D mit 1920 Pixeln erfordert 960 × 1 048 576 = 1 006 632 960 B. Es fehlen 6 632 960 B. Erst C mit 1600 Pixeln passt. A lässt 100 MB übrig, löst die Streben mit 1280 Pixeln aber schlechter auf. In `Mb` steht das kleine b für Bit.
 
-Der Archivfund allein zeigt den Ausschnitt vom 14. August des Vorjahrs und die schiefen Pfosten. Erst beide Funde führen zur Szene „Die Hand am Hebel“. Beide Bilder erscheinen auf einem Graustufenmonitor.
+Der Archivfund allein zeigt den Ausschnitt vom 14. August des Vorjahrs und den schiefen mittleren Pfosten. Erst beide Funde führen zur Szene „Die Hand am Hebel“. Beide Bilder erscheinen auf einem Graustufenmonitor.
 
 ### 4 · Welches Bild läuft gerade?
 
 **Elementtyp.** Der Empfänger meldet HECK SW zum letzten Halt. Im Archiv steht Film C mit HECK FB. In der gezeigten Reihenfolge macht `p licht h1 licht h1 color` die zweite Kennung zur einzigen Hauptüberschrift und färbt ihren Text. Beide Klassen dürfen unabhängig gewählt werden. Das ergibt vier Lösungen.
 
-**Klassen.** `p licht h1 still .still color` trennt die Klassen und trifft gezielt das Livebild. Bei vertauschten Klassen funktioniert `.licht`. Es gibt zwei solche Entwürfe. Der Anfangsentwurf trifft beide Flächen. Mindestens Element, Selektor und Eigenschaft müssen sich ändern. Die Prüfung folgt auch bei getauschten Bildern der Livekennung. Ohne CSS muss nur diese Kennung als Überschrift erkennbar bleiben.
+**Klassen.** `p licht h1 still .still color` trennt die Klassen und trifft gezielt das Livebild. Bei vertauschten Klassen funktioniert `.licht`. Es gibt zwei solche Entwürfe. Der Anfangsentwurf trifft beide Flächen. Mindestens Element, Selektor und Eigenschaft müssen sich ändern. Die Prüfung folgt auch bei getauschten Bildern der Livekennung. Bei ausgeblendeter Farbregel bleibt nur diese Kennung als Überschrift erkennbar. Die Trefferzahl gibt an, wie viele Zeilen der Selektor auswählt. Sie bewertet die Lösung nicht.
 
 ### 5 · Löcher im Bild
 
@@ -87,7 +87,7 @@ Der Archivfund allein zeigt den Ausschnitt vom 14. August des Vorjahrs und die s
 
 ### 6 · Das Echo der 76
 
-**Vom Signal zum Hebel.** 2D auf 76 m bestimmt die Empfängeradresse. Die letzte 76 steht unter „Seite (ASCII)“ und bedeutet L. Die Heckkamera und der Lotse blicken zum Meer. Der Bug zeigt ins Innenbecken. Links im Bild liegt für Jona am Hebel rechts. Die acht Lampen `0011 0101` ergeben von außen `1010 1100` und damit AC. Markiert die passende Zeile und sendet `L rechts AC` oder `l steuerbord 0xac`.
+**Vom Signal zum Hebel.** 2D auf 76 m bestimmt die Empfängeradresse. Die letzte 76 steht unter „Seite (ASCII)“ und bedeutet L. Die Heckkamera und der Lotse blicken zum Meer. Der Bug zeigt ins Innenbecken. Links im Bild liegt für Jona am Hebel rechts. Die Werftprobe zeigt an vier Lampen, wie aus `0100` außen `0010` wird. Die acht Lampen `0011 0101` ergeben von außen `1010 1100` und damit AC. Markiert die passende Zeile und sendet `L rechts AC` oder `l steuerbord 0xac`.
 
 **Vom Hebel zum Signal.** Bei einem Schub nach links müsste der Durchlass im Heckbild rechts liegen. Die R-Zeilen passen entweder zur anderen Höhle oder zur falschen Tiefe. Für einen Schub nach rechts passt genau eine L-Zeile. Dreht den Lampenstreifen um die senkrechte Achse. Dabei kehren sich beide Vierergruppen um und tauschen die Plätze. CA kehrt nur die Gruppen einzeln um. B4 wäre die gespiegelte Bojenkennung.
 

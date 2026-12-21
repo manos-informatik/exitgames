@@ -10,18 +10,18 @@
 
 ## Einstieg zum Vorlesen
 
-**Funkprobe vor dem Wachwechsel**
+**Funkprobe am Vorabend**
 
 1. Ida prüft mit euch, ob das Bild der Deckkamera eingefroren ist. Lasst die Gruppe am ersten Bild selbst entscheiden. Mit `solve AN` und Enter bestätigt sie den Lichtschein. Ein Klick unter dem Bild füllt die Eingabe aus.
 2. `status` zeigt die offenen Aufgaben. Mit `open 2` öffnet die Gruppe den Vergleich. `daten` ruft die neue Aufnahme ab, `quelle 1` stellt das erste Bild daneben.
 3. `solve AN AUS` bereitet beide Zustände für Ida vor. Lasst die Gruppe vor `senden` mit `ändern` zum Entwurf zurückkehren. Bei Bedarf `/` drücken, `hint 1` eingeben und den erhaltenen Entwurf weiterbearbeiten. Weshalb hätte Ida ein einziges Bild nicht gereicht?
 4. `weiter` führt zum Wachwechsel oder zurück zum vorhandenen Spielstand. Die Probe vergibt keine Freigaben im Tauchgang.
 
-> Auf dem Forschungsschiff übernehmt ihr das Ersatzpult. Jona steuert von hier das unbemannte Tauchboot SOMA. An Bord des Boots liegt die einzige vollständige Aufnahme der Nachtwache.
+> Auf dem Forschungsschiff übernehmt ihr das Ersatzpult. Jona steuert von hier das unbemannte Tauchboot SOMA. Vom Riff habt ihr hier oben nur ein Foto. Ob die Aufnahme der Nachtwache vollständig ist, erfahrt ihr erst, wenn ihr an SOMAs Laufwerk kommt.
 
 **Tauchgang beginnen** öffnet den Prolog direkt. Mit ← und → blättern. **Direkt ans Pult** zeigt die Kurzfassung. Eine Vermutung zur 76 sammeln und offenlassen.
 
-**Am Terminal** bleibt die Eingabe direkt unter dem Verlauf. Die Frage und die Quellen stehen in der Lesehilfe. Bei schmalem Fenster lässt sie sich oben aufklappen. Mit `/` den Versuch unterbrechen, etwa für `hint 1`. Mit Esc zurück zur Eingabe, mit F2 direkt dorthin. Die Kursvorschau wartet auch nach einer Unterbrechung auf `ändern` oder `senden`.
+**Am Terminal** bleibt die Eingabe direkt unter dem Verlauf. Die Frage steht vor den Daten und bleibt mit den Quellen in der Lesehilfe abrufbar. Bei schmalem Fenster lässt sie sich oben aufklappen. Mit `/` den Versuch unterbrechen, etwa für `hint 1`. Mit Esc zurück zur Eingabe, mit F2 direkt dorthin. Die Kursvorschau wartet auch nach einer Unterbrechung auf `ändern` oder `senden`.
 
 **Nach jeder Station die Rollen tauschen.** Eine Person bedient das Pult. Die zweite sucht in den Daten eine Stelle, an der der Vorschlag scheitern könnte. Im Dreierteam zeichnet die dritte den Weg oder hält den Befund fest. Die Person am Hebel erklärt vor der Fahrt, was sie im Heckbild erwartet.
 
@@ -31,7 +31,7 @@
 |---|---|---|
 | 0–5 | Funkprobe, Hilfe und Entwurf | Kann jede Person einen Versuch ändern? |
 | 5–15 | Wachwechsel, Vermutung und Rollen | Welche Angabe fehlt der Zahl? |
-| 15–19 | Tiefenreihe | Welches Bild zeigt den ersten Schub? |
+| 15–19 | Tiefenreihe | Was geschieht bei Bild 15? Welche Werte gehören zum ersten Halt und wozu braucht Jona Kanal und Tiefe? |
 | 19–34 | Kamera und Film in beliebiger Reihenfolge | Erkennt die Gruppe die Quelle der Testzeile und den Unterschied zwischen MB und MiB? |
 | 34–44 | Bilder vergleichen und Anzeige reparieren | Wer kann die Treffer der Regel vorhersagen? |
 | 44–55 | Leuchtbild und Hexwert | Erkennt das Team den Unterschied zwischen einer Null und einer Lücke? |
@@ -40,6 +40,14 @@
 | 75–82 | Lösungswege und beide Anzeigen | Welches Gerät liefert welche Angabe? |
 | 82–87 | Einzelauftrag | Gelingt die Übertragung auf die neue Lage? |
 | 87–90 | Auf Wunsch Bordbuch speichern, Stand beim Teamwechsel löschen | Sind die Notizen des vorigen Teams verborgen? |
+
+## Die Übergänge begleiten
+
+- **Kamera zuerst.** Die Heckkamera zeigt kurz den schiefen mittleren Pfosten. Erst wenn der Augustfilm geladen ist, lässt sich das Gegenstück erkennen.
+- **Archiv zuerst.** Der Ausschnitt mit Datum und Pfosten ist zu sehen. Nach der Zuordnung des Bordpakets taucht derselbe Pfosten im heutigen Bild auf.
+- **Beide Bilder liegen vor.** Bei Jonas Griff zum Hebel warten. „Welchem Bild traut ihr gerade und warum?“ Erst beim Weiterlesen oder Öffnen der Beschriftung kehrt die Wolke zurück. Die Gruppe kann mit `quelle 2` und `quelle 3` ihre Vermutung prüfen.
+
+Vor dem Senden fragen „Was bedeutet jede der beiden 76?“ Nach dem Telefonat „Was konnte Ida auf dem einzelnen Foto noch nicht erkennen?“ Die Antworten für die Unterrichtserprobung festhalten.
 
 ## Bei einer Unterbrechung
 
@@ -64,7 +72,7 @@ Unter **Funde** stehen die bisherigen Freigaben. Nach einem Neustart im selben B
 
 > Deckt die Überschriften der Lotsenmeldung ab. Was wisst ihr jetzt noch über die beiden Zahlen 76? Legt die Überschriften wieder dazu. Welche davon würdet ihr in Metern angeben?
 
-Zuerst die Gruppen erklären lassen. Danach mit `bilanz` die beiden Anzeigen vergleichen. Zwei Teams können Spiegelung und Spaltensummen gegenüberstellen. Woran erkennt man, dass der Lichtpunkt im Kreis zum Riff gehört? Welcher Punkt bleibt unverändert?
+Zuerst die Gruppen erklären lassen. Danach mit `bilanz` die beiden Anzeigen vergleichen. Zwei Teams können Spiegelung und Spaltensummen gegenüberstellen. Was bleibt auf allen drei Bildern an derselben Stelle? Woran merkt ihr, dass noch ein Licht dazugekommen ist?
 
 > Ida möchte wissen, warum Jona nach rechts gesteuert hat. Zeigt ihr zwei Stellen am Pult, die das erklären.
 

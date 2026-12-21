@@ -70,7 +70,7 @@ function course(row,stern){
 }
 function facts(cards,answers){
   return {
-    frame:answers[1] && cards[1].tables[0].heads.at(-1),
+    frame:answers[1] && cards[1].tables[0].rows.at(-1)[0],
     depth:answers[1]?.split(' ')[1]+' m',
     live:answers[2],stern:answers[2]?.split(' ')[0]==='HECK',
     buoy:answers[5]?.split(' ').at(-1)
@@ -89,18 +89,22 @@ function judge(id,raw,card,ctx={}){
     if(mismatch<0)return pass(s)
     return fail('Bild '+(mismatch+1)+' · '+frames[mismatch].description+' Korrigiert eure Meldung und drückt Enter.')
   }
-  const bad=fail('Eingabe nicht lesbar. Erwartet wird '+card.format+'.',true)
-  if(text.length>220 || (!text && id!==5))return bad
+  const bad=fail(card.example?card.format+' · Beispiel '+card.example:'Sechs Felder ausfüllen.',true)
+  if(text.length>220 || (!text && id!==5 && id!==4))return bad
   switch(id){
     case 1:{
-      if(/^[A-D]$/.test(s))return fail('Die Tiefe fehlt.',true)
+      if(/^[A-D]$/.test(s))return fail('Welche Tiefe zeigt dieser Kanal beim zweiten Halt? Gebt beides zusammen ein.',true)
+      if(/^\d+(?:[.,]\d+)?\s*(M|METER)?$/.test(s))return fail('Auf welchem Kanal habt ihr diese Tiefe abgelesen? Schreibt seinen Buchstaben davor.',true)
       const m=/^([A-D])\s*0*(\d{1,4})(?:[.,]0+)?\s*(M|METER)?$/.exec(s)
       if(!m)return bad
-      const row=card.tables[0].rows.find(r=>r[0]===m[1])
+      const {heads,rows}=card.tables[0],column=heads.indexOf(m[1])
       const value=m[1]+' '+Number(m[2])
-      if(row.slice(1).every((n,i)=>n===card.trip[i]) && row.at(-1)===Number(m[2]))return pass(value)
-      if(row.slice(1).every((n,i)=>n===card.trip[i]))return fail('Der letzte Messwert auf diesem Kanal ist ein anderer.')
-      if(value==='D 76')return fail('Kanal D bleibt beim ersten Schub auf 72.')
+      if(rows.every((r,i)=>r[column]===card.trip[i])){
+        if(rows.at(-1)[column]===Number(m[2]))return pass(value)
+        return fail('Lest auf diesem Kanal den Wert in der Zeile „Zweiter Halt“ ab.')
+      }
+      if(value==='A 76')return fail('Der letzte Wert passt. Vergleicht auch den Anfang der Fahrt bei Bild 14.')
+      if(value==='D 76')return fail('Bei Bild 15 ist SOMA schon tiefer. Wann ändert sich der Wert auf D?')
       return fail('Messreihe und Fahrtenbuch stimmen so nicht überein.')
     }
     case 2:{
@@ -109,31 +113,39 @@ function judge(id,raw,card,ctx={}){
       if(!/^[A-Z]{6}$/.test(letters))return bad
       const row=card.tables[0].rows.find(r=>String.fromCharCode(...(r[2]+' '+r[3]).split(' '))===letters)
       if(!row)return fail('Diese Zeichenfolge steht in keinem Paket.')
-      if(row[1]!=='Bord')return fail('Das Paket stammt vom Prüfgerät.')
-      if(row[0]!==ctx.frame)return fail('Die Spur gehört zu Bild 17.')
+      if(row[1]!=='Bord')return fail('Das ist die Werftprobe. Wer hat das andere Paket mit derselben Bildnummer geschickt?')
+      if(row[0]!==ctx.frame)return fail('In den Borddaten gehört diese Spur zu Bild 17. Welche Nummer trägt der zweite Halt?')
       return pass(letters.slice(0,4)+' '+letters.slice(4))
     }
     case 3:{
       const {name,size}=filmFields(text)
       if(size.endsWith('b'))return fail('B steht für Byte, b für Bit. Das Laufwerk zählt Byte.',true)
+      if(name && /^[\d., ]*$/.test(size))return fail('Wie viel bleibt frei? Schreibt die Einheit hinter die Zahl.',true)
       const rest=bytes(size)
       if(!name||rest===null)return bad
-      const {films,best,room}=storage(card)
+      const {films,best,room,total,used}=storage(card)
       const film=films.find(f=>f.name===name)
       if(name===best.name && rest===film.free)return pass(name+' '+rest+' B')
-      if(rest===film.free)return fail('Die Datei passt. Die Gitterstäbe sind noch unscharf.')
+      if(rest===film.free)return fail(name+' passt. Gibt es eine breitere Fassung, die ebenfalls passt?')
+      if(rest===total-used-film.size)return fail('Habt ihr Karte und Sonarbild mitgerechnet?')
       if(name==='D' && rest===best.free)return fail('Film D ist in MiB angegeben.')
       if(film.free<0n)return fail('Für diesen Film reicht der Speicher nicht.')
       if(name===best.name && rest===room)return fail('Das ist der freie Platz vor dem Laden.')
       return fail('Der freie Platz stimmt nicht mit der Belegung überein.')
     }
     case 4:{
-      if(!webFields(text).every(Boolean))return bad
+      const words=text.split(' ')
+      const index=options.findIndex((list,i)=>!list.includes(words[i]?.toLowerCase()))
+      if(index>=0){
+        const field=['Element für '+card.names[0],'Klasse für '+card.names[0],'Element für '+card.names[1],'Klasse für '+card.names[1],'Selektor','Eigenschaft'][index]
+        return fail('Prüft Feld '+(index+1)+' ('+field+'). Möglich sind '+options[index].join(', ')+'.',true)
+      }
+      if(words.length>6)return bad
       const lines=preview(text),live=card.names.indexOf(ctx.live)
       if(live<0 || lines[live].tag!=='h1' || lines[1-live].tag!=='p')
-        return fail('Das Livebild hat keine eindeutige Hauptüberschrift.')
-      if(lines.every(l=>l.ink))return fail('Die Regel trifft beide Beschriftungen.')
-      if(lines.some(l=>l.bg))return fail('Die Regel färbt die Fläche.')
+        return fail('Vergleicht die Überschrift mit dem letzten Bordpaket. Nur das Livebild bekommt eine Hauptüberschrift.')
+      if(lines.every(l=>l.ink))return fail('Die Überschrift sitzt über dem Livebild. Eure Regel färbt auch die Archivkennung.')
+      if(lines.some(l=>l.bg))return fail('Die Regel färbt die Fläche. Welche Eigenschaft ändert die Schrift?')
       return lines[live].ink?pass(text.toLowerCase()):fail('Die Schrift über dem Livebild bleibt weiß.')
     }
     case 5:{
@@ -144,27 +156,31 @@ function judge(id,raw,card,ctx={}){
         const c=row.indexOf('?')
         if(c>=0)return fail('In Zeile '+(r+1)+', Spalte '+(c+1)+' fehlt noch ein Wert.',true)
       }
-      if(hex.length!==2)return bad
+      if(hex.length!==2)return fail('Die acht Bits sind da. '+(hex?'Eine Hexziffer fehlt noch.':'Es fehlen noch die beiden Hexziffern.'),true)
       if(asHex(bits)!==hex)return fail('Bitfolge und Hexwert ergeben verschiedene Zahlen.')
-      if(!rows.every((row,r)=>row.join('')===rows.at(-r-1).join('')) || rows[3].join('')!==bits ||
-         !card.sums.every((sum,c)=>sum===rows.reduce((n,row)=>n+Number(row[c]),0)))
-        return fail('Das Muster weicht vom Werftplan ab.')
+      for(const [c,sum] of card.sums.entries()){
+        if(rows.some((row,r)=>row[c]!==rows.at(-r-1)[c]) || rows[3][c]!==bits[c] ||
+           sum!==rows.reduce((n,row)=>n+Number(row[c]),0))
+          return fail('Vergleicht in Spalte '+(c+1)+' die Punkte über und unter der Mittelzeile.')
+      }
       return pass(bits+' '+hex)
     }
     case 6:{
       const input=courseFields(text)
-      if(!ctx.address)return fail('Die Adresse fehlt. Markiert eine Meldung.',true)
+      if(!ctx.address)return fail('Wählt zuerst eine Meldung aus dem Speicher. Die Adresse besteht aus Kennung und Tiefe.',true)
       if(!input.complete)return bad
       const row=card.tables[0].rows.find(r=>address(r)===ctx.address)
-      const wrong=fail('Keine Freigabe. SOMA hält die Position.')
-      if(!row || row[0]!==ctx.buoy || row[1]!==ctx.depth || typeof ctx.stern!=='boolean')return wrong
+      const wrong=message=>fail('Keine Freigabe. SOMA hält die Position. '+message)
+      if(!row || row[0]!==ctx.buoy || row[1]!==ctx.depth || typeof ctx.stern!=='boolean')
+        return wrong('Vergleicht die markierte Zeile mit der Leuchttafel und dem Bordschreiber.')
       const {sign,lever,bits,hex}=course(row,ctx.stern)
-      if(input.sign!==sign)return wrong
-      if(input.lever!==lever)return input.hex===hex?fail('Der Pfeil im Kamerabild zeigt zur anderen Seite als das Bildzeichen.'):wrong
+      if(input.sign!==sign)return wrong('Prüft das letzte Feld der markierten Zeile mit der ASCII-Tafel.')
+      if(input.lever!==lever)return wrong('Der Schubpfeil im Heckbild zeigt vom gewählten Durchlass weg. Schaut noch einmal in Richtung Bug.')
       if(input.hex===hex)return pass([sign,lever,hex].join(' '))
-      if(input.hex===asHex(reverse(bits.slice(0,4))+reverse(bits.slice(4))))return fail('Die beiden Vierergruppen sind einzeln gedreht.')
-      if(input.hex===asHex(reverse(parseInt(ctx.buoy,16).toString(2).padStart(8,'0'))))return fail('Das ist die gespiegelte Kennung der Boje.')
-      return fail('Der Empfänger erkennt das Muster nicht.')
+      if(input.hex===asHex(bits))return wrong('Dieses Muster liest man von innen. Wo sitzt der Empfänger?')
+      if(input.hex===asHex(reverse(bits.slice(0,4))+reverse(bits.slice(4))))return wrong('Ihr habt jeden Viererblock für sich gespiegelt. Wo liegt die erste Lampe, wenn ihr die ganze Leiste umdreht?')
+      if(input.hex===asHex(reverse(parseInt(ctx.buoy,16).toString(2).padStart(8,'0'))))return wrong('Das ist die gespiegelte Bojenkennung. Das Echo kommt von der Torleiste.')
+      return wrong('Der Empfänger erkennt das Muster nicht.')
     }
     default:return bad
   }

@@ -69,11 +69,13 @@ test('Eingaben, Einheiten, Formfehler und Kontrollfälle',()=>{
   for(const letter of 'ABCD')for(let n=0;n<100;n++)assert.equal(correct(1,letter+n),letter==='C'&&n===76)
   assert.equal(storage(cards[3]).films[3].free,-6632960n)
   assert.deepEqual(pixels('solve 0010 1101 0x2d'),{bits:'00101101',hex:'2D',valid:true})
-  for(const [id,value,pattern] of [[1,'C',/Tiefe fehlt/],[1,'D 76',/ersten Schub/],[2,'HOCH TV',/Prüfgerät/],
-    [2,'HECK FB',/Bild 17/],[2,'HECK',/Spur fehlt/],[3,'A 100 MB',/unscharf/],[3,'D 40 MB',/MiB/],
-    [3,'C 40 Mb',/Bit/],[4,'p licht h1 licht .licht color',/beide Beschriftungen/],[4,'p licht h1 still .still background-color',/Fläche/],
+  for(const [id,value,pattern] of [[1,'C',/Welche Tiefe zeigt/],[1,'D 76',/Bild 15/],[2,'HOCH TV',/Werftprobe/],
+    [2,'HECK FB',/Bild 17/],[2,'HECK',/Spur fehlt/],[3,'A 100 MB',/breitere/],[3,'D 40 MB',/MiB/],
+    [3,'C 40 Mb',/Bit/],[4,'p licht h1 licht .licht color',/auch die Archivkennung/],[4,'p licht h1 still .still background-color',/Fläche/],
     [5,'00?01101 2D',/Zeile 4, Spalte 3/],[5,'00101101 D2',/verschiedene Zahlen/],
-    [6,'L links AC',/Pfeil/],[6,'L rechts CA',/Vierergruppen/],[6,'L rechts B4',/Kennung/]]){
+    [1,'76',/Buchstaben/],[1,'A 76',/Bild 14/],[3,'C 1040 MB',/Karte und Sonar/],[3,'C 40',/Einheit/],
+    [4,'p licht schief licht h1 color',/Feld 3/],[5,'0110 1101 6D',/Spalte 2/],[5,'00101101',/Hexziffern/],
+    [6,'L rechts 35',/von innen/],[6,'R rechts AC',/ASCII/],[6,'L links AC',/Schubpfeil/],[6,'L rechts CA',/Viererblock/],[6,'L rechts B4',/Bojenkennung/]]){
     assert.match(check(id,value).reason,pattern)
   }
 })
@@ -148,8 +150,8 @@ test('Die zweite Beobachtung und die Auflösung erscheinen erst in ihrer Szene',
   const success=i=>Bord.content[Bord.files[i][1]]
   const {comparison,again,realization,filmCaption}=cards[4]
   assert.match(comparison,/Rechts zwischen/)
-  assert.doesNotMatch(comparison+filmCaption,/noch einmal|Schleife|wieder|live/i)
-  assert.match(again,/noch einmal/)
+  assert.doesNotMatch(comparison+filmCaption,/dieselbe helle Spitze|Schleife|wieder|live/i)
+  assert.match(again,/dieselbe helle Spitze/)
   assert.match(realization,/letzten Sommer/)
   assert.doesNotMatch(JSON.stringify([Bord.intro,Bord.short,...[1,2,3,4,5].map(success)]),/Felsblock|Kreis größer/)
   assert.match(success(6).rescue,/Felsblock/)
@@ -164,7 +166,7 @@ test('Die zweite Beobachtung und die Auflösung erscheinen erst in ihrer Szene',
 test('Relative Verweise der Dokumentation und Spielressourcen',async()=>{
   const {existsSync}=await import('node:fs')
   const {dirname,resolve}=await import('node:path')
-  for(const file of ['README.md','KONZEPT.md','ToDo.md','lehrkraft/README.md','lehrkraft/Karten.md','design/README.md','dist/index.html','dist/style.css']){
+  for(const file of ['README.md','KONZEPT.md','lehrkraft/README.md','lehrkraft/Karten.md','design/README.md','dist/index.html','dist/style.css']){
     const source=readFileSync(file,'utf8')
     for(const [,link] of source.matchAll(/(?:\]\(|(?:src|href)="|url\()([^"\s)]+)/g)){
       if(/^(?:https?:|data:)/.test(link))continue

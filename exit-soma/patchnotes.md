@@ -1,5 +1,6 @@
 # SOMA - 21. Dezember 2026
 
+- Alle sechs Aufträge, Dialoge und Hilfen überarbeitet. Beim „Zweiten Halt“ stehen Fahrtenbuch und Messwerte jetzt in einer Tabelle. Beide Spielwege behalten beim Fortsetzen ihre Befunde und Entwürfe.
 - Der Build erzeugt ausschließlich die Webversion in `dist/`. ZIP-Pakete und Druckvorlagen entfallen.
 - Der lokale Start über `dist/index.html`, die Textdownloads und der Bordbuch-Export bleiben verfügbar.
 

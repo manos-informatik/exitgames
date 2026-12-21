@@ -102,7 +102,7 @@ function web(box,c,labels,update,repaired=false,applied=false){
   css.type='checkbox'
   code.setAttribute('aria-live','polite')
   const fields=options.map((list,i)=>{
-    const name=[c.names[0],'Klasse',c.names[1],'Klasse','Selektor','Eigenschaft'][i]
+    const name=i<4?(i%2?'Klasse':'Element für '+c.names[i/2]):i===4?'Selektor':'Eigenschaft'
     const f=select(i<4?c.names[Math.floor(i/2)]+(i%2?' Klasse':' Element'):name,list,()=>{
       update(fields.map(x=>x.value||'?').join(' '))
     })
@@ -111,7 +111,7 @@ function web(box,c,labels,update,repaired=false,applied=false){
   })
   if(!repaired)box.append(controls)
   box.append(cams,code)
-  if(!repaired)box.append(label('Vorschau ohne CSS ',css))
+  if(!repaired)box.append(label('Farbregel ausblenden ',css))
   let value=''
   function draw(raw){
     value=raw
@@ -123,10 +123,10 @@ function web(box,c,labels,update,repaired=false,applied=false){
       const title=cams.children[i].firstChild
       title.className='signal'+(tag==='h1'?' headline':'')+(!css.checked&&ink?' ink':'')+(!css.checked&&bg?' orange':'')
       const html='<'+(tag||'?')+' class="'+(cls||'?')+'">'+c.names[i]+'</'+(tag||'?')+'>'
-      const effect=css.checked?'CSS aus':bg?'Fläche orange':ink?'Text orange':'Text weiß'
-      code.append(el('div',(hit?'✓ ':'– ')+html+' · '+(tag==='h1'?'Überschrift':tag==='p'?'Absatz':'?')+' · '+effect,hit?'hit':''))
+      const effect=css.checked?'Farbregel ausgeblendet':bg?'Hintergrund orange':ink?'Schrift orange':'Schrift weiß'
+      code.append(el('div',html+' · '+(tag==='h1'?'Überschrift':tag==='p'?'Absatz':'?')+' · '+(hit?'ausgewählt':'nicht ausgewählt')+' · '+effect,hit?'hit':''))
     })
-    code.append(el('div',(values[4]||'?')+' { '+(values[5]||'?')+': #ffb347; }   ✓ Treffer'))
+    code.append(el('div',(values[4]||'?')+' { '+(values[5]||'?')+': #ffb347; }   Selektor trifft '+lines.filter(l=>l.hit).length+' von 2 Zeilen'))
   }
   css.onchange=()=>draw(value)
   return draw
@@ -182,7 +182,7 @@ function raster(box,c,update){
   })
   grid.classList.add('raster')
   hex.oninput=send
-  box.append(grid,actions(label('Hexwert ',hex),el('span','Nur ? ergänzen · 0, 1 oder Leertaste','muted')))
+  box.append(grid,el('p',c.guide,'note'),actions(label('Hexwert ',hex),el('span','Nur ? ergänzen · 0, 1 oder Leertaste','muted')))
   return raw=>{
     const draft=pixels(raw)
     buttons.forEach((b,i)=>{
@@ -196,17 +196,22 @@ function raster(box,c,update){
 }
 function drive(box,c){
   const data=storage(c)
-  const bar=el('div','','storage'),choices=actions(el('span','Vorschau'))
+  const bar=el('div','','storage'),choices=actions(el('span','Vorschau A bis D'))
+  const capacity=el('strong')
+  capacity.setAttribute('role','status')
   const buttons=data.films.map(f=>button(f.name,'vorschau '+f.name))
   choices.append(...buttons,button('Ohne Film','vorschau aus'))
-  box.append(choices,bar,el('small','Ausschnitt am Laufwerksende · der belegte Bereich ist verkürzt.'))
+  box.append(choices,bar,capacity,el('small','Ausschnitt am Laufwerksende · der belegte Bereich ist verkürzt.'))
   return raw=>{
     const current=data.films.find(f=>f.name===filmFields(raw).name)
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===current?.name)))
     bar.replaceChildren()
     const free=current?current.free:data.room
+    capacity.textContent=free<0n?'Kapazität überschritten':free===0n?'Laufwerk voll':'Platz übrig'
+    capacity.className=free<0n?'error':'success'
     for(const [name,size] of [['belegt',data.used],['Karte',data.map],['Sonar',data.sonar],['Film',current?.size||0n],['frei',free]]){
       const segment=el('span',name)
+      if(name==='frei'&&size<=0n)segment.hidden=true
       segment.style.flexGrow=String(Math.max(0,Number(name==='belegt'?300000000n:size)/1e8))
       if(size<=0n)segment.className='empty'
       bar.append(segment)
@@ -229,10 +234,11 @@ function courseForm(box,c,s,update,choose){
   })
   list.classList.add('signals')
   const near=el('div',Bord.received,'near')
-  const sign=select('Bildzeichen',['L','R'],send),lever=select('Hebel',['links','rechts'],send),echo=input('Echo',4)
+  const sign=select('Freie Seite im Heckbild (L/R)',['L','R'],send),lever=select('Hebel am Pult',['links','rechts'],send),echo=input('Echo der Torleiste (Hex)',4)
   echo.oninput=send
   function send(){update([(sign.value||'?'),(lever.value||'?'),echo.value].join(' ').trim())}
-  box.append(near,list,actions(label('Bildzeichen',sign),label('Hebel',lever),label('Echo',echo)))
+  box.append(el('p',c.nearNote,'note'),near,el('p',c.addressNote),list,
+    actions(label('Freie Seite im Heckbild (L/R)',sign),label('Hebel am Pult',lever),label('Echo der Torleiste (Hex)',echo)))
   return raw=>{
     near.classList.toggle('sample',!!s.address)
     list.querySelectorAll('input').forEach(radio=>{
@@ -246,7 +252,7 @@ function courseForm(box,c,s,update,choose){
   }
 }
 function arrow(lever){
-  return lever?(lever==='rechts'?'←':'→')+' Hebel '+lever:'Noch kein Schub'
+  return lever?'Hebel am Pult '+lever+'\nBewegung im Heckbild nach '+(lever==='rechts'?'links ←':'rechts →'):'Noch kein Schub'
 }
 function drawArrow(node,lever){
   node.textContent=arrow(lever)

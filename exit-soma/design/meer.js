@@ -180,7 +180,12 @@ function posts(kind){
 ${open?path('#101c2c','M179 117V87L208 72V53L251 37L291 53V74L311 91V119Z')+path('#486379','M179 87L208 72V53L251 37L291 53L239 61L221 95Z')+path('#28394e','M239 61L291 53V74L311 91L270 86L221 95Z')+path('#132836','M35 21H168V27H35Z'):''}
     ${specks}
     <g class="cloud">${film?path('#c4d6d4','M242 46h13v-5h19v-5h27v6h25v8h14v5h-35v4h-43v-5h-20Z'):''}</g>
-    ${kind==='tafel'?`<rect fill="#061827" x="195" y="53" width="64" height="45"/>${many(40,i=>path('000110000?10??0111111111?0??11??00011000'[i]==='1'?'#c4fff3':'#324858',`M${200+7*(i%8)} ${58+7*Math.floor(i/8)}h4v4h-4Z`))}`:''}`)
+    ${kind==='tafel'?`<rect fill="#061827" x="195" y="53" width="64" height="45"/>${many(40,i=>{
+          const bit='000110000?10??0111111111?0??11??00011000'[i]
+          const at='M'+(200+7*(i%8))+' '+(58+7*Math.floor(i/8))
+          if(bit==='?')return path('#ffca58',at+'h4v2h-2v1h-1v-2h2v-0.2h-3Z m1 4h1v1h-1Z')
+          return path(bit==='1'?'#c4fff3':'#324858',at+'h4v4h-4Z')
+        })}`:''}`)
 }
 function section(kind){
   const source=sea()

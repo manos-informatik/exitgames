@@ -12,7 +12,7 @@ Die sechs Stationen verbinden Informationen und Daten, ASCII, Kilo bis Tera, HTM
 
 1. [SOMA im Browser starten](https://manos-informatik.github.io/exitgames/exit-soma/dist/) oder lokal [dist/index.html](dist/index.html) per Doppelklick öffnen. Alle Dateien in `dist/` einschließlich `daten/` zusammenlassen.
 2. Wer zum ersten Mal spielt, kann mit der **Funkprobe** anfangen. Prüft mit Ida die Deckkamera, vergleicht zwei Aufnahmen und schickt euren ersten Funkspruch ab. `weiter` führt zum Wachwechsel oder zurück zum bisherigen Spielstand. **Tauchgang beginnen** öffnet den Prolog ohne Übung. **Direkt ans Pult** zeigt die Kurzfassung.
-3. Im **Bordterminal** folgen die Funksprüche, Bilder, Messwerte und eure Antworten aufeinander. Die **Lesehilfe** zeigt die aktuelle Frage, die passenden Quellen und die nächsten Schritte. In kleinen Fenstern klappt ihr sie oben auf. Über **Funde** kommt ihr zu den freigegebenen Stationen.
+3. Im **Bordterminal** folgen die Funksprüche, Bilder, Messwerte und eure Antworten aufeinander. Der Auftrag steht vor den Daten. Die **Lesehilfe** hält Frage, Quellen und nächste Schritte auch nach `clear` bereit. In kleinen Fenstern klappt ihr sie oben auf. Über **Funde** kommt ihr zu den freigegebenen Stationen.
 4. Tippt die Antwort ein oder ändert den Entwurf direkt im Instrument. Die Zeile unten zeigt, was ihr absendet. Beim letzten Auftrag wählt ihr zuerst eine Meldung. Mit Enter seht ihr euren Kurs. Erst **An Jona senden** gibt ihn frei.
 5. Öffnet an Deck die Riffaufnahme und blättert die Bilder einzeln weiter. Danach könnt ihr in der Bilanz die Befunde vergleichen. Funkrufzeichen, Bordbuch und Bericht sind freiwillig.
 
@@ -27,10 +27,11 @@ Ein `/` unterbricht einen angefangenen Versuch. Gebt etwa `hint 1` ein. Danach k
 | Antwort prüfen | Antwort direkt eingeben oder `solve` voranstellen |
 | Hilfe und Glossar | `help`, `help open`, `begriffe`, `glossar`, `tools` |
 | Denkanstöße | `hint 1`, `hint 2`, `hint 3`, `hint alternativ`, auch mit `hilfe` |
-| Material lesen oder eine lokale Textkopie holen | `daten`, `get` |
+| Auftrag und Daten lesen oder eine lokale Textkopie holen | `daten`, `get` |
 | Freigegebene Stationen und bisherige Befunde | `status`, `open 1`, `quelle 2` |
-| Instrumente und Tafeln | `anzeigen aus`, `anzeigen an`, `vorschau D`, `ascii`, `hex`, `plan` |
+| Instrumente und Tafeln | `anzeigen aus`, `anzeigen an`, `vorschau A` bis `vorschau D`, `ascii`, `hex`, `plan` |
 | Meldung und Kurs | `boje` mit Kennung und Tiefe, danach Kurs eingeben, `ändern` oder `senden` |
+| Entwurf bearbeiten | `neu` leert den Entwurf oder stellt die Ausgangswerte der Webwerkstatt wieder her. `undo` macht diesen Schritt rückgängig. `funk` klappt den Dialog ein oder aus. |
 | Freiwillig schreiben und sichern | `log`, `export`, nach der Fahrt auch `bericht` |
 | Ansicht | `settings` für Schrift und Kontrast, `clear` leert die sichtbare Ausgabe |
 | Wieder einsteigen | `home`, `prolog`, `tutorial`, `start` oder `weiter`, nach Abschluss `film` und `bilanz` |
@@ -40,7 +41,7 @@ Das Spiel speichert automatisch im aktuellen Browserprofil je Adresse und Pfad. 
 
 ## Für die Lehrkraft
 
-[Unterrichtsplan und Lösungskarte](lehrkraft/README.md) · [Konzept](KONZEPT.md) · [Rätselkarten](lehrkraft/Karten.md) · [Prüfliste](ToDo.md) · [Versionshinweise](patchnotes.md)
+[Unterrichtsplan und Lösungskarte](lehrkraft/README.md) · [Konzept](KONZEPT.md) · [Rätselkarten](lehrkraft/Karten.md) · [Versionshinweise](patchnotes.md)
 
 Die Lösungen und Hinweise für die Lehrkraft bleiben außerhalb des Webordners.
 
